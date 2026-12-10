@@ -159,13 +159,15 @@ async function record(){
   try{await ref.set(next);me=next}catch(e){$("note").textContent="ما انحفظت النقاط. جرّب تحدّث الصفحة."}
   saving=false;
 }
-function off(){$("join").hidden=true;$("note").textContent="التسجيل مش متاح هون. ادخل على حسابك وافتح اللعبة من رابطها."}
+function off(){$("join").hidden=true;$("note").textContent="المتصدرين مش متاحين هلأ. جرّب تحدّث الصفحة."}
 async function users(){
-  const [db,user]=window.claude?.use?await Promise.all([claude.use("db"),claude.use("user")]):[];
-  myId=db&&user?await user.id():null;
-  if(!myId)return off();
-  ref=db.doc("players/"+myId);
-  db.collection("players").onSnapshot(snap=>{
+  const base="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+  const [A,U,F]=await Promise.all(["app","auth","firestore"].map(n=>import(base+n+".js")));
+  const app=A.initializeApp({apiKey:"AIzaSyAGx-1ZAFTDngrz-wSfbbuAD0_dIEERZjA",authDomain:"khammen-be92e.firebaseapp.com",projectId:"khammen-be92e",storageBucket:"khammen-be92e.firebasestorage.app",messagingSenderId:"738352573213",appId:"1:738352573213:web:5eb57cbf7a5b4126bdcff4"});
+  myId=(await U.signInAnonymously(U.getAuth(app))).user.uid;
+  const db=F.getFirestore(app);
+  ref={set:v=>F.setDoc(F.doc(db,"players",myId),v)};
+  F.onSnapshot(F.collection(db,"players"),snap=>{
     const all=snap.docs.map(d=>({id:d.id,...d.data()}));
     const mine=all.find(p=>p.id===myId);
     if(mine){const {id,...rest}=mine;me=rest}
@@ -192,7 +194,7 @@ $("join").onsubmit=async e=>{
   try{await ref.set(next);me=next;$("name").blur();record()}catch(x){$("note").textContent="ما قدرنا نحفظ الاسم. يمكن صلاحيتك مشاهدة بس."}
 };
 start("daily");
-$("players").hidden=true;
+users().catch(off);
 </script>
 
 </body></html>
