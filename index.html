@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>خمّن الكلمة</title>
+<meta name="claude:search" content="لعبة تخمين كلمة عربية من خمسة حروف في ست محاولات، على طريقة ووردل. فيها كلمة يومية ولعب حر ولوحة مفاتيح عربية. Arabic word guessing game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<style>
+/* layout: one phone-sized column: header, 5x6 board, keyboard */
+:root{--bg:#eef0e6;--fg:#20251a;--tile:#fbfcf7;--line:#b9bfa8;--key:#d8dccb;--hit:#4f7a36;--near:#b8821a;--miss:#6f7366;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b12;--fg:#e9ecdf;--tile:#1f2418;--line:#4a523b;--key:#454c37;--hit:#5c8c3f;--near:#a87616;--miss:#2b3022;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b12;--fg:#e9ecdf;--tile:#1f2418;--line:#4a523b;--key:#454c37;--hit:#5c8c3f;--near:#a87616;--miss:#2b3022;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif}
+main{max-width:480px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:12px}
+h1{margin:0;font-size:2rem;font-weight:900}
+button{font:inherit;font-weight:700;color:var(--fg);background:var(--key);border:0;border-radius:6px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bar button{padding:4px 14px}
+.bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+#msg{margin:0;min-height:1.7em;text-align:center;font-weight:700}
+#board{display:grid;gap:6px;width:min(100%,300px)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-size:1.7rem;font-weight:900;background:var(--tile);border:2px solid var(--line);border-radius:8px}
+.hit{background:var(--hit)!important;border-color:var(--hit)!important;color:var(--on)!important}
+.near{background:var(--near)!important;border-color:var(--near)!important;color:var(--on)!important}
+.miss{background:var(--miss)!important;border-color:var(--miss)!important;color:var(--on)!important}
+.shake{animation:s .3s}@keyframes s{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+#kb{width:100%;display:flex;flex-direction:column;gap:6px;direction:ltr}
+.kr{display:flex;gap:3px}
+.kr button{flex:1;min-width:0;height:48px;padding:0;font-size:1.1rem}
+#enter{width:100%;height:46px}
+.legend{font-size:.85rem;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px}
+#players{width:100%;border-top:2px solid var(--line);padding-top:8px;text-align:center}
+#players h2{margin:0 0 6px;font-size:1.2rem}
+#join{display:flex;gap:6px}
+#join input{flex:1;min-width:0;font:inherit;padding:6px 10px;background:var(--tile);color:var(--fg);border:2px solid var(--line);border-radius:6px}
+#join button{padding:6px 14px}
+#list{margin:8px 0;padding:0;list-style:none}
+#list li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+#list li span:first-child{min-width:0;overflow-wrap:anywhere}
+#list li.me{background:var(--key);font-weight:700}
+</style>
+<main dir="rtl" lang="ar">
+  <h1>خمّن الكلمة</h1>
+  <div class="bar">
+    <button id="daily" aria-pressed="true">كلمة اليوم</button>
+    <button id="free" aria-pressed="false">لعب حر</button>
+  </div>
+  <div class="bar" id="cats" hidden><button data-c="all" aria-pressed="true">الكل</button><button data-c="food" aria-pressed="false">أكل</button><button data-c="animals" aria-pressed="false">حيوانات</button><button data-c="pal" aria-pressed="false">فلسطيني</button><button data-c="misc" aria-pressed="false">منوعات</button></div>
+  <div class="legend">
+    <span><i class="hit"></i>مكانه صح</span><span><i class="near"></i>موجود بمكان تاني</span><span><i class="miss"></i>مش موجود</span>
+  </div>
+  <div id="board"></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="bar"><button id="share" hidden>انسخ النتيجة</button><button id="again" hidden>كلمة جديدة</button></div>
+  <div id="kb"></div>
+  <button id="enter">تأكيد</button>
+  <section id="players">
+    <h2>المتصدرين</h2>
+    <form id="join" hidden><input id="name" maxlength="20" placeholder="اسمك باللعبة" aria-label="اسمك باللعبة" autocomplete="off"><button>حفظ</button></form>
+    <ol id="list"></ol>
+    <p id="note">عم نحمّل…</p>
+  </section>
+</main>
+<script>
+const CATS={food:["أكل","ليمون فلافل تفاحة سفرجل جوافة زيتون كنافة معمول مجدرة قطايف حلاوة بطاطا ملفوف سبانخ باميا جرجير كزبرة برقوق شمندر كستنا طحينة خبيزة شوربة مفتول هريسة"],animals:["حيوانات","فراشة عصفور دجاجة تمساح زرافة حمامة سنجاب حلزون نعامة بطريق دلفين طاووس جرادة خاروف جاموس ثعبان قنديل ببغاء صرصور خنفسة بعوضة سلحفة كنغرو خرتيت غزالة ارنبة"],pal:["فلسطيني","مبارح هلقيت طنجرة كندرة بلوزة طابون دالية سنسلة مصطبة خابية حنفية مغرفة كباية صينية معلقة ختيار بسطار كوفية عباية ميجنا عتابا طبلية بابور يرغول شبابة"],misc:["منوعات","مدرسة مكتبة حديقة سيارة طائرة مفتاح نافذة طاولة مسطرة حقيبة ملعقة جزيرة صحراء امطار مزارع مدينة جامعة كنيسة امانة صداقة سعادة شجاعة كرامة ذاكرة رسالة قصيدة حكاية مطرقة منشار مصباح مروحة ثلاجة غسالة وسادة خزانة ستارة سجادة صابون منديل محفظة نظارة جوارب فستان تنورة عمارة سفينة دراجة شاحنة زنبقة مهندس ممرضة طبيبة معلمة بحيرة غابات زلزال بركان عاصفة سحابة"]};
+const LISTS={};
+for(const k in CATS)LISTS[k]=[...new Set(CATS[k][1].split(" "))].filter(w=>w.length===5);
+const WORDS=[...new Set(Object.values(LISTS).flat())];
+let cat="all";
+const catOf=w=>CATS[Object.keys(LISTS).find(k=>LISTS[k].includes(w))][0];
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي");
+const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let mode="daily",answer,guesses,cur,done,today;
+function score(g){
+  const a=[...answer],r=Array(5).fill("miss");
+  [...g].forEach((c,i)=>{if(a[i]===c){r[i]="hit";a[i]=null}});
+  [...g].forEach((c,i)=>{if(r[i]==="hit")return;const j=a.indexOf(c);if(j>-1){r[i]="near";a[j]=null}});
+  return r;
+}
+function start(m){
+  mode=m;today=day();cur="";done=false;guesses=[];
+  $("daily").setAttribute("aria-pressed",m==="daily");$("free").setAttribute("aria-pressed",m==="free");
+  if(m==="daily"){
+    answer=WORDS[(today*37)%WORDS.length];
+    const s=store.get("kk-daily2");if(s&&s.day===today){answer=s.answer;guesses=s.guesses}
+  }else{
+    const L=cat==="all"?WORDS:LISTS[cat];let n;do n=L[Math.floor(Math.random()*L.length)];while(n===answer);answer=n;
+  }
+  $("cats").hidden=m==="daily";
+  $("msg").textContent="التصنيف: "+catOf(answer);
+  draw();check();
+}
+function draw(){
+  const b=$("board");b.textContent="";
+  const keys={},rank={miss:1,near:2,hit:3};
+  for(let i=0;i<6;i++){
+    const row=document.createElement("div");row.className="row";
+    const g=guesses[i],r=g&&score(g),text=g||(i===guesses.length?cur:"");
+    for(let j=0;j<5;j++){
+      const t=document.createElement("div");t.className="tile"+(r?" "+r[j]:"");t.textContent=text[j]||"";
+      if(r){t.setAttribute("aria-label",g[j]+" "+{hit:"مكانه صح",near:"موجود بمكان تاني",miss:"مش موجود"}[r[j]]);if((rank[keys[g[j]]]||0)<rank[r[j]])keys[g[j]]=r[j]}
+      row.appendChild(t);
+    }
+    b.appendChild(row);
+  }
+  document.querySelectorAll(".kr button[data-k]").forEach(k=>k.className=keys[k.dataset.k]||"");
+}
+function check(){
+  const won=guesses.includes(answer);
+  done=won||guesses.length===6;
+  if(done)$("msg").textContent=won?"أحسنت! جبتها من "+guesses.length+" 🎉":"خلصت المحاولات. الكلمة: "+answer;
+  record();
+  $("share").hidden=!done;$("again").hidden=!(done&&mode==="free");
+}
+function press(k){
+  if(done)return;
+  if(k==="⌫")cur=cur.slice(0,-1);
+  else if(k==="Enter"){
+    if(cur.length<5){$("msg").textContent="الكلمة لازم تكون 5 حروف";const r=$("board").children[guesses.length];r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake");return}
+    guesses.push(cur);cur="";
+    $("msg").textContent="باقي "+(6-guesses.length)+" محاولات";
+    if(mode==="daily")store.set("kk-daily2",{day:today,answer,guesses});
+    check();
+  }else if(cur.length<5)cur+=k;
+  draw();
+}
+["ضصثقفغعهخحج","شسيبلاتنمكط","ذءؤرئةوزظد⌫"].forEach(line=>{
+  const d=document.createElement("div");d.className="kr";
+  [...line].forEach(c=>{const b=document.createElement("button");b.textContent=c;if(c!=="⌫")b.dataset.k=c;else b.setAttribute("aria-label","امسح");b.onclick=()=>press(c);d.appendChild(b)});
+  $("kb").appendChild(d);
+});
+$("enter").onclick=()=>press("Enter");
+addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT")return;
+  if(e.key==="Enter"){if(e.target.tagName!=="BUTTON")press("Enter")}
+  else if(e.key==="Backspace")press("⌫");
+  else{const c=norm(e.key);if(/^[ء-غف-ي]$/.test(c))press(c)}
+});
+$("daily").onclick=()=>start("daily");
+$("free").onclick=()=>start("free");
+document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));start("free")});
+$("again").onclick=()=>start("free");
+$("share").onclick=()=>{
+  const t="خمّن الكلمة "+(guesses.includes(answer)?guesses.length:"X")+"/6\n"+guesses.map(g=>"‏"+score(g).map(r=>({hit:"🟩",near:"🟨",miss:"⬛"})[r]).join("")).join("\n");
+  const fail=()=>$("msg").textContent=t;
+  try{navigator.clipboard.writeText(t).then(()=>$("msg").textContent="تم النسخ",fail)}catch(e){fail()}
+};
+let ref=null,me=null,myId=null,ready=false,saving=false;
+async function record(){
+  if(!ready||saving||!me||!done||mode!=="daily"||me.lastDay>=today)return;
+  saving=true;
+  const won=guesses.includes(answer);
+  const next={name:me.name,points:me.points+(won?7-guesses.length:0),wins:me.wins+(won?1:0),played:me.played+1,lastDay:today};
+  try{await ref.set(next);me=next}catch(e){$("note").textContent="ما انحفظت النقاط. جرّب تحدّث الصفحة."}
+  saving=false;
+}
+function off(){$("join").hidden=true;$("note").textContent="التسجيل مش متاح هون. ادخل على حسابك وافتح اللعبة من رابطها."}
+async function users(){
+  const [db,user]=window.claude?.use?await Promise.all([claude.use("db"),claude.use("user")]):[];
+  myId=db&&user?await user.id():null;
+  if(!myId)return off();
+  ref=db.doc("players/"+myId);
+  db.collection("players").onSnapshot(snap=>{
+    const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const mine=all.find(p=>p.id===myId);
+    if(mine){const {id,...rest}=mine;me=rest}
+    if(!ready&&!mine&&snap.metadata?.fromCache)return;
+    ready=true;
+    $("join").hidden=false;
+    if(me&&document.activeElement!==$("name"))$("name").value=me.name;
+    $("list").textContent="";
+    all.sort((a,b)=>b.points-a.points||a.played-b.played).slice(0,20).forEach((p,i)=>{
+      const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");
+      if(p.id===myId)li.className="me";
+      a.textContent=(i+1)+". "+p.name;b.textContent=p.points+" نقطة";
+      li.append(a,b);$("list").appendChild(li);
+    });
+    $("note").textContent="النقاط من كلمة اليوم بس: كل ما خمّنت أسرع، أخدت أكتر.";
+    record();
+  },off);
+}
+$("join").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("name").value.trim();
+  if(!name||!ready)return;
+  const next={points:0,wins:0,played:0,lastDay:0,...me,name};
+  try{await ref.set(next);me=next;$("name").blur();record()}catch(x){$("note").textContent="ما قدرنا نحفظ الاسم. يمكن صلاحيتك مشاهدة بس."}
+};
+start("daily");
+$("players").hidden=true;
+</script>
+
+</body></html>
