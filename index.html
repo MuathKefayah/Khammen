@@ -110,6 +110,10 @@ textarea:focus-visible{outline:2px solid var(--gold)}
 .payicon.card{background:#6d4fc2}.payicon.phone{background:#13795f}.payicon.globe{background:#2563a8}
 .paylink{display:flex;align-items:center;justify-content:center;gap:10px}
 .paylink .payicon{width:32px;height:32px;padding:6px}
+.copyrow div{align-items:flex-start}
+img.payicon{padding:0;object-fit:cover}
+.payicon.card{background:#2563a8}
+.card .bar{margin-bottom:10px}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 </head>
@@ -160,6 +164,8 @@ const LANGS = {
     next: "الكلمة الجاية بعد",
     newWord: "كلمة جديدة",
     challengeFriend: "تحدّى صاحبك",
+    catLabel: "تصنيف الكلمة (تلميحة لصاحبك)",
+    noCat: "بدون تصنيف",
     challengeText: "اختار كلمة سرية من 5 حروف، وبيطلعلك رابط تبعته.",
     secret: "كلمتك السرية",
     makeLink: "اعمل رابط",
@@ -249,6 +255,8 @@ const LANGS = {
     next: "Next word in",
     newWord: "New word",
     challengeFriend: "Challenge a friend",
+    catLabel: "Word category (a hint for your friend)",
+    noCat: "No category",
     challengeText: "Pick a secret 5-letter word and get a link to send.",
     secret: "Your secret word",
     makeLink: "Create link",
@@ -335,6 +343,8 @@ const LANGS = {
     next: "Sıradaki kelimeye",
     newWord: "Yeni kelime",
     challengeFriend: "Arkadaşına meydan oku",
+    catLabel: "Kelime kategorisi (arkadaşına ipucu)",
+    noCat: "Kategorisiz",
     challengeText: "5 harfli gizli bir kelime seç, göndereceğin bağlantıyı al.",
     secret: "Gizli kelimen",
     makeLink: "Bağlantı oluştur",
@@ -421,6 +431,8 @@ const LANGS = {
     next: "Próxima palabra en",
     newWord: "Nueva palabra",
     challengeFriend: "Reta a un amigo",
+    catLabel: "Categoría de la palabra (pista para tu amigo)",
+    noCat: "Sin categoría",
     challengeText: "Elige una palabra secreta de 5 letras y comparte el enlace.",
     secret: "Tu palabra secreta",
     makeLink: "Crear enlace",
@@ -529,7 +541,8 @@ const challenge = (() => {
     const q = new URLSearchParams(location.search);
     const lang = q.get("l") ?? "ar";
     const word = new TextDecoder().decode(Uint8Array.from(atob(q.get("w").replace(/ /g, "+")), (c) => c.charCodeAt(0)));
-    return LANGS[lang] && validWord(lang, word) ? { lang, word } : null;
+    const cat = q.get("c");
+    return LANGS[lang] && validWord(lang, word) ? { lang, word, cat: WORDLISTS[lang]?.[cat] ? cat : null } : null;
   } catch {
     return null;
   }
@@ -551,7 +564,7 @@ function newGame({ lang, mode, cat = "all", previous }) {
     while (answer === previous);
   }
   const game = { lang, mode, cat, today, answer, guesses, cur: "", shake: 0, hinted: false };
-  return { ...game, msg: isDone(game) ? endMessage(game) : mode === "challenge" ? { k: "challenged" } : { k: "category", cat: catOf(lang, answer) } };
+  return { ...game, msg: isDone(game) ? endMessage(game) : mode === "challenge" ? { k: "challenged", cat: challenge.cat } : { k: "category", cat: catOf(lang, answer) } };
 }
 const firstGame = (lang) => newGame({ lang, mode: challenge ? "challenge" : "daily" });
 function reducer(game, action) {
@@ -698,6 +711,7 @@ function Challenge({ lang }) {
   const [word, setWord] = useState("");
   const [note, setNote] = useState("");
   const [link, setLink] = useState("");
+  const [cat, setCat] = useState("");
   const create = async (e) => {
     e.preventDefault();
     const w = t.normalize(word.trim());
@@ -706,7 +720,7 @@ function Challenge({ lang }) {
       setNote("invalid");
       return;
     }
-    const url = `${location.origin}${location.pathname}?l=${lang}&w=${encodeURIComponent(encodeWord(w))}`;
+    const url = `${location.origin}${location.pathname}?l=${lang}&w=${encodeURIComponent(encodeWord(w))}${cat ? `&c=${cat}` : ""}`;
     setLink(url);
     try {
       await navigator.clipboard.writeText(url);
@@ -715,7 +729,11 @@ function Challenge({ lang }) {
       setNote("linkCopy");
     }
   };
-  return /* @__PURE__ */ React.createElement("section", { className: "card" }, /* @__PURE__ */ React.createElement("h2", null, t.challengeFriend), /* @__PURE__ */ React.createElement("p", null, t.challengeText), /* @__PURE__ */ React.createElement("form", { className: "field", onSubmit: create }, /* @__PURE__ */ React.createElement("input", { type: "password", value: word, onChange: (e) => setWord(e.target.value), placeholder: t.secret, "aria-label": t.secret, autoComplete: "off" }), /* @__PURE__ */ React.createElement("button", null, t.makeLink)), note && /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, t[note]), link && /* @__PURE__ */ React.createElement("p", { className: "link", dir: "ltr" }, link));
+  return /* @__PURE__ */ React.createElement("section", { className: "card" }, /* @__PURE__ */ React.createElement("h2", null, t.challengeFriend), /* @__PURE__ */ React.createElement("p", null, t.challengeText), /* @__PURE__ */ React.createElement("p", null, t.catLabel), /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["", t.noCat], ...Object.keys(WORDLISTS[lang]).map((k) => [k, t.cats[k]])].map(([k, label]) => /* @__PURE__ */ React.createElement("button", { key: k, type: "button", "aria-pressed": cat === k, onClick: () => {
+    setCat(k);
+    setLink("");
+    setNote("");
+  } }, label))), /* @__PURE__ */ React.createElement("form", { className: "field", onSubmit: create }, /* @__PURE__ */ React.createElement("input", { type: "password", value: word, onChange: (e) => setWord(e.target.value), placeholder: t.secret, "aria-label": t.secret, autoComplete: "off" }), /* @__PURE__ */ React.createElement("button", null, t.makeLink)), note && /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, t[note]), link && /* @__PURE__ */ React.createElement("p", { className: "link", dir: "ltr" }, link));
 }
 function Heat({ answer, guesses }) {
   const t = useT();
@@ -742,18 +760,19 @@ const Confetti = () => /* @__PURE__ */ React.createElement("div", { className: "
   animationDelay: `${0.9 + i % 7 * 0.08}s`,
   background: `var(${["--gold", "--hit", "--fg"][i % 3]})`
 } })));
+const JAWWAL_ICON = "data:image/jpeg;base64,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";
+const REFLECT_ICON = "data:image/jpeg;base64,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";
 const SUPPORT = [
-  { label: "Reflect", value: "0597350874", icon: "card" },
-  { label: "Jawwal Pay", value: "0597350874", icon: "phone" }
+  { label: "Reflect", value: "0597350874", image: REFLECT_ICON },
+  { label: "Jawwal Pay", value: "0597350874", image: JAWWAL_ICON }
 ];
-const PAYPAL = "https://paypal.me/moathkefayah";
 const ICONS = {
   card: "M3 6h18v12H3zM3 10h18M7 15h4",
   phone: "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2M10 10h4M12 8v4",
   globe: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"
 };
 const Icon = ({ name }) => /* @__PURE__ */ React.createElement("svg", { className: `payicon ${name}`, viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: ICONS[name] }));
-function CopyRow({ label, value, icon }) {
+function CopyRow({ label, value, icon, image }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -763,7 +782,7 @@ function CopyRow({ label, value, icon }) {
     } catch {
     }
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "copyrow" }, /* @__PURE__ */ React.createElement(Icon, { name: icon }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, label), /* @__PURE__ */ React.createElement("span", { dir: "ltr" }, value)), /* @__PURE__ */ React.createElement("button", { onClick: copy }, copied ? t.didCopy : t.copy));
+  return /* @__PURE__ */ React.createElement("div", { className: "copyrow" }, image ? /* @__PURE__ */ React.createElement("img", { className: "payicon", src: image, alt: "" }) : /* @__PURE__ */ React.createElement(Icon, { name: icon }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, label), /* @__PURE__ */ React.createElement("span", { dir: "ltr" }, value)), /* @__PURE__ */ React.createElement("button", { onClick: copy }, copied ? t.didCopy : t.copy));
 }
 const TYPES = ["مشكلة", "اقتراح", "كلمة جديدة"];
 function Contact({ send }) {
@@ -816,7 +835,7 @@ function HowTo() {
 }
 function About({ send }) {
   const t = useT();
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("a", { className: "paylink", href: PAYPAL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icon, { name: "globe" }), t.paypal), /* @__PURE__ */ React.createElement("p", null, t.supportText[2])), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made));
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("p", null, t.supportText[2])), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made));
 }
 function App() {
   const [tab, setTab] = useState("game");
@@ -880,7 +899,7 @@ ${rows.join("\n")}`;
     }
   };
   const { k, a = [], cat: msgCat } = game.msg;
-  const message = k === "raw" ? a[0] : k === "category" ? t.category(t.cats[msgCat]) : typeof t[k] === "function" ? t[k](...a) : t[k];
+  const message = k === "raw" ? a[0] : k === "challenged" && msgCat ? `${t.challenged} · ${t.cats[msgCat]}` : k === "category" ? t.category(t.cats[msgCat]) : typeof t[k] === "function" ? t[k](...a) : t[k];
   return /* @__PURE__ */ React.createElement(LangContext.Provider, { value: t }, /* @__PURE__ */ React.createElement("main", { dir: t.dir, lang }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h1", null, t.title), stats.streak > 0 && /* @__PURE__ */ React.createElement("span", { className: "streak" }, "🔥 ", stats.streak)), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["game", t.tabGame], ["challenge", t.tabChallenge], ["settings", t.tabSettings]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), tab === "challenge" ? /* @__PURE__ */ React.createElement(Challenge, { key: lang, lang }) : tab === "settings" ? /* @__PURE__ */ React.createElement("div", { className: "settings" }, /* @__PURE__ */ React.createElement(
     Choice,
     {
