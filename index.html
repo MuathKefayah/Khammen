@@ -4,55 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>خمّن الكلمة</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
 <style>
 body{margin:0}
-/* layout: one phone-sized column: header, 5x6 board, keyboard */
-:root{--bg:#eef0e6;--fg:#20251a;--tile:#fbfcf7;--line:#b9bfa8;--key:#d8dccb;--hit:#4f7a36;--near:#b8821a;--miss:#6f7366;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b12;--fg:#e9ecdf;--tile:#1f2418;--line:#4a523b;--key:#454c37;--hit:#5c8c3f;--near:#a87616;--miss:#2b3022;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171b12;--fg:#e9ecdf;--tile:#1f2418;--line:#4a523b;--key:#454c37;--hit:#5c8c3f;--near:#a87616;--miss:#2b3022;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif}
-main{max-width:480px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:12px}
-h1{margin:0;font-size:2rem;font-weight:900}
-button{font:inherit;font-weight:700;color:var(--fg);background:var(--key);border:0;border-radius:6px;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}
+/* layout: phone column; brand bar, segmented tabs, heat meter, board, keyboard or result card */
+:root{--bg:#f4f5f8;--glow:#e6e0cf;--fg:#131a2c;--dim:#626a7e;--surface:#ffffff;--line:#d9dce5;--key:#ffffff;--gold:#8a6a1f;--gold2:#b8943f;--hit:#13795f;--near:#a86f12;--miss:#8b91a1;--on:#fff;--shade:rgba(19,26,44,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--glow:#1c2748;--fg:#f3f1ea;--dim:#9aa3bd;--surface:#141b31;--line:#2b3452;--key:#232c49;--gold:#e3c577;--gold2:#c39a45;--hit:#1f9d78;--near:#c98a24;--miss:#10162a;--shade:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--glow:#1c2748;--fg:#f3f1ea;--dim:#9aa3bd;--surface:#141b31;--line:#2b3452;--key:#232c49;--gold:#e3c577;--gold2:#c39a45;--hit:#1f9d78;--near:#c98a24;--miss:#10162a;--shade:rgba(0,0,0,.45);color-scheme:dark}
+body{background:radial-gradient(120% 60% at 50% 0,var(--glow),var(--bg) 70%) fixed var(--bg);min-height:100vh;color:var(--fg);font-family:Alexandria,Tahoma,sans-serif}
+main{max-width:480px;margin:0 auto;padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+header{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:1.9rem;font-weight:800;color:var(--gold)}
+.streak{font-weight:600;border:1px solid var(--gold2);border-radius:99px;padding:2px 10px;font-size:.9rem}
+button{font:inherit;font-weight:600;color:var(--fg);background:var(--key);border:1px solid var(--line);border-radius:12px;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:99px;box-sizing:border-box}
+.tabs button{border:0;background:transparent;border-radius:99px;padding:8px 4px;color:var(--dim)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.bar button{padding:4px 14px}
-.bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-#msg{margin:0;min-height:1.7em;text-align:center;font-weight:700}
-#board{display:grid;gap:6px;width:min(100%,300px)}
-.row{direction:rtl}
-.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.tile{aspect-ratio:1;display:grid;place-items:center;font-size:1.7rem;font-weight:900;background:var(--tile);border:2px solid var(--line);border-radius:8px}
-.hit{background:var(--hit)!important;border-color:var(--hit)!important;color:var(--on)!important}
-.near{background:var(--near)!important;border-color:var(--near)!important;color:var(--on)!important}
-.miss{background:var(--miss)!important;border-color:var(--miss)!important;color:var(--on)!important}
+.bar button{padding:5px 16px;border-radius:99px;font-size:.9rem}
+.bar button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.legend{font-size:.75rem;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
+.heat{width:min(100%,310px);font-size:.8rem;color:var(--dim)}
+.heat div{display:flex;justify-content:space-between}
+.heat meter{width:100%;height:8px;appearance:none;background:var(--surface);border:0;border-radius:99px;overflow:hidden;display:block}
+.heat meter::-webkit-meter-bar{height:8px;background:var(--surface);border:0;border-radius:99px}
+.heat meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px}
+.heat meter::-moz-meter-bar{background:var(--gold)}
+#board{display:grid;gap:8px;width:min(100%,310px)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-size:1.6rem;font-weight:800;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 14px var(--shade)}
+.tile:not(:empty){border-color:var(--gold2)}
+.hit,.tile.hit,button.hit,.bar button.hit{background:var(--hit);border-color:var(--hit);color:var(--on)}
+.near,.tile.near,button.near{background:var(--near);border-color:var(--near);color:var(--on)}
+.miss,.tile.miss{background:var(--miss);border-color:var(--miss);color:var(--on)}
+button.miss{background:var(--miss);color:var(--dim);opacity:.55}
+.legend i.miss{background:var(--dim)}
+.tile.hit,.tile.near,.tile.miss{animation:flip .5s ease backwards}
+.tile:nth-child(2){animation-delay:.12s}.tile:nth-child(3){animation-delay:.24s}.tile:nth-child(4){animation-delay:.36s}.tile:nth-child(5){animation-delay:.48s}
+@keyframes flip{0%{background:var(--surface);border-color:var(--line);color:var(--fg)}49%{background:var(--surface);border-color:var(--line);color:var(--fg);transform:rotateX(90deg)}50%{transform:rotateX(90deg)}}
 .shake{animation:s .3s}@keyframes s{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+#msg{margin:0;min-height:1.7em;text-align:center;font-weight:600;font-size:.95rem}
 #kb{width:100%;display:flex;flex-direction:column;gap:6px;direction:ltr}
-.kr{display:flex;gap:3px}
-.kr button{flex:1;min-width:0;height:48px;padding:0;font-size:1.1rem}
-#enter{width:100%;height:46px}
-.legend{font-size:.85rem;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px}
-#players{width:100%;border-top:2px solid var(--line);padding-top:8px;text-align:center}
-#players h2{margin:0 0 6px;font-size:1.2rem}
-#join{display:flex;gap:6px}
-#join input{flex:1;min-width:0;font:inherit;padding:6px 10px;background:var(--tile);color:var(--fg);border:2px solid var(--line);border-radius:6px}
-#join button{padding:6px 14px}
+.kr{display:flex;gap:4px}
+.kr button{flex:1;min-width:0;height:50px;padding:0;font-size:1.05rem;border-radius:9px;box-shadow:0 2px 0 var(--shade)}
+#enter,.primary{width:100%;height:48px;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);font-weight:800}
+.ghost{background:transparent;padding:8px 18px}
+.card{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-sizing:border-box;text-align:center;box-shadow:0 14px 34px var(--shade)}
+.card h2{margin:0}
+.result{display:flex;flex-direction:column;align-items:center;gap:10px}
+.result small{color:var(--dim)}.result strong{font-size:2.4rem;color:var(--gold)}.result p{margin:0}
+.countdown{font-size:.85rem;color:var(--dim)}.countdown b{color:var(--fg);font-variant-numeric:tabular-nums}
+#players{width:100%;border-top:1px solid var(--line);padding-top:12px;text-align:center}
+#players h2{margin:0 0 8px;font-size:1.1rem}
+#players p{font-size:.8rem;color:var(--dim)}
+#join,.field{display:flex;flex-wrap:wrap;gap:6px}
+input{flex:1 1 150px;min-width:0;font:inherit;padding:10px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px}
+#join button,.field button{padding:8px 16px}
 #list{margin:8px 0;padding:0;list-style:none}
-#list li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+#list li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
 #list li span:first-child{min-width:0;overflow-wrap:anywhere}
-#list li.me{background:var(--key);font-weight:700}
-.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
-.tabs button{padding:6px}
-.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+#list li.me{background:var(--surface);border-radius:10px;color:var(--gold);font-weight:600}
+.link{overflow-wrap:anywhere;user-select:all;font-size:.8rem}
 .settings{width:100%;display:flex;flex-direction:column;gap:20px}
 .settings fieldset{border:0;margin:0;padding:0;min-width:0}
-.settings legend{font-weight:900;margin-bottom:8px;padding:0}
+.settings legend{font-weight:800;margin-bottom:8px;padding:0}
 .settings .bar{justify-content:flex-start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;text-align:center}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stats dt{font-size:.8rem;color:var(--dim)}.stats dd{margin:0;font-size:1.8rem;font-weight:800;color:var(--gold)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:7px;height:13px;animation:fall 2.2s ease-in forwards;opacity:0}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.shake,.tile{animation:none!important}.confetti{display:none}}
+.section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.section summary{cursor:pointer;font-weight:600;padding:14px 0;display:flex;gap:10px}
+.section summary::after{content:"‹";margin-inline-start:auto;color:var(--gold);transform:rotate(0);transition:transform .15s}
+.section[open] summary::after{transform:rotate(-90deg)}
+.section summary::-webkit-details-marker{display:none}
+.section>div{padding-bottom:14px;font-size:.9rem;line-height:1.8}
+.section p{margin:0 0 8px}
+.form{display:flex;flex-direction:column;gap:8px}
+.form input{flex:none}
+textarea{font:inherit;padding:10px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--gold)}
+.form .primary{flex:none}
+.copyrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.copyrow div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.copyrow small{color:var(--dim)}.copyrow button{padding:6px 12px}
+.soon{color:var(--gold);font-weight:600}
+.made{text-align:center;color:var(--dim);font-size:.8rem;margin:0}
+.howto h3{font-size:.85rem;color:var(--gold);margin:14px 0 8px}
+.howto ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.howto li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
+.howto li>span:not(.mini):not(.arrow){flex:1;min-width:0;line-height:1.5}
+.mini{flex:none;width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:1.1rem}
+.mini.hit,.mini.near,.mini.miss{color:var(--on)}
+.mini.hit{background:var(--hit);border-color:var(--hit)}.mini.near{background:var(--near);border-color:var(--near)}.mini.miss{background:var(--miss);border-color:var(--miss)}
+.mini.gold{border-color:var(--gold2);color:var(--gold)}
+.arrow{color:var(--dim);font-size:1.3rem}
+.paylink{display:block;text-align:center;border:1px solid var(--gold2);border-radius:12px;padding:10px;margin-bottom:10px;color:var(--gold);font-weight:600;text-decoration:none}
+.payicon{flex:none;width:40px;height:40px;box-sizing:border-box;padding:8px;border-radius:12px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.payicon.card{background:#6d4fc2}.payicon.phone{background:#13795f}.payicon.globe{background:#2563a8}
+.paylink{display:flex;align-items:center;justify-content:center;gap:10px}
+.paylink .payicon{width:32px;height:32px;padding:6px}
 </style>
-<script>try{const s=JSON.parse(localStorage.getItem("kk-settings"));if(s){const r=document.documentElement;if(s.theme!=="auto")r.dataset.theme=s.theme;r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}}catch{}</script>
+<script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 </head>
 <body>
 <div id="root"></div>
@@ -61,16 +120,368 @@ button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}
 <script>
 (() => {
 const SIZES = { sm: "87.5%", md: "100%", lg: "118%" };
-const CATS = { food: ["أكل", "ليمون فلافل تفاحة سفرجل جوافة زيتون كنافة معمول مجدرة قطايف حلاوة بطاطا ملفوف سبانخ باميا جرجير كزبرة برقوق شمندر كستنا طحينة خبيزة شوربة مفتول هريسة"], animals: ["حيوانات", "فراشة عصفور دجاجة تمساح زرافة حمامة سنجاب حلزون نعامة بطريق دلفين طاووس جرادة خاروف جاموس ثعبان قنديل ببغاء صرصور خنفسة بعوضة سلحفة كنغرو خرتيت غزالة ارنبة"], pal: ["فلسطيني", "مبارح هلقيت طنجرة كندرة بلوزة طابون دالية سنسلة مصطبة خابية حنفية مغرفة كباية صينية معلقة ختيار بسطار كوفية عباية ميجنا عتابا طبلية بابور يرغول شبابة"], misc: ["منوعات", "مدرسة مكتبة حديقة سيارة طائرة مفتاح نافذة طاولة مسطرة حقيبة ملعقة جزيرة صحراء امطار مزارع مدينة جامعة كنيسة امانة صداقة سعادة شجاعة كرامة ذاكرة رسالة قصيدة حكاية مطرقة منشار مصباح مروحة ثلاجة غسالة وسادة خزانة ستارة سجادة صابون منديل محفظة نظارة جوارب فستان تنورة عمارة سفينة دراجة شاحنة زنبقة مهندس ممرضة طبيبة معلمة بحيرة غابات زلزال بركان عاصفة سحابة"] };
+const WORDLISTS = { "ar": { "food": ["ليمون", "فلافل", "تفاحة", "سفرجل", "جوافة", "زيتون", "كنافة", "معمول", "مجدرة", "قطايف", "حلاوة", "بطاطا", "ملفوف", "سبانخ", "باميا", "جرجير", "كزبرة", "برقوق", "شمندر", "كستنا", "طحينة", "خبيزة", "شوربة", "مفتول", "هريسة"], "animals": ["فراشة", "عصفور", "دجاجة", "تمساح", "زرافة", "حمامة", "سنجاب", "حلزون", "نعامة", "بطريق", "دلفين", "طاووس", "جرادة", "جاموس", "ثعبان", "قنديل", "ببغاء", "صرصور", "خنفسة", "بعوضة", "كنغرو", "خرتيت", "غزالة", "ارنبة"], "pal": ["مبارح", "هلقيت", "طنجرة", "كندرة", "بلوزة", "طابون", "دالية", "سنسلة", "مصطبة", "خابية", "حنفية", "مغرفة", "كباية", "صينية", "معلقة", "ختيار", "بسطار", "كوفية", "عباية", "ميجنا", "عتابا", "طبلية", "بابور", "يرغول", "شبابة"], "misc": ["مدرسة", "مكتبة", "حديقة", "سيارة", "طائرة", "مفتاح", "نافذة", "طاولة", "مسطرة", "حقيبة", "ملعقة", "جزيرة", "صحراء", "امطار", "مزارع", "مدينة", "جامعة", "كنيسة", "امانة", "صداقة", "سعادة", "شجاعة", "كرامة", "ذاكرة", "رسالة", "قصيدة", "حكاية", "مطرقة", "منشار", "مصباح", "مروحة", "ثلاجة", "غسالة", "وسادة", "خزانة", "ستارة", "سجادة", "صابون", "منديل", "محفظة", "نظارة", "جوارب", "فستان", "تنورة", "عمارة", "سفينة", "دراجة", "شاحنة", "زنبقة", "مهندس", "ممرضة", "طبيبة", "معلمة", "بحيرة", "غابات", "زلزال", "بركان", "عاصفة", "سحابة"] }, "en": { "food": ["APPLE", "BREAD", "GRAPE", "LEMON", "MANGO", "ONION", "PEACH", "PIZZA", "SALAD", "SUGAR", "HONEY", "OLIVE", "MELON", "BERRY", "PASTA", "CREAM", "JUICE", "WATER", "CANDY", "FLOUR", "SPICE", "TOAST", "STEAK", "COCOA"], "animals": ["HORSE", "SHEEP", "CAMEL", "TIGER", "ZEBRA", "MOUSE", "WHALE", "SHARK", "EAGLE", "SNAKE", "PANDA", "KOALA", "GOOSE", "OTTER", "BISON", "HYENA", "LEMUR", "MOOSE", "SKUNK", "SLOTH", "TROUT", "CRANE", "SNAIL", "ROBIN"], "misc": ["HOUSE", "CHAIR", "TABLE", "PHONE", "CLOCK", "PLANT", "RIVER", "BEACH", "CLOUD", "STORM", "LIGHT", "GREEN", "MUSIC", "DREAM", "SMILE", "HEART", "WORLD", "TRAIN", "PLANE", "TRUCK", "PAPER", "BRUSH", "GLASS", "STONE"] }, "tr": { "food": ["EKMEK", "ARMUT", "KİRAZ", "İNCİR", "LİMON", "KAVUN", "NOHUT", "ÇORBA", "BÖREK", "KEBAP", "PİLAV", "SİMİT", "REÇEL", "SALÇA", "KABAK", "HAVUÇ", "MARUL", "SOĞAN", "BİBER", "HELVA", "LOKUM", "CEVİZ"], "animals": ["ASLAN", "KÖPEK", "TAVUK", "HOROZ", "TİLKİ", "GEYİK", "ZEBRA", "YILAN", "SERÇE", "BALIK", "KOYUN", "PANDA", "KİRPİ", "YUNUS", "ÖRDEK", "KATIR", "MANDA", "ÇAKAL", "VAŞAK", "AKREP", "BÖCEK", "HİNDİ"], "misc": ["KİTAP", "KALEM", "BAHÇE", "DENİZ", "NEHİR", "ORMAN", "BULUT", "GÜNEŞ", "ÇİÇEK", "ŞEHİR", "SOKAK", "KÖPRÜ", "SARAY", "ARABA", "RADYO", "KAĞIT", "TAHTA", "DUVAR", "ÇATAL", "KAŞIK", "BIÇAK", "TABAK", "YATAK", "PERDE", "CADDE", "TATİL", "MÜZİK", "RESİM"] }, "es": { "food": ["ARROZ", "LECHE", "QUESO", "FRUTA", "MANGO", "LIMON", "MELON", "HUEVO", "CARNE", "SALSA", "DULCE", "POLLO", "PASTA", "TORTA", "MENTA", "CREMA", "TRIGO", "CEBRA", "BERRO", "PIZZA", "SIDRA"], "animals": ["PERRO", "TIGRE", "CEBRA", "RATON", "CERDO", "OVEJA", "CABRA", "BURRO", "ZORRO", "PULPO", "GANSO", "PANDA", "CISNE", "MOSCA", "LLAMA", "GALLO", "PULGA", "HIENA", "LINCE", "COBRA", "MIRLO"], "misc": ["LIBRO", "SILLA", "COCHE", "AVION", "BARCO", "PLAYA", "CAMPO", "CIELO", "ARBOL", "CALLE", "PLAZA", "MUSEO", "RELOJ", "PAPEL", "LAPIZ", "CARTA", "NOCHE", "TARDE", "VERDE", "MUNDO", "PLATO", "PARED", "TECHO", "PIANO", "RADIO", "GLOBO", "LENTE"] } };
 const FIREBASE = { apiKey: "AIzaSyAGx-1ZAFTDngrz-wSfbbuAD0_dIEERZjA", authDomain: "khammen-be92e.firebaseapp.com", projectId: "khammen-be92e", storageBucket: "khammen-be92e.firebasestorage.app", messagingSenderId: "738352573213", appId: "1:738352573213:web:5eb57cbf7a5b4126bdcff4" };
+const LANGS = {
+  ar: {
+    name: "العربية",
+    flag: "🇵🇸",
+    dir: "rtl",
+    rows: ["ضصثقفغعهخحج", "شسيبلاتنمكط", "ذءؤرئةوزظد⌫"],
+    normalize: (s) => s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"),
+    title: "خمّن الكلمة",
+    tabGame: "اللعبة",
+    tabChallenge: "تحدّي",
+    tabSettings: "الإعدادات",
+    daily: "كلمة اليوم",
+    free: "لعب حر",
+    all: "الكل",
+    cats: { food: "أكل", animals: "حيوانات", pal: "فلسطيني", misc: "منوعات" },
+    hit: "مكانه صح",
+    near: "موجود بمكان تاني",
+    miss: "مش موجود",
+    category: (c) => `التصنيف: ${c}`,
+    challenged: "صاحبك بيتحدّاك! خمّن كلمته",
+    short: "الكلمة لازم تكون 5 حروف",
+    left: (n) => `باقي ${n} محاولات`,
+    won: (n) => `أحسنت! جبتها من ${n} 🎉`,
+    lost: (w) => `خلصت المحاولات. الكلمة: ${w}`,
+    hintBtn: "💡 تلميحة",
+    hint: (n, c) => `تلميحة: الحرف رقم ${n} من اليمين هو «${c}»`,
+    copied: "تم النسخ",
+    heat: ["ابدأ التخمين", "بارد", "دافي", "قرّبت كتير", "بالزبط!"],
+    heatLabel: "قديش قرّبت",
+    enter: "تأكيد",
+    erase: "امسح",
+    word: "الكلمة",
+    tries: (n) => `${n} من 6 محاولات`,
+    nextTime: "المرة الجاية بتزبط",
+    copyResult: "انسخ النتيجة",
+    next: "الكلمة الجاية بعد",
+    newWord: "كلمة جديدة",
+    challengeFriend: "تحدّى صاحبك",
+    challengeText: "اختار كلمة سرية من 5 حروف، وبيطلعلك رابط تبعته.",
+    secret: "كلمتك السرية",
+    makeLink: "اعمل رابط",
+    invalid: "لازم كلمة من 5 حروف بدون مسافات",
+    linkCopied: "انتسخ الرابط، ابعته لصاحبك",
+    linkCopy: "انسخ الرابط وابعته لصاحبك",
+    leaders: "المتصدرين",
+    yourName: "اسمك باللعبة",
+    save: "حفظ",
+    points: (n) => `${n} نقطة`,
+    boardNote: "النقاط من أول كلمة يومية بتخلصها: كل ما خمّنت أسرع، أخدت أكتر.",
+    loading: "عم نحمّل…",
+    unavailable: "المتصدرين مش متاحين هلأ. جرّب تحدّث الصفحة.",
+    saveFail: "ما انحفظت النقاط. جرّب تحدّث الصفحة.",
+    nameFail: "ما قدرنا نحفظ الاسم.",
+    language: "اللغة",
+    theme: "المظهر",
+    auto: "حسب الجهاز",
+    light: "نهاري",
+    dark: "ليلي",
+    size: "حجم الخط",
+    sm: "صغير",
+    md: "عادي",
+    lg: "كبير",
+    stats: ["🔥 السلسلة", "أطول سلسلة", "لعبت", "فزت"],
+    howTitle: "كيف تلعب",
+    howLead: "خمّن الكلمة المكوّنة من 5 حروف خلال 6 محاولات.",
+    colors: "شو بتعني الألوان؟",
+    letters: "ملاحظة على الحروف",
+    writes: "بتنكتب",
+    maps: [[["أ", "إ", "آ"], "ا"], [["ى"], "ي"]],
+    sample: ["ز", "ي", "ت"],
+    contact: "تواصل معنا",
+    types: ["مشكلة", "اقتراح", "كلمة جديدة"],
+    message: "احكيلنا…",
+    reach: "إيميلك أو حسابك (اختياري، إذا بدك رد)",
+    send: "إرسال",
+    empty: "اكتب رسالتك أول",
+    sending: "عم نبعت…",
+    sent: "وصلتنا رسالتك، شكراً إلك 🙏",
+    sendFail: "ما انبعتت الرسالة. جرّب كمان شوي.",
+    support: "ادعم اللعبة",
+    supportText: ["اللعبة مجانية للكل، ورح تضل هيك.", "أنا مطوّر فلسطيني، وبشتغل عليها عشان يكون إلنا لعبة عربية حلوة. إذا استمتعت فيها وحابب تكون جزء من تطويرها، دعمك بيفرق: كلمات أكتر، وميزات جديدة.", "ومشاركتها مع صحابك دعم كبير كمان."],
+    copy: "انسخ",
+    didCopy: "انتسخ ✓",
+    paypal: "ادعم عبر PayPal",
+    about: "حول اللعبة والخصوصية",
+    aboutText: ["لعبة كلمات بنكهة فلسطينية.", "اسمك ونقاطك بيظهروا للكل بلوحة المتصدرين. رسائل «تواصل معنا» بيشوفها المطوّر بس. إعداداتك محفوظة على جهازك."],
+    share: "شارك اللعبة مع صحابك",
+    shared: "انتسخ الرابط ✓",
+    made: "صُنعت في فلسطين 🇵🇸"
+  },
+  en: {
+    name: "English",
+    flag: "🇬🇧",
+    dir: "ltr",
+    rows: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM⌫"],
+    normalize: (s) => s.toUpperCase(),
+    title: "Guess the Word",
+    tabGame: "Play",
+    tabChallenge: "Challenge",
+    tabSettings: "Settings",
+    daily: "Daily word",
+    free: "Free play",
+    all: "All",
+    cats: { food: "Food", animals: "Animals", misc: "Mixed" },
+    hit: "Right spot",
+    near: "Wrong spot",
+    miss: "Not in word",
+    category: (c) => `Category: ${c}`,
+    challenged: "A friend challenged you! Guess their word",
+    short: "The word needs 5 letters",
+    left: (n) => `${n} ${n === 1 ? "try" : "tries"} left`,
+    won: (n) => `Nice! Solved in ${n} 🎉`,
+    lost: (w) => `Out of tries. The word was ${w}`,
+    hintBtn: "💡 Hint",
+    hint: (n, c) => `Hint: letter ${n} is ${c}`,
+    copied: "Copied",
+    heat: ["Start guessing", "Cold", "Warm", "Very close", "Got it!"],
+    heatLabel: "How close you are",
+    enter: "Enter",
+    erase: "Delete",
+    word: "The word",
+    tries: (n) => `${n} of 6 tries`,
+    nextTime: "Next time",
+    copyResult: "Copy result",
+    next: "Next word in",
+    newWord: "New word",
+    challengeFriend: "Challenge a friend",
+    challengeText: "Pick a secret 5-letter word and get a link to send.",
+    secret: "Your secret word",
+    makeLink: "Create link",
+    invalid: "Use exactly 5 letters, no spaces",
+    linkCopied: "Link copied. Send it to your friend",
+    linkCopy: "Copy the link and send it to your friend",
+    leaders: "Leaderboard",
+    yourName: "Your player name",
+    save: "Save",
+    points: (n) => `${n} pts`,
+    boardNote: "Points come from the first daily word you finish each day. Fewer tries, more points.",
+    loading: "Loading…",
+    unavailable: "The leaderboard is unavailable. Try reloading.",
+    saveFail: "Your points were not saved. Try reloading.",
+    nameFail: "Your name was not saved.",
+    language: "Language",
+    theme: "Theme",
+    auto: "Device",
+    light: "Light",
+    dark: "Dark",
+    size: "Text size",
+    sm: "Small",
+    md: "Normal",
+    lg: "Large",
+    stats: ["🔥 Streak", "Best streak", "Played", "Won"],
+    howTitle: "How to play",
+    howLead: "Guess the 5-letter word in 6 tries.",
+    colors: "What do the colors mean?",
+    sample: ["W", "O", "R"],
+    contact: "Contact us",
+    types: ["Problem", "Suggestion", "New word"],
+    message: "Tell us…",
+    reach: "Email or handle (optional, for a reply)",
+    send: "Send",
+    empty: "Write your message first",
+    sending: "Sending…",
+    sent: "We got your message. Thank you 🙏",
+    sendFail: "Message not sent. Try again later.",
+    support: "Support the game",
+    supportText: ["The game is free for everyone and will stay that way.", "I'm a Palestinian developer building it in my own time. If you enjoy it and want to be part of what comes next, your support helps add more words and features.", "Sharing it with friends is great support too."],
+    copy: "Copy",
+    didCopy: "Copied ✓",
+    paypal: "Support via PayPal",
+    about: "About and privacy",
+    aboutText: ["A word game with a Palestinian touch.", "Your name and points are visible to everyone on the leaderboard. Contact messages are seen only by the developer. Settings stay on your device."],
+    share: "Share the game",
+    shared: "Link copied ✓",
+    made: "Made in Palestine 🇵🇸"
+  },
+  tr: {
+    name: "Türkçe",
+    flag: "🇹🇷",
+    dir: "ltr",
+    rows: ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ⌫"],
+    normalize: (s) => s.toLocaleUpperCase("tr"),
+    title: "Kelimeyi Bil",
+    tabGame: "Oyun",
+    tabChallenge: "Meydan oku",
+    tabSettings: "Ayarlar",
+    daily: "Günün kelimesi",
+    free: "Serbest oyun",
+    all: "Tümü",
+    cats: { food: "Yiyecek", animals: "Hayvanlar", misc: "Karışık" },
+    hit: "Doğru yerde",
+    near: "Yanlış yerde",
+    miss: "Kelimede yok",
+    category: (c) => `Kategori: ${c}`,
+    challenged: "Arkadaşın meydan okuyor! Kelimesini bil",
+    short: "Kelime 5 harfli olmalı",
+    left: (n) => `${n} hakkın kaldı`,
+    won: (n) => `Harika! ${n}. denemede bildin 🎉`,
+    lost: (w) => `Hakkın bitti. Kelime: ${w}`,
+    hintBtn: "💡 İpucu",
+    hint: (n, c) => `İpucu: ${n}. harf ${c}`,
+    copied: "Kopyalandı",
+    heat: ["Tahmine başla", "Soğuk", "Ilık", "Çok yaklaştın", "Bildin!"],
+    heatLabel: "Ne kadar yaklaştın",
+    enter: "Onayla",
+    erase: "Sil",
+    word: "Kelime",
+    tries: (n) => `6 denemede ${n}.`,
+    nextTime: "Bir dahaki sefere",
+    copyResult: "Sonucu kopyala",
+    next: "Sıradaki kelimeye",
+    newWord: "Yeni kelime",
+    challengeFriend: "Arkadaşına meydan oku",
+    challengeText: "5 harfli gizli bir kelime seç, göndereceğin bağlantıyı al.",
+    secret: "Gizli kelimen",
+    makeLink: "Bağlantı oluştur",
+    invalid: "Boşluksuz tam 5 harf yaz",
+    linkCopied: "Bağlantı kopyalandı, arkadaşına gönder",
+    linkCopy: "Bağlantıyı kopyalayıp arkadaşına gönder",
+    leaders: "Liderlik tablosu",
+    yourName: "Oyuncu adın",
+    save: "Kaydet",
+    points: (n) => `${n} puan`,
+    boardNote: "Puan, her gün bitirdiğin ilk günlük kelimeden gelir. Az deneme, çok puan.",
+    loading: "Yükleniyor…",
+    unavailable: "Liderlik tablosuna ulaşılamıyor. Sayfayı yenile.",
+    saveFail: "Puanın kaydedilmedi. Sayfayı yenile.",
+    nameFail: "Adın kaydedilemedi.",
+    language: "Dil",
+    theme: "Tema",
+    auto: "Cihaz",
+    light: "Açık",
+    dark: "Koyu",
+    size: "Yazı boyutu",
+    sm: "Küçük",
+    md: "Normal",
+    lg: "Büyük",
+    stats: ["🔥 Seri", "En uzun seri", "Oynanan", "Kazanılan"],
+    howTitle: "Nasıl oynanır",
+    howLead: "5 harfli kelimeyi 6 denemede bul.",
+    colors: "Renkler ne anlama geliyor?",
+    sample: ["K", "E", "L"],
+    contact: "Bize ulaşın",
+    types: ["Sorun", "Öneri", "Yeni kelime"],
+    message: "Bize yaz…",
+    reach: "E-posta veya hesap (isteğe bağlı)",
+    send: "Gönder",
+    empty: "Önce mesajını yaz",
+    sending: "Gönderiliyor…",
+    sent: "Mesajın ulaştı. Teşekkürler 🙏",
+    sendFail: "Mesaj gönderilemedi. Sonra tekrar dene.",
+    support: "Oyuna destek ol",
+    supportText: ["Oyun herkese ücretsiz ve öyle kalacak.", "Filistinli bir geliştiriciyim. Oyunu sevdiysen ve gelişmesine katkıda bulunmak istersen, desteğin yeni kelimeler ve özellikler demek.", "Arkadaşlarınla paylaşman da büyük bir destek."],
+    copy: "Kopyala",
+    didCopy: "Kopyalandı ✓",
+    paypal: "PayPal ile destek ol",
+    about: "Hakkında ve gizlilik",
+    aboutText: ["Filistin dokunuşlu bir kelime oyunu.", "Adın ve puanın liderlik tablosunda herkese görünür. Mesajlarını yalnızca geliştirici görür. Ayarların cihazında kalır."],
+    share: "Oyunu paylaş",
+    shared: "Bağlantı kopyalandı ✓",
+    made: "Filistin'de yapıldı 🇵🇸"
+  },
+  es: {
+    name: "Español",
+    flag: "🇪🇸",
+    dir: "ltr",
+    rows: ["QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM⌫"],
+    normalize: (s) => s.toUpperCase().replace(/[ÁÉÍÓÚÜ]/g, (c) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(c)]),
+    title: "Adivina la palabra",
+    tabGame: "Jugar",
+    tabChallenge: "Reto",
+    tabSettings: "Ajustes",
+    daily: "Palabra del día",
+    free: "Juego libre",
+    all: "Todas",
+    cats: { food: "Comida", animals: "Animales", misc: "Variado" },
+    hit: "Lugar correcto",
+    near: "Otro lugar",
+    miss: "No está",
+    category: (c) => `Categoría: ${c}`,
+    challenged: "¡Te han retado! Adivina la palabra",
+    short: "La palabra necesita 5 letras",
+    left: (n) => `Te quedan ${n} intentos`,
+    won: (n) => `¡Bien! Lo lograste en ${n} 🎉`,
+    lost: (w) => `Sin intentos. La palabra era ${w}`,
+    hintBtn: "💡 Pista",
+    hint: (n, c) => `Pista: la letra ${n} es ${c}`,
+    copied: "Copiado",
+    heat: ["Empieza a adivinar", "Frío", "Tibio", "Muy cerca", "¡Exacto!"],
+    heatLabel: "Qué tan cerca estás",
+    enter: "Enviar",
+    erase: "Borrar",
+    word: "La palabra",
+    tries: (n) => `${n} de 6 intentos`,
+    nextTime: "La próxima será",
+    copyResult: "Copiar resultado",
+    next: "Próxima palabra en",
+    newWord: "Nueva palabra",
+    challengeFriend: "Reta a un amigo",
+    challengeText: "Elige una palabra secreta de 5 letras y comparte el enlace.",
+    secret: "Tu palabra secreta",
+    makeLink: "Crear enlace",
+    invalid: "Usa exactamente 5 letras, sin espacios",
+    linkCopied: "Enlace copiado. Envíaselo a tu amigo",
+    linkCopy: "Copia el enlace y envíaselo a tu amigo",
+    leaders: "Clasificación",
+    yourName: "Tu nombre de jugador",
+    save: "Guardar",
+    points: (n) => `${n} pts`,
+    boardNote: "Los puntos salen de la primera palabra diaria que termines. Menos intentos, más puntos.",
+    loading: "Cargando…",
+    unavailable: "La clasificación no está disponible. Recarga la página.",
+    saveFail: "No se guardaron tus puntos. Recarga la página.",
+    nameFail: "No se pudo guardar tu nombre.",
+    language: "Idioma",
+    theme: "Tema",
+    auto: "Dispositivo",
+    light: "Claro",
+    dark: "Oscuro",
+    size: "Tamaño del texto",
+    sm: "Pequeño",
+    md: "Normal",
+    lg: "Grande",
+    stats: ["🔥 Racha", "Mejor racha", "Jugadas", "Ganadas"],
+    howTitle: "Cómo jugar",
+    howLead: "Adivina la palabra de 5 letras en 6 intentos.",
+    colors: "¿Qué significan los colores?",
+    letters: "Sobre las letras",
+    writes: "se escribe",
+    maps: [[["Á", "É", "Í"], "AEI"]],
+    sample: ["S", "O", "L"],
+    contact: "Contáctanos",
+    types: ["Problema", "Sugerencia", "Palabra nueva"],
+    message: "Cuéntanos…",
+    reach: "Correo o usuario (opcional)",
+    send: "Enviar mensaje",
+    empty: "Escribe tu mensaje primero",
+    sending: "Enviando…",
+    sent: "Recibimos tu mensaje. Gracias 🙏",
+    sendFail: "No se envió. Inténtalo más tarde.",
+    support: "Apoya el juego",
+    supportText: ["El juego es gratis para todos y seguirá así.", "Soy un desarrollador palestino. Si te gusta y quieres ser parte de lo que viene, tu apoyo ayuda a añadir más palabras y funciones.", "Compartirlo con tus amigos también es un gran apoyo."],
+    copy: "Copiar",
+    didCopy: "Copiado ✓",
+    paypal: "Apoyar con PayPal",
+    about: "Acerca y privacidad",
+    aboutText: ["Un juego de palabras con un toque palestino.", "Tu nombre y puntos son visibles para todos en la clasificación. Los mensajes solo los ve el desarrollador. Los ajustes se quedan en tu dispositivo."],
+    share: "Compartir el juego",
+    shared: "Enlace copiado ✓",
+    made: "Hecho en Palestina 🇵🇸"
+  }
+};
 const { useState, useReducer, useEffect, useMemo, useRef, useCallback, memo } = React;
-const LISTS = Object.fromEntries(Object.entries(CATS).map(([k, [, words]]) => [k, [...new Set(words.split(" "))].filter((w) => w.length === 5)]));
-const WORDS = [...new Set(Object.values(LISTS).flat())];
-const catOf = (w) => CATS[Object.keys(LISTS).find((k) => LISTS[k].includes(w))][0];
-const ROWS = ["ضصثقفغعهخحج", "شسيبلاتنمكط", "ذءؤرئةوزظد⌫"];
-const LABEL = { hit: "مكانه صح", near: "موجود بمكان تاني", miss: "مش موجود" };
+const LangContext = React.createContext(LANGS.ar);
+const useT = () => React.useContext(LangContext);
+const wordsOf = (lang) => Object.values(WORDLISTS[lang]).flat();
+const catOf = (lang, w) => Object.keys(WORDLISTS[lang]).find((k) => WORDLISTS[lang][k].includes(w));
 const RANK = { miss: 1, near: 2, hit: 3 };
-const norm = (s) => s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي");
+const lettersOf = (lang) => LANGS[lang].rows.join("").replace("⌫", "");
+const validWord = (lang, w) => w.length === 5 && [...w].every((c) => lettersOf(lang).includes(c));
 const dayNumber = () => {
   const d = /* @__PURE__ */ new Date();
   return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
@@ -111,54 +522,75 @@ function score(guess, answer) {
 }
 const isWon = (g) => g.guesses.includes(g.answer);
 const isDone = (g) => isWon(g) || g.guesses.length === 6;
-const endMessage = (g) => isWon(g) ? `أحسنت! جبتها من ${g.guesses.length} 🎉` : `خلصت المحاولات. الكلمة: ${g.answer}`;
-function newGame(mode, cat = "all", previous) {
+const endMessage = (g) => isWon(g) ? { k: "won", a: [g.guesses.length] } : { k: "lost", a: [g.answer] };
+const encodeWord = (w) => btoa(String.fromCharCode(...new TextEncoder().encode(w)));
+const challenge = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const lang = q.get("l") ?? "ar";
+    const word = new TextDecoder().decode(Uint8Array.from(atob(q.get("w").replace(/ /g, "+")), (c) => c.charCodeAt(0)));
+    return LANGS[lang] && validWord(lang, word) ? { lang, word } : null;
+  } catch {
+    return null;
+  }
+})();
+const dailyKey = (lang) => lang === "ar" ? "kk-daily2" : `kk-daily2-${lang}`;
+function newGame({ lang, mode, cat = "all", previous }) {
   const today = dayNumber();
   let answer, guesses = [];
-  if (mode === "daily") {
-    answer = WORDS[today * 37 % WORDS.length];
-    const saved = store.get("kk-daily2");
+  if (mode === "challenge") answer = challenge.word;
+  else if (mode === "daily") {
+    const words = wordsOf(lang);
+    answer = words[today * 37 % words.length];
+    const saved = store.get(dailyKey(lang));
     if (saved?.day === today) ({ answer, guesses } = saved);
   } else {
-    const list = cat === "all" ? WORDS : LISTS[cat];
+    const list = cat === "all" ? wordsOf(lang) : WORDLISTS[lang][cat];
     do
       answer = list[Math.floor(Math.random() * list.length)];
     while (answer === previous);
   }
-  const game = { mode, cat, today, answer, guesses, cur: "", shake: 0 };
-  return { ...game, msg: isDone(game) ? endMessage(game) : `التصنيف: ${catOf(answer)}` };
+  const game = { lang, mode, cat, today, answer, guesses, cur: "", shake: 0, hinted: false };
+  return { ...game, msg: isDone(game) ? endMessage(game) : mode === "challenge" ? { k: "challenged" } : { k: "category", cat: catOf(lang, answer) } };
 }
+const firstGame = (lang) => newGame({ lang, mode: challenge ? "challenge" : "daily" });
 function reducer(game, action) {
   if (action.type === "start") return action.game;
   if (action.type === "msg") return { ...game, msg: action.msg };
   if (isDone(game)) return game;
+  if (action.type === "hint") {
+    const found = (i2) => game.guesses.some((g) => g[i2] === game.answer[i2]);
+    const i = [0, 1, 2, 3, 4].find((i2) => !found(i2));
+    return i === void 0 ? game : { ...game, hinted: true, msg: { k: "hint", a: [i + 1, game.answer[i]] } };
+  }
   const { key } = action;
   if (key === "⌫") return { ...game, cur: game.cur.slice(0, -1) };
   if (key !== "Enter") return game.cur.length < 5 ? { ...game, cur: game.cur + key } : game;
-  if (game.cur.length < 5) return { ...game, msg: "الكلمة لازم تكون 5 حروف", shake: game.shake + 1 };
+  if (game.cur.length < 5) return { ...game, msg: { k: "short" }, shake: game.shake + 1 };
   const next = { ...game, guesses: [...game.guesses, game.cur], cur: "", shake: 0 };
-  next.msg = isDone(next) ? endMessage(next) : `باقي ${6 - next.guesses.length} محاولات`;
+  next.msg = isDone(next) ? endMessage(next) : { k: "left", a: [6 - next.guesses.length] };
   return next;
 }
 function useSettings() {
-  const [settings, setSettings] = useState(() => ({ theme: "auto", size: "md", ...store.get("kk-settings") }));
+  const [settings, setSettings] = useState(() => ({ theme: "dark", size: "md", lang: "ar", ...store.get("kk-settings2"), ...challenge && { lang: challenge.lang } }));
   useEffect(() => {
     const root = document.documentElement;
     if (settings.theme === "auto") delete root.dataset.theme;
     else root.dataset.theme = settings.theme;
     root.style.fontSize = SIZES[settings.size];
-    store.set("kk-settings", settings);
+    store.set("kk-settings2", settings);
   }, [settings]);
   return [settings, (patch) => setSettings((s) => ({ ...s, ...patch }))];
 }
 function useLeaderboard(result) {
   const [state, setState] = useState({ players: [], myId: null, ready: false, error: "" });
   const save = useRef(null);
+  const feedback = useRef(null);
   const attempted = useRef(0);
   const patch = (p) => setState((s) => ({ ...s, ...p }));
   useEffect(() => {
     let unsubscribe, cancelled = false;
-    const fail = () => patch({ ready: false, error: "المتصدرين مش متاحين هلأ. جرّب تحدّث الصفحة." });
+    const fail = () => patch({ ready: false, error: "unavailable" });
     (async () => {
       const base = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
       const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map((n) => import(base + n + ".js")));
@@ -167,6 +599,7 @@ function useLeaderboard(result) {
       if (cancelled) return;
       const db = F.getFirestore(app);
       save.current = (data) => F.setDoc(F.doc(db, "players", myId), data);
+      feedback.current = (data) => F.addDoc(F.collection(db, "feedback"), { ...data, uid: myId, at: Date.now() });
       unsubscribe = F.onSnapshot(F.collection(db, "players"), (snap) => {
         const players = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
         const known = players.some((p) => p.id === myId) || !snap.metadata?.fromCache;
@@ -189,17 +622,19 @@ function useLeaderboard(result) {
       wins: me.wins + (result.won ? 1 : 0),
       played: me.played + 1,
       lastDay: result.day
-    }).catch(() => patch({ error: "ما انحفظت النقاط. جرّب تحدّث الصفحة." }));
+    }).catch(() => patch({ error: "saveFail" }));
   }, [state.ready, me, result]);
   const join = (name) => {
     const { id, ...data } = me ?? {};
-    return save.current({ points: 0, wins: 0, played: 0, lastDay: 0, ...data, name }).catch(() => patch({ error: "ما قدرنا نحفظ الاسم." }));
+    return save.current({ points: 0, wins: 0, played: 0, lastDay: 0, ...data, name }).catch(() => patch({ error: "nameFail" }));
   };
-  return { ...state, me, join };
+  const send = (data) => feedback.current ? feedback.current(data) : Promise.reject(new Error("offline"));
+  return { ...state, me, join, send };
 }
-const Key = memo(({ k, state, onPress }) => /* @__PURE__ */ React.createElement("button", { className: state, "aria-label": k === "⌫" ? "امسح" : void 0, onClick: () => onPress(k) }, k));
+const Key = memo(({ k, state, erase, onPress }) => /* @__PURE__ */ React.createElement("button", { className: state, "aria-label": k === "⌫" ? erase : void 0, onClick: () => onPress(k) }, k));
 function Board({ answer, guesses, cur, shake }) {
-  return /* @__PURE__ */ React.createElement("div", { id: "board" }, Array.from({ length: 6 }, (_, i) => {
+  const t = useT();
+  return /* @__PURE__ */ React.createElement("div", { id: "board", dir: t.dir }, Array.from({ length: 6 }, (_, i) => {
     const guess = guesses[i];
     const result = guess && score(guess, answer);
     const active = i === guesses.length;
@@ -209,13 +644,14 @@ function Board({ answer, guesses, cur, shake }) {
       {
         key: j,
         className: `tile ${result?.[j] ?? ""}`,
-        "aria-label": result ? `${guess[j]} ${LABEL[result[j]]}` : void 0
+        "aria-label": result ? `${guess[j]} ${t[result[j]]}` : void 0
       },
       text[j]
     )));
   }));
 }
 function Leaderboard({ players, myId, me, ready, error, join }) {
+  const t = useT();
   const [draft, setDraft] = useState(null);
   const top = [...players].sort((a, b) => b.points - a.points || a.played - b.played).slice(0, 20);
   const submit = (e) => {
@@ -224,25 +660,170 @@ function Leaderboard({ players, myId, me, ready, error, join }) {
     if (name) join(name);
     document.activeElement.blur();
   };
-  return /* @__PURE__ */ React.createElement("section", { id: "players" }, /* @__PURE__ */ React.createElement("h2", null, "المتصدرين"), ready && /* @__PURE__ */ React.createElement("form", { id: "join", onSubmit: submit }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("section", { id: "players" }, /* @__PURE__ */ React.createElement("h2", null, t.leaders), ready && /* @__PURE__ */ React.createElement("form", { id: "join", onSubmit: submit }, /* @__PURE__ */ React.createElement(
     "input",
     {
       maxLength: "20",
-      placeholder: "اسمك باللعبة",
-      "aria-label": "اسمك باللعبة",
+      placeholder: t.yourName,
+      "aria-label": t.yourName,
       autoComplete: "off",
       value: draft ?? me?.name ?? "",
       onChange: (e) => setDraft(e.target.value)
     }
-  ), /* @__PURE__ */ React.createElement("button", null, "حفظ")), /* @__PURE__ */ React.createElement("ol", { id: "list" }, top.map((p, i) => /* @__PURE__ */ React.createElement("li", { key: p.id, className: p.id === myId ? "me" : void 0 }, /* @__PURE__ */ React.createElement("span", null, i + 1, ". ", p.name), /* @__PURE__ */ React.createElement("span", null, p.points, " نقطة")))), /* @__PURE__ */ React.createElement("p", null, error || (ready ? "النقاط من كلمة اليوم بس: كل ما خمّنت أسرع، أخدت أكتر." : "عم نحمّل…")));
+  ), /* @__PURE__ */ React.createElement("button", null, t.save)), /* @__PURE__ */ React.createElement("ol", { id: "list" }, top.map((p, i) => /* @__PURE__ */ React.createElement("li", { key: p.id, className: p.id === myId ? "me" : void 0 }, /* @__PURE__ */ React.createElement("span", null, i + 1, ". ", /* @__PURE__ */ React.createElement("bdi", null, p.name)), /* @__PURE__ */ React.createElement("span", null, t.points(p.points))))), /* @__PURE__ */ React.createElement("p", null, error ? t[error] : ready ? t.boardNote : t.loading));
 }
 function Choice({ title, options, value, onChange }) {
   return /* @__PURE__ */ React.createElement("fieldset", null, /* @__PURE__ */ React.createElement("legend", null, title), /* @__PURE__ */ React.createElement("div", { className: "bar" }, options.map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-pressed": value === id, onClick: () => onChange(id) }, label))));
 }
+function useStats(result) {
+  const [stats, setStats] = useState(() => ({ played: 0, wins: 0, streak: 0, best: 0, day: 0, ...store.get("kk-stats") }));
+  useEffect(() => {
+    if (!result) return;
+    setStats((s) => {
+      if (s.day >= result.day) return s;
+      const streak = !result.won ? 0 : s.day === result.day - 1 ? s.streak + 1 : 1;
+      const next = { played: s.played + 1, wins: s.wins + (result.won ? 1 : 0), streak, best: Math.max(s.best, streak), day: result.day };
+      store.set("kk-stats", next);
+      return next;
+    });
+  }, [result]);
+  return { ...stats, streak: stats.day >= dayNumber() - 1 ? stats.streak : 0 };
+}
+function Stats({ played, wins, streak, best }) {
+  const t = useT();
+  return /* @__PURE__ */ React.createElement("dl", { className: "stats" }, [streak, best, played, wins].map((n, i) => /* @__PURE__ */ React.createElement("div", { key: i }, /* @__PURE__ */ React.createElement("dt", null, t.stats[i]), /* @__PURE__ */ React.createElement("dd", null, n))));
+}
+function Challenge({ lang }) {
+  const t = useT();
+  const [word, setWord] = useState("");
+  const [note, setNote] = useState("");
+  const [link, setLink] = useState("");
+  const create = async (e) => {
+    e.preventDefault();
+    const w = t.normalize(word.trim());
+    if (!validWord(lang, w)) {
+      setLink("");
+      setNote("invalid");
+      return;
+    }
+    const url = `${location.origin}${location.pathname}?l=${lang}&w=${encodeURIComponent(encodeWord(w))}`;
+    setLink(url);
+    try {
+      await navigator.clipboard.writeText(url);
+      setNote("linkCopied");
+    } catch {
+      setNote("linkCopy");
+    }
+  };
+  return /* @__PURE__ */ React.createElement("section", { className: "card" }, /* @__PURE__ */ React.createElement("h2", null, t.challengeFriend), /* @__PURE__ */ React.createElement("p", null, t.challengeText), /* @__PURE__ */ React.createElement("form", { className: "field", onSubmit: create }, /* @__PURE__ */ React.createElement("input", { type: "password", value: word, onChange: (e) => setWord(e.target.value), placeholder: t.secret, "aria-label": t.secret, autoComplete: "off" }), /* @__PURE__ */ React.createElement("button", null, t.makeLink)), note && /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, t[note]), link && /* @__PURE__ */ React.createElement("p", { className: "link", dir: "ltr" }, link));
+}
+function Heat({ answer, guesses }) {
+  const t = useT();
+  const last = guesses[guesses.length - 1];
+  const value = last ? score(last, answer).reduce((n, r) => n + { hit: 20, near: 10, miss: 0 }[r], 0) : 0;
+  const word = t.heat[!last ? 0 : value === 100 ? 4 : value >= 60 ? 3 : value >= 30 ? 2 : 1];
+  return /* @__PURE__ */ React.createElement("div", { className: "heat" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", null, word), /* @__PURE__ */ React.createElement("span", null, value, "%")), /* @__PURE__ */ React.createElement("meter", { min: "0", max: "100", value, "aria-label": t.heatLabel }));
+}
+function Countdown() {
+  const t = useT();
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t2 = setInterval(() => setNow(Date.now()), 1e3);
+    return () => clearInterval(t2);
+  }, []);
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const left = Math.max(0, Math.floor((midnight - now) / 1e3));
+  const pad = (n) => String(n).padStart(2, "0");
+  return /* @__PURE__ */ React.createElement("p", { className: "countdown" }, t.next, " ", /* @__PURE__ */ React.createElement("b", { dir: "ltr" }, pad(Math.floor(left / 3600)), ":", pad(Math.floor(left / 60) % 60), ":", pad(left % 60)));
+}
+const Confetti = () => /* @__PURE__ */ React.createElement("div", { className: "confetti", "aria-hidden": "true" }, Array.from({ length: 28 }, (_, i) => /* @__PURE__ */ React.createElement("i", { key: i, style: {
+  left: `${i * 37 % 100}%`,
+  animationDelay: `${0.9 + i % 7 * 0.08}s`,
+  background: `var(${["--gold", "--hit", "--fg"][i % 3]})`
+} })));
+const SUPPORT = [
+  { label: "Reflect", value: "0597350874", icon: "card" },
+  { label: "Jawwal Pay", value: "0597350874", icon: "phone" }
+];
+const PAYPAL = "https://paypal.me/moathkefayah";
+const ICONS = {
+  card: "M3 6h18v12H3zM3 10h18M7 15h4",
+  phone: "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2M10 10h4M12 8v4",
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"
+};
+const Icon = ({ name }) => /* @__PURE__ */ React.createElement("svg", { className: `payicon ${name}`, viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: ICONS[name] }));
+function CopyRow({ label, value, icon }) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+    } catch {
+    }
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "copyrow" }, /* @__PURE__ */ React.createElement(Icon, { name: icon }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, label), /* @__PURE__ */ React.createElement("span", { dir: "ltr" }, value)), /* @__PURE__ */ React.createElement("button", { onClick: copy }, copied ? t.didCopy : t.copy));
+}
+const TYPES = ["مشكلة", "اقتراح", "كلمة جديدة"];
+function Contact({ send }) {
+  const t = useT();
+  const [type, setType] = useState(TYPES[0]);
+  const [text, setText] = useState("");
+  const [contact, setContact] = useState("");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!text.trim()) {
+      setNote("empty");
+      return;
+    }
+    setBusy(true);
+    setNote("sending");
+    try {
+      await send({ type, text: text.trim(), contact: contact.trim() });
+      setText("");
+      setNote("sent");
+    } catch {
+      setNote("sendFail");
+    }
+    setBusy(false);
+  };
+  return /* @__PURE__ */ React.createElement("form", { className: "form", onSubmit: submit }, /* @__PURE__ */ React.createElement("div", { className: "bar" }, TYPES.map((v, i) => /* @__PURE__ */ React.createElement("button", { type: "button", key: v, "aria-pressed": type === v, onClick: () => setType(v) }, t.types[i]))), /* @__PURE__ */ React.createElement("textarea", { rows: "4", maxLength: "1000", value: text, onChange: (e) => setText(e.target.value), placeholder: t.message, "aria-label": t.message }), /* @__PURE__ */ React.createElement("input", { maxLength: "100", value: contact, onChange: (e) => setContact(e.target.value), placeholder: t.reach, "aria-label": t.reach }), /* @__PURE__ */ React.createElement("button", { className: "primary", disabled: busy }, t.send), note && /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, t[note]));
+}
+function ShareGame() {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const url = location.origin + location.pathname;
+  const share = async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: t.title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+      }
+    } catch {
+    }
+  };
+  return /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: share }, copied ? t.shared : t.share);
+}
+const Section = ({ icon, title, children }) => /* @__PURE__ */ React.createElement("details", { className: "section" }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, icon), title), /* @__PURE__ */ React.createElement("div", null, children));
+const Mini = ({ children, tone = "" }) => /* @__PURE__ */ React.createElement("span", { className: `mini ${tone}` }, children);
+function HowTo() {
+  const t = useT();
+  return /* @__PURE__ */ React.createElement("div", { className: "howto" }, /* @__PURE__ */ React.createElement("p", { className: "lead" }, t.howLead), /* @__PURE__ */ React.createElement("h3", null, t.colors), /* @__PURE__ */ React.createElement("ul", null, ["hit", "near", "miss"].map((tone, i) => /* @__PURE__ */ React.createElement("li", { key: tone }, /* @__PURE__ */ React.createElement(Mini, { tone }, t.sample[i]), /* @__PURE__ */ React.createElement("span", null, t[tone])))), t.maps && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", null, t.letters), /* @__PURE__ */ React.createElement("ul", null, t.maps.map(([from, to]) => /* @__PURE__ */ React.createElement("li", { key: to }, from.map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c }, c)), /* @__PURE__ */ React.createElement("span", { className: "arrow", "aria-label": t.writes }, t.dir === "rtl" ? "←" : "→"), [...to].map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c, tone: "gold" }, c)))))));
+}
+function About({ send }) {
+  const t = useT();
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("a", { className: "paylink", href: PAYPAL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icon, { name: "globe" }), t.paypal), /* @__PURE__ */ React.createElement("p", null, t.supportText[2])), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made));
+}
 function App() {
   const [tab, setTab] = useState("game");
   const [settings, updateSettings] = useSettings();
-  const [game, dispatch] = useReducer(reducer, "daily", newGame);
+  const [game, dispatch] = useReducer(reducer, settings.lang, firstGame);
+  const { lang } = game;
+  const t = LANGS[lang];
   const { mode, cat, answer, guesses, today } = game;
   const done = isDone(game);
   const won = isWon(game);
@@ -251,11 +832,20 @@ function App() {
     [mode, done, today, won, guesses.length]
   );
   const board = useLeaderboard(result);
+  const stats = useStats(result);
   useEffect(() => {
-    if (mode === "daily" && guesses.length) store.set("kk-daily2", { day: today, answer, guesses });
-  }, [mode, today, answer, guesses]);
+    if (mode === "daily" && guesses.length) store.set(dailyKey(lang), { day: today, answer, guesses });
+  }, [lang, mode, today, answer, guesses]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.title;
+  }, [lang]);
   const press = useCallback((key) => dispatch({ type: "press", key }), []);
-  const start = (m, c = cat) => dispatch({ type: "start", game: newGame(m, c, answer) });
+  const start = (m, c = cat) => dispatch({ type: "start", game: newGame({ lang, mode: m, cat: c, previous: answer }) });
+  const changeLang = (next) => {
+    updateSettings({ lang: next });
+    if (next !== lang) dispatch({ type: "start", game: newGame({ lang: next, mode: "daily" }) });
+  };
   useEffect(() => {
     if (tab !== "game") return;
     const onKey = (e) => {
@@ -263,14 +853,14 @@ function App() {
       if (e.key === "Enter") {
         if (e.target.tagName !== "BUTTON") press("Enter");
       } else if (e.key === "Backspace") press("⌫");
-      else {
-        const c = norm(e.key);
-        if (/^[ء-غف-ي]$/.test(c)) press(c);
+      else if (e.key.length === 1) {
+        const c = t.normalize(e.key);
+        if (lettersOf(lang).includes(c)) press(c);
       }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [tab, press]);
+  }, [tab, press, lang]);
   const keys = useMemo(() => {
     const map = {};
     guesses.forEach((g) => score(g, answer).forEach((r, i) => {
@@ -279,33 +869,43 @@ function App() {
     return map;
   }, [guesses, answer]);
   const share = async () => {
-    const rows = guesses.map((g) => "‏" + score(g, answer).map((r) => ({ hit: "🟩", near: "🟨", miss: "⬛" })[r]).join(""));
-    const text = `خمّن الكلمة ${won ? guesses.length : "X"}/6
+    const rows = guesses.map((g) => (t.dir === "rtl" ? "‏" : "") + score(g, answer).map((r) => ({ hit: "🟩", near: "🟨", miss: "⬛" })[r]).join(""));
+    const text = `${t.title} ${won ? guesses.length : "X"}/6
 ${rows.join("\n")}`;
     try {
       await navigator.clipboard.writeText(text);
-      dispatch({ type: "msg", msg: "تم النسخ" });
+      dispatch({ type: "msg", msg: { k: "copied" } });
     } catch {
-      dispatch({ type: "msg", msg: text });
+      dispatch({ type: "msg", msg: { k: "raw", a: [text] } });
     }
   };
-  return /* @__PURE__ */ React.createElement("main", { dir: "rtl", lang: "ar" }, /* @__PURE__ */ React.createElement("h1", null, "خمّن الكلمة"), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["game", "اللعبة"], ["settings", "الإعدادات"]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), tab === "settings" ? /* @__PURE__ */ React.createElement("div", { className: "settings" }, /* @__PURE__ */ React.createElement(
+  const { k, a = [], cat: msgCat } = game.msg;
+  const message = k === "raw" ? a[0] : k === "category" ? t.category(t.cats[msgCat]) : typeof t[k] === "function" ? t[k](...a) : t[k];
+  return /* @__PURE__ */ React.createElement(LangContext.Provider, { value: t }, /* @__PURE__ */ React.createElement("main", { dir: t.dir, lang }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h1", null, t.title), stats.streak > 0 && /* @__PURE__ */ React.createElement("span", { className: "streak" }, "🔥 ", stats.streak)), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["game", t.tabGame], ["challenge", t.tabChallenge], ["settings", t.tabSettings]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), tab === "challenge" ? /* @__PURE__ */ React.createElement(Challenge, { key: lang, lang }) : tab === "settings" ? /* @__PURE__ */ React.createElement("div", { className: "settings" }, /* @__PURE__ */ React.createElement(
     Choice,
     {
-      title: "المظهر",
-      value: settings.theme,
-      onChange: (theme) => updateSettings({ theme }),
-      options: [["auto", "حسب الجهاز"], ["light", "نهاري"], ["dark", "ليلي"]]
+      title: t.language,
+      value: lang,
+      onChange: changeLang,
+      options: Object.entries(LANGS).map(([id, l]) => [id, `${l.flag} ${l.name}`])
     }
   ), /* @__PURE__ */ React.createElement(
     Choice,
     {
-      title: "حجم الخط",
+      title: t.theme,
+      value: settings.theme,
+      onChange: (theme) => updateSettings({ theme }),
+      options: [["auto", t.auto], ["light", t.light], ["dark", t.dark]]
+    }
+  ), /* @__PURE__ */ React.createElement(
+    Choice,
+    {
+      title: t.size,
       value: settings.size,
       onChange: (size) => updateSettings({ size }),
-      options: [["sm", "صغير"], ["md", "عادي"], ["lg", "كبير"]]
+      options: [["sm", t.sm], ["md", t.md], ["lg", t.lg]]
     }
-  )) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, "كلمة اليوم"), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, "لعب حر")), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", "الكل"], ...Object.entries(CATS).map(([k, [label]]) => [k, label])].map(([k, label]) => /* @__PURE__ */ React.createElement("button", { key: k, "aria-pressed": cat === k, onClick: () => start("free", k) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, Object.entries(LABEL).map(([k, label]) => /* @__PURE__ */ React.createElement("span", { key: k }, /* @__PURE__ */ React.createElement("i", { className: k }), label))), /* @__PURE__ */ React.createElement(Board, { ...game }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, game.msg), done && /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { onClick: share }, "انسخ النتيجة"), mode === "free" && /* @__PURE__ */ React.createElement("button", { onClick: () => start("free") }, "كلمة جديدة")), /* @__PURE__ */ React.createElement("div", { id: "kb" }, ROWS.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k) => /* @__PURE__ */ React.createElement(Key, { key: k, k, state: keys[k], onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, "تأكيد"), /* @__PURE__ */ React.createElement(Leaderboard, { ...board })));
+  ), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(About, { send: board.send })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), done && won && /* @__PURE__ */ React.createElement(Confetti, { key: answer }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : /* @__PURE__ */ React.createElement("section", { className: "card result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("challenge") }, t.challengeFriend)), /* @__PURE__ */ React.createElement(Leaderboard, { ...board }))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
 })();
