@@ -114,6 +114,9 @@ textarea:focus-visible{outline:2px solid var(--gold)}
 img.payicon{padding:0;object-fit:cover}
 .payicon.card{background:#2563a8}
 .card .bar{margin-bottom:10px}
+.howto ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.howto ol.steps li{counter-increment:s}
+.howto ol.steps li::before{content:counter(s);flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold2);color:var(--gold);font-size:.8rem;font-weight:800}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 </head>
@@ -204,6 +207,8 @@ const LANGS = {
     md: "عادي",
     lg: "كبير",
     stats: ["🔥 السلسلة", "أطول سلسلة", "لعبت", "فزت"],
+    howChallengeTitle: "كيف تتحدّى صحابك؟",
+    howChallenge: ["اختار قسم من تبويب «تحدّي» واضغط «اعمل تحدّي».", "ابعت الرابط لصحابك. الكلمة عشوائية ولا حدا بيعرفها.", "أول واحد يحلّها بيربح، وبتنكشف الكلمة عند الجميع.", "الفائز بياخد نقاط وبيختار قسم التحدّي الجاي."],
     howTitle: "كيف تلعب",
     howLead: "خمّن الكلمة المكوّنة من 5 حروف خلال 6 محاولات.",
     colors: "شو بتعني الألوان؟",
@@ -308,6 +313,8 @@ const LANGS = {
     md: "Normal",
     lg: "Large",
     stats: ["🔥 Streak", "Best streak", "Played", "Won"],
+    howChallengeTitle: "How to challenge friends",
+    howChallenge: ["Pick a category in the Challenge tab and tap Create challenge.", "Send the link to your friends. The word is random and nobody knows it.", "The first to solve it wins, and the word is revealed to everyone.", "The winner earns points and picks the next category."],
     howTitle: "How to play",
     howLead: "Guess the 5-letter word in 6 tries.",
     colors: "What do the colors mean?",
@@ -409,6 +416,8 @@ const LANGS = {
     md: "Normal",
     lg: "Büyük",
     stats: ["🔥 Seri", "En uzun seri", "Oynanan", "Kazanılan"],
+    howChallengeTitle: "Arkadaşlarına nasıl meydan okursun?",
+    howChallenge: ["Meydan oku sekmesinde bir kategori seç ve «Meydan okuma oluştur»a dokun.", "Bağlantıyı arkadaşlarına gönder. Kelime rastgeledir, kimse bilmez.", "İlk bilen kazanır ve kelime herkese gösterilir.", "Kazanan puan alır ve sıradaki kategoriyi seçer."],
     howTitle: "Nasıl oynanır",
     howLead: "5 harfli kelimeyi 6 denemede bul.",
     colors: "Renkler ne anlama geliyor?",
@@ -510,6 +519,8 @@ const LANGS = {
     md: "Normal",
     lg: "Grande",
     stats: ["🔥 Racha", "Mejor racha", "Jugadas", "Ganadas"],
+    howChallengeTitle: "Cómo retar a tus amigos",
+    howChallenge: ["Elige una categoría en la pestaña Reto y pulsa Crear reto.", "Envía el enlace a tus amigos. La palabra es aleatoria y nadie la conoce.", "Gana quien la resuelva primero y la palabra se revela a todos.", "El ganador suma puntos y elige la próxima categoría."],
     howTitle: "Cómo jugar",
     howLead: "Adivina la palabra de 5 letras en 6 intentos.",
     colors: "¿Qué significan los colores?",
@@ -918,7 +929,7 @@ const Section = ({ icon, title, children }) => /* @__PURE__ */ React.createEleme
 const Mini = ({ children, tone = "" }) => /* @__PURE__ */ React.createElement("span", { className: `mini ${tone}` }, children);
 function HowTo() {
   const t = useT();
-  return /* @__PURE__ */ React.createElement("div", { className: "howto" }, /* @__PURE__ */ React.createElement("p", { className: "lead" }, t.howLead), /* @__PURE__ */ React.createElement("h3", null, t.colors), /* @__PURE__ */ React.createElement("ul", null, ["hit", "near", "miss"].map((tone, i) => /* @__PURE__ */ React.createElement("li", { key: tone }, /* @__PURE__ */ React.createElement(Mini, { tone }, t.sample[i]), /* @__PURE__ */ React.createElement("span", null, t[tone])))), t.maps && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", null, t.letters), /* @__PURE__ */ React.createElement("ul", null, t.maps.map(([from, to]) => /* @__PURE__ */ React.createElement("li", { key: to }, from.map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c }, c)), /* @__PURE__ */ React.createElement("span", { className: "arrow", "aria-label": t.writes }, t.dir === "rtl" ? "←" : "→"), [...to].map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c, tone: "gold" }, c)))))));
+  return /* @__PURE__ */ React.createElement("div", { className: "howto" }, /* @__PURE__ */ React.createElement("p", { className: "lead" }, t.howLead), /* @__PURE__ */ React.createElement("h3", null, t.colors), /* @__PURE__ */ React.createElement("ul", null, ["hit", "near", "miss"].map((tone, i) => /* @__PURE__ */ React.createElement("li", { key: tone }, /* @__PURE__ */ React.createElement(Mini, { tone }, t.sample[i]), /* @__PURE__ */ React.createElement("span", null, t[tone])))), t.maps && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", null, t.letters), /* @__PURE__ */ React.createElement("ul", null, t.maps.map(([from, to]) => /* @__PURE__ */ React.createElement("li", { key: to }, from.map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c }, c)), /* @__PURE__ */ React.createElement("span", { className: "arrow", "aria-label": t.writes }, t.dir === "rtl" ? "←" : "→"), [...to].map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c, tone: "gold" }, c)))))), /* @__PURE__ */ React.createElement("h3", null, t.howChallengeTitle), /* @__PURE__ */ React.createElement("ol", { className: "steps" }, t.howChallenge.map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, /* @__PURE__ */ React.createElement("span", null, step)))));
 }
 function About({ send }) {
   const t = useT();
