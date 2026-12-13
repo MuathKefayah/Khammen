@@ -160,6 +160,17 @@ header{position:relative}
 .tabs.admin-tabs{grid-template-columns:repeat(2,1fr)}
 header{padding-inline:46px;min-height:44px}header h1{font-size:clamp(1.5rem,7.5vw,2.2rem)}
 header{width:100%;box-sizing:border-box}
+.badges{width:100%;display:flex;flex-direction:column;gap:10px}
+.badges h3{margin:0;display:flex;align-items:center;gap:8px}.badges h3 small{color:var(--dim);font-weight:400}
+.badges ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badges li{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.badges li.off{opacity:.45}.badges li.on{border-color:var(--gold)}
+.badges .ic{font-size:1.5rem;flex:none;width:34px;text-align:center}
+.badges li div{display:flex;flex-direction:column;min-width:0}.badges li strong{font-size:.9rem}.badges li small{color:var(--dim);font-size:.75rem;line-height:1.4}
+.toast{position:fixed;z-index:70;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:360px;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px var(--shade);animation:popin .3s both}
+.toast>span{font-size:1.8rem}.toast div{display:flex;flex-direction:column}.toast small{color:var(--gold)}
+@media (max-width:340px){.badges ul{grid-template-columns:1fr}}
+.howto ol.steps.plain li::before{content:"•";border:0;width:1rem;font-size:1.2rem}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -176,8 +187,9 @@ if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("l
 <script>
 (() => {
 const SIZES = { sm: "87.5%", md: "100%", lg: "118%" };
-const WORDLISTS = { "ar": { "food": ["ليمون", "فلافل", "تفاحة", "سفرجل", "جوافة", "زيتون", "كنافة", "معمول", "مجدرة", "قطايف", "حلاوة", "بطاطا", "ملفوف", "سبانخ", "باميا", "جرجير", "كزبرة", "برقوق", "شمندر", "كستنا", "طحينة", "خبيزة", "شوربة", "مفتول", "هريسة"], "animals": ["فراشة", "عصفور", "دجاجة", "تمساح", "زرافة", "حمامة", "سنجاب", "حلزون", "نعامة", "بطريق", "دلفين", "طاووس", "جرادة", "جاموس", "ثعبان", "قنديل", "ببغاء", "صرصور", "خنفسة", "بعوضة", "كنغرو", "خرتيت", "غزالة"], "pal": ["مبارح", "هلقيت", "طنجرة", "كندرة", "بلوزة", "طابون", "دالية", "سنسلة", "مصطبة", "خابية", "حنفية", "مغرفة", "كباية", "صينية", "معلقة", "ختيار", "بسطار", "كوفية", "عباية", "ميجنا", "عتابا", "طبلية", "بابور", "يرغول", "شبابة"], "misc": ["مدرسة", "مكتبة", "حديقة", "سيارة", "طائرة", "مفتاح", "نافذة", "طاولة", "مسطرة", "حقيبة", "ملعقة", "جزيرة", "صحراء", "امطار", "مزارع", "مدينة", "جامعة", "كنيسة", "امانة", "صداقة", "سعادة", "شجاعة", "كرامة", "ذاكرة", "رسالة", "قصيدة", "حكاية", "مطرقة", "منشار", "مصباح", "مروحة", "ثلاجة", "غسالة", "وسادة", "خزانة", "ستارة", "سجادة", "صابون", "منديل", "محفظة", "نظارة", "جوارب", "فستان", "تنورة", "عمارة", "سفينة", "دراجة", "شاحنة", "زنبقة", "مهندس", "ممرضة", "طبيبة", "معلمة", "بحيرة", "غابات", "زلزال", "بركان", "عاصفة", "سحابة"], "cities": ["نابلس", "القدس", "اريحا", "بيسان", "سلفيت", "طوباس", "اسدود", "طبريا", "حلحول", "بلعين", "نعلين", "عرابة", "سخنين", "حوارة", "عصيرة", "برقين", "عمواس", "الغور", "النقب", "جرزيم", "عيبال"], "kitchen": ["تبولة", "عوامة", "قلاية", "فريكة", "مسقعة", "غريبة", "نعناع", "صنوبر", "كسكسي", "دوالي", "فطيرة", "عصيدة"], "heritage": ["تطريز", "مضافة", "ديوان", "مختار", "مواسم", "طاحون", "معصرة", "بيارة", "ناطور", "سنابل", "قمباز", "ضيافة", "شهامة", "فلاحة"] }, "en": { "food": ["APPLE", "BREAD", "GRAPE", "LEMON", "MANGO", "ONION", "PEACH", "PIZZA", "SALAD", "SUGAR", "HONEY", "OLIVE", "MELON", "BERRY", "PASTA", "CREAM", "JUICE", "WATER", "CANDY", "FLOUR", "SPICE", "TOAST", "STEAK", "COCOA"], "animals": ["HORSE", "SHEEP", "CAMEL", "TIGER", "ZEBRA", "MOUSE", "WHALE", "SHARK", "EAGLE", "SNAKE", "PANDA", "KOALA", "GOOSE", "OTTER", "BISON", "HYENA", "LEMUR", "MOOSE", "SKUNK", "SLOTH", "TROUT", "CRANE", "SNAIL", "ROBIN"], "misc": ["HOUSE", "CHAIR", "TABLE", "PHONE", "CLOCK", "PLANT", "RIVER", "BEACH", "CLOUD", "STORM", "LIGHT", "GREEN", "MUSIC", "DREAM", "SMILE", "HEART", "WORLD", "TRAIN", "PLANE", "TRUCK", "PAPER", "BRUSH", "GLASS", "STONE"] }, "tr": { "food": ["EKMEK", "ARMUT", "KİRAZ", "İNCİR", "LİMON", "KAVUN", "NOHUT", "ÇORBA", "BÖREK", "KEBAP", "PİLAV", "SİMİT", "REÇEL", "SALÇA", "KABAK", "HAVUÇ", "MARUL", "SOĞAN", "BİBER", "HELVA", "LOKUM", "CEVİZ"], "animals": ["ASLAN", "KÖPEK", "TAVUK", "HOROZ", "TİLKİ", "GEYİK", "ZEBRA", "YILAN", "SERÇE", "BALIK", "KOYUN", "PANDA", "KİRPİ", "YUNUS", "ÖRDEK", "KATIR", "MANDA", "ÇAKAL", "VAŞAK", "AKREP", "BÖCEK", "HİNDİ"], "misc": ["KİTAP", "KALEM", "BAHÇE", "DENİZ", "NEHİR", "ORMAN", "BULUT", "GÜNEŞ", "ÇİÇEK", "ŞEHİR", "SOKAK", "KÖPRÜ", "SARAY", "ARABA", "RADYO", "KAĞIT", "TAHTA", "DUVAR", "ÇATAL", "KAŞIK", "BIÇAK", "TABAK", "YATAK", "PERDE", "CADDE", "TATİL", "MÜZİK", "RESİM"] }, "es": { "food": ["ARROZ", "LECHE", "QUESO", "FRUTA", "MANGO", "LIMON", "MELON", "HUEVO", "CARNE", "SALSA", "DULCE", "POLLO", "PASTA", "TORTA", "MENTA", "CREMA", "TRIGO", "CEBRA", "BERRO", "PIZZA", "SIDRA"], "animals": ["PERRO", "TIGRE", "CEBRA", "RATON", "CERDO", "OVEJA", "CABRA", "BURRO", "ZORRO", "PULPO", "GANSO", "PANDA", "CISNE", "MOSCA", "LLAMA", "GALLO", "PULGA", "HIENA", "LINCE", "COBRA", "MIRLO"], "misc": ["LIBRO", "SILLA", "COCHE", "AVION", "BARCO", "PLAYA", "CAMPO", "CIELO", "ARBOL", "CALLE", "PLAZA", "MUSEO", "RELOJ", "PAPEL", "LAPIZ", "CARTA", "NOCHE", "TARDE", "VERDE", "MUNDO", "PLATO", "PARED", "TECHO", "PIANO", "RADIO", "GLOBO", "LENTE"] } };
+const WORDLISTS = { "ar": { "food": ["ليمون", "فلافل", "تفاحة", "سفرجل", "جوافة", "زيتون", "كنافة", "معمول", "مجدرة", "قطايف", "حلاوة", "بطاطا", "ملفوف", "سبانخ", "باميا", "جرجير", "كزبرة", "برقوق", "شمندر", "كستنا", "طحينة", "خبيزة", "شوربة", "مفتول", "هريسة"], "animals": ["فراشة", "عصفور", "دجاجة", "تمساح", "زرافة", "حمامة", "سنجاب", "حلزون", "نعامة", "بطريق", "دلفين", "طاووس", "جرادة", "جاموس", "ثعبان", "قنديل", "ببغاء", "صرصور", "خنفسة", "بعوضة", "كنغرو", "خرتيت", "غزالة"], "pal": ["مبارح", "هلقيت", "طنجرة", "كندرة", "بلوزة", "طابون", "دالية", "سنسلة", "مصطبة", "خابية", "حنفية", "مغرفة", "كباية", "صينية", "معلقة", "ختيار", "بسطار", "كوفية", "عباية", "ميجنا", "عتابا", "طبلية", "بابور", "يرغول", "شبابة"], "misc": ["مدرسة", "مكتبة", "حديقة", "سيارة", "طائرة", "مفتاح", "نافذة", "طاولة", "مسطرة", "حقيبة", "ملعقة", "جزيرة", "صحراء", "امطار", "مزارع", "مدينة", "جامعة", "كنيسة", "امانة", "صداقة", "سعادة", "شجاعة", "كرامة", "ذاكرة", "رسالة", "قصيدة", "حكاية", "مطرقة", "منشار", "مصباح", "مروحة", "ثلاجة", "غسالة", "وسادة", "خزانة", "ستارة", "سجادة", "صابون", "منديل", "محفظة", "نظارة", "جوارب", "فستان", "تنورة", "عمارة", "سفينة", "دراجة", "شاحنة", "زنبقة", "مهندس", "ممرضة", "طبيبة", "معلمة", "بحيرة", "غابات", "زلزال", "بركان", "عاصفة", "سحابة"], "cities": ["نابلس", "القدس", "اريحا", "بيسان", "سلفيت", "طوباس", "اسدود", "طبريا", "حلحول", "بلعين", "نعلين", "عرابة", "سخنين", "حوارة", "عصيرة", "برقين", "عمواس", "الغور", "النقب", "جرزيم", "عيبال"], "kitchen": ["تبولة", "عوامة", "قلاية", "فريكة", "مسقعة", "غريبة", "نعناع", "صنوبر", "كسكسي", "دوالي", "فطيرة", "عصيدة"], "heritage": ["تطريز", "مضافة", "ديوان", "مختار", "مواسم", "طاحون", "معصرة", "بيارة", "ناطور", "سنابل", "قمباز", "ضيافة", "شهامة", "فلاحة"], "nature": ["صاعقة", "واحات", "فيضان", "مرجان", "كواكب", "مجرات", "جداول", "اودية", "كثبان", "اشجار", "ازهار", "اعشاب", "حشرات", "اسماك", "امواج", "عواصف", "اعصار", "مغارة", "منحدر", "وديان", "ينبوع", "انهار", "اقمار", "نيازك", "اغصان", "براعم", "اوراق", "ثمرات", "خزامي", "شقائق", "سوسنة", "قرنفل", "حيتان", "نوارس"], "home": ["مكنسة", "مدفاة", "سخانة", "فرشاة", "سقيفة", "درجات", "منشفة", "شامبو", "اسفنج", "ابريق", "فنجان", "مقلاة", "سكينة", "غلاية", "سلالم", "بلكون", "شماعة", "علاقة", "ممسحة", "كنبات", "خزائن", "مغسلة", "مطابخ", "صالون", "كراسي"], "body": ["اصابع", "اظافر", "كتفان", "قدمين", "اسنان", "انسان", "عضلات", "رئتان", "امعاء", "اعصاب", "فخذان", "ساقان", "حنجرة", "بلعوم", "جمجمة", "نبضات", "مناعة", "اهداب", "اجفان", "قرنية", "شبكية", "اضلاع", "فقرات", "سواعد", "اكتاف", "اقدام", "اوردة", "خلايا", "شفتان", "عينان", "اذنان", "ابهام", "سبابة", "منخار", "ناصية", "اربطة", "اوتار"], "jobs": ["محامي", "نجارة", "حدادة", "خياطة", "طباخة", "سائقة", "حلاقة", "مصورة", "محاسب", "مبرمج", "استاذ", "دكتور", "عالمة", "بيطري", "قبطان", "سباكة", "مترجم", "رسامة", "فنانة", "مضيفة", "مراسل", "كاشير", "صيدلي", "طيارة", "حارسة", "ممثلة", "مغنية", "عازفة", "ضابطة", "جندية", "قاضية", "وزيرة", "سفيرة", "تاجرة", "بائعة"], "sports": ["رياضة", "سباحة", "رماية", "بطولة", "جائزة", "تدريب", "تسديد", "ركلات", "ضربات", "تمرير", "صافرة", "ركنية", "عارضة", "جمباز", "سكواش", "تجديف", "شطرنج", "لياقة", "لاعبة", "مدربة", "مصارع", "رياضي", "بدلات", "جولات", "اشواط", "نتيجة", "تعادل", "هزيمة", "مضمار", "قفزات", "رميات", "فرسان", "غطاسة", "مجداف", "شراعي", "عداءة", "كابتن", "تشكيل", "مهاجم", "مدافع", "حراسة", "تسجيل"], "transport": ["حافلة", "تاكسي", "سرفيس", "باصات", "ميناء", "انفاق", "اشارة", "بنزين", "تذكرة", "مسافر", "بوصلة", "خريطة", "منطاد", "صاروخ", "مركبة", "جرارة", "قاطرة", "عبارة", "غواصة", "ناقلة", "اسطول", "ارصفة", "موانئ", "ممرات", "تقاطع", "اسعاف", "فرامل", "طرقات", "شوارع", "عربات", "حمولة", "بضائع", "شحنات", "محطات", "لوحات"], "feelings": ["ندمان", "غضبان", "فرحان", "زعلان", "حزينة", "سعيدة", "خايفة", "قلقان", "جوعان", "عطشان", "نعسان", "تعبان", "مبسوط", "مرتاح", "مشتاق", "متحمس", "متوتر", "حماسة", "تفاؤل", "امنية", "تواضع", "اخلاص", "عزيمة", "اصرار", "ارادة", "خجلان", "غيران", "حيران", "كسلان", "شبعان", "ضجران", "فخورة", "سعداء", "اسفان", "محبوب", "مغرور", "متعجب", "مندهش", "مذهول", "مصدوم", "موجوع", "مجروح", "مظلوم", "مكسور", "مبهور", "مبتهج", "مطمئن", "مرتبك", "منهار", "مغتاظ", "مسرور", "مهموم", "مكتئب", "متردد", "مندفع", "هادئة", "غاضبة"], "occasions": ["رمضان", "عيدية", "افطار", "فانوس", "تكبير", "اضحية", "ميلاد", "اعراس", "عروسة", "وليمة", "ذبيحة", "تمرات", "هدايا", "اعياد", "مولود", "عقيقة", "حفلات", "دعوات", "بطاقة", "كعكات", "بالون", "تهنئة", "تبريك", "زيارة", "خطوبة", "رحلات", "ولائم", "موائد", "مائدة", "صواني"] }, "en": { "food": ["APPLE", "BREAD", "GRAPE", "LEMON", "MANGO", "ONION", "PEACH", "PIZZA", "SALAD", "SUGAR", "HONEY", "OLIVE", "MELON", "BERRY", "PASTA", "CREAM", "JUICE", "WATER", "CANDY", "FLOUR", "SPICE", "TOAST", "STEAK", "COCOA"], "animals": ["HORSE", "SHEEP", "CAMEL", "TIGER", "ZEBRA", "MOUSE", "WHALE", "SHARK", "EAGLE", "SNAKE", "PANDA", "KOALA", "GOOSE", "OTTER", "BISON", "HYENA", "LEMUR", "MOOSE", "SKUNK", "SLOTH", "TROUT", "CRANE", "SNAIL", "ROBIN"], "misc": ["HOUSE", "CHAIR", "TABLE", "PHONE", "CLOCK", "PLANT", "RIVER", "BEACH", "CLOUD", "STORM", "LIGHT", "GREEN", "MUSIC", "DREAM", "SMILE", "HEART", "WORLD", "TRAIN", "PLANE", "TRUCK", "PAPER", "BRUSH", "GLASS", "STONE"], "nature": ["OCEAN", "CORAL", "GRASS", "FROST", "BLOOM", "CLIFF", "MARSH", "CREEK", "ROOTS", "PETAL"], "home": ["COUCH", "SHELF", "BROOM", "TOWEL", "SHEET", "QUILT", "STOVE", "FLOOR", "PLATE", "KNIFE", "SPOON", "PORCH", "ATTIC", "LADLE"] }, "tr": { "food": ["EKMEK", "ARMUT", "KİRAZ", "İNCİR", "LİMON", "KAVUN", "NOHUT", "ÇORBA", "BÖREK", "KEBAP", "PİLAV", "SİMİT", "REÇEL", "SALÇA", "KABAK", "HAVUÇ", "MARUL", "SOĞAN", "BİBER", "HELVA", "LOKUM", "CEVİZ"], "animals": ["ASLAN", "KÖPEK", "TAVUK", "HOROZ", "TİLKİ", "GEYİK", "ZEBRA", "YILAN", "SERÇE", "BALIK", "KOYUN", "PANDA", "KİRPİ", "YUNUS", "ÖRDEK", "KATIR", "MANDA", "ÇAKAL", "VAŞAK", "AKREP", "BÖCEK", "HİNDİ"], "misc": ["KİTAP", "KALEM", "BAHÇE", "DENİZ", "NEHİR", "ORMAN", "BULUT", "GÜNEŞ", "ÇİÇEK", "ŞEHİR", "SOKAK", "KÖPRÜ", "SARAY", "ARABA", "RADYO", "KAĞIT", "TAHTA", "DUVAR", "ÇATAL", "KAŞIK", "BIÇAK", "TABAK", "YATAK", "PERDE", "CADDE", "TATİL", "MÜZİK", "RESİM"], "nature": ["IRMAK", "ÇAYIR", "PINAR", "ÇİMEN", "ÇAKIL", "KUZEY"], "home": ["DOLAP", "KİLİM", "LAMBA", "SABUN", "HAVLU", "BANYO", "SALON", "TAVAN", "ZEMİN"] }, "es": { "food": ["ARROZ", "LECHE", "QUESO", "FRUTA", "MANGO", "LIMON", "MELON", "HUEVO", "CARNE", "SALSA", "DULCE", "POLLO", "PASTA", "TORTA", "MENTA", "CREMA", "TRIGO", "CEBRA", "BERRO", "PIZZA", "SIDRA"], "animals": ["PERRO", "TIGRE", "CEBRA", "RATON", "CERDO", "OVEJA", "CABRA", "BURRO", "ZORRO", "PULPO", "GANSO", "PANDA", "CISNE", "MOSCA", "LLAMA", "GALLO", "PULGA", "HIENA", "LINCE", "COBRA", "MIRLO"], "misc": ["LIBRO", "SILLA", "COCHE", "AVION", "BARCO", "PLAYA", "CAMPO", "CIELO", "ARBOL", "CALLE", "PLAZA", "MUSEO", "RELOJ", "PAPEL", "LAPIZ", "CARTA", "NOCHE", "TARDE", "VERDE", "MUNDO", "PLATO", "PARED", "TECHO", "PIANO", "RADIO", "GLOBO", "LENTE"], "nature": ["NUBES", "VALLE", "ROCAS", "SELVA", "MONTE", "CERRO", "ARENA", "FLORA", "FAUNA", "HIELO", "NIEVE", "RAYOS", "BRISA", "COSTA", "ISLAS", "PRADO"], "home": ["SUELO", "LLAVE", "MANTA", "HORNO", "VASOS", "JARRA", "BANCO"] } };
 const FIREBASE = { apiKey: "AIzaSyAGx-1ZAFTDngrz-wSfbbuAD0_dIEERZjA", authDomain: "khammen-be92e.firebaseapp.com", projectId: "khammen-be92e", storageBucket: "khammen-be92e.firebasestorage.app", messagingSenderId: "738352573213", appId: "1:738352573213:web:5eb57cbf7a5b4126bdcff4" };
+const APPCHECK_KEY = "6Ld4o0YuAAAAAPDQdi148zqhJkJe_-LmbeedXvwr";
 const STORIES = { "ليمون": "عصرة ليمون بتغيّر طعم الحمص والفلافل والسلطة. وفيه فيتامين سي بكثرة.", "فلافل": "من أشهر أكلات الشارع بالمنطقة. بتتعمل من الحمص أو الفول أو الاثنين حسب البلد.", "تفاحة": "فاكهة الشتاء والخريف بالبيوت، وبتنأكل نية أو مطبوخة مع القرفة.", "سفرجل": "بيتحوّل لونه للأحمر الوردي لما ينطبخ طويلاً، ومنه بتتعمل مربى لذيذة.", "جوافة": "ريحتها قوية وفيها فيتامين سي أكتر من البرتقال.", "زيتون": "قطاف الزيتون موسم بتتجمّع فيه العيلة كلها، وبيكون بالخريف. والزيت أساس مطبخنا.", "كنافة": "الكنافة النابلسية مشهورة بجبنتها البيضا وقطرها. وبتنأكل سخنة.", "معمول": "حلو الأعياد. بيتحشى بالتمر أو الجوز أو الفستق، وبينطبع بقوالب خشب.", "مجدرة": "عدس مع أرز أو برغل وبصل مقلي. أكلة بسيطة بتشبّع وبتحنّ للبيت.", "قطايف": "حلو رمضان. عجينة بتتطوى على جوز أو جبنة وبتتقلى أو بتنشوى وبتنغمس بالقطر.", "حلاوة": "بتتعمل من الطحينة والسكر. وبتنأكل مع الخبز بالفطور.", "بطاطا": "أصلها من أمريكا الجنوبية، ووصلت لمطابخنا بعد قرون وصارت أساسية.", "ملفوف": "من ورقه بنعمل محشي، ومن الباقي سلطة أو مخلل.", "سبانخ": "بيقولوا إن أصلها من بلاد فارس. وبتنعمل فطاير وطبيخ.", "باميا": "بتنطبخ مع البندورة والثوم والكزبرة، وبتنأكل مع الأرز.", "جرجير": "ورقه حار شوي، وبيضيف نكهة للسلطات والمشاوي.", "كزبرة": "ورقها وبذرها الاثنين بينستعملوا بالطبخ، بس بنكهتين مختلفتين.", "برقوق": "فاكهة صيف. بتنأكل طازة، وبتنعمل منها مربى ومخللات.", "شمندر": "لونه الأحمر الغامق بيلوّن كل شي بيلمسه. وبتنعمل منه سلطة ومخلل.", "كستنا": "من أطيب ريحة بالشتاء: كستنا مشوية على النار.", "طحينة": "سمسم مطحون ناعم. أساس الحمص والمتبّل والحلاوة.", "خبيزة": "نبتة برية بتطلع بعد المطر، وبتنطبخ مع الزيت والبصل.", "شوربة": "أول طبق بالشتاء. شوربة العدس أشهرها.", "مفتول": "أكلة فلاحية. حبات كبيرة من البرغل بتتفتل باليد وبتنطبخ مع الحمص والدجاج.", "هريسة": "الاسم بيختلف من بلد لبلد. عند ناس حلوى سميد، وعند ناس معجون فلفل حار.", "فراشة": "بتمرّ بأربع مراحل: بيضة، يرقة، شرنقة، وبعدين فراشة.", "عصفور": "فلسطين ممر مهم للطيور المهاجرة بين أوروبا وأفريقيا، وبتشوف كل سنة ملايين منها.", "دجاجة": "بتعرف تميّز عشرات الوجوه، وبتكلّم صيصانها قبل ما يفقسوا.", "تمساح": "عاشت تماسيح بنهر الزرقاء قرب قيسارية لحد أوائل القرن العشرين.", "زرافة": "أطول حيوان على الأرض، ورقبتها فيها نفس عدد فقرات رقبتنا: سبع.", "حمامة": "رمز السلام عند كتير ناس. والحمام الزاجل نقل الرسائل مئات السنين.", "سنجاب": "بيخبّي المكسّرات بالأرض وبينسى مكان بعضها، فبتنبت منها شجر.", "حلزون": "بيحمل بيته على ظهره، وبيكبّر قوقعته وهو بيكبر.", "نعامة": "أكبر طير بالعالم، ما بتطير بس بتركض بسرعة. وفكرة إنها بتدفن راسها بالرمل خرافة.", "بطريق": "طير ما بيطير بس بيسبح بمهارة. أغلب أنواعه بنصف الكرة الجنوبي.", "دلفين": "ذكي كتير. وبيتواصل مع أقرانه بأصوات وصفير خاص.", "طاووس": "الذكر هو صاحب الريش الملوّن الطويل، وبينشره ليلفت انتباه الأنثى.", "جرادة": "بتتجمّع بأسراب كبيرة جداً ممكن تغطي سما كاملة.", "جاموس": "بيحب الماء والطين لأنه بيبرّد جسمه. وحليبه غني ومنه بتتعمل قشطة.", "ثعبان": "بيشمّ الدنيا بلسانه، وبيغيّر جلده كل فترة.", "قنديل": "قنديل البحر ما عنده دماغ ولا قلب، وهو موجود من ملايين السنين.", "ببغاء": "من الطيور اللي بتقلّد صوت الإنسان، وبعضها بيتعلّم مئات الكلمات.", "صرصور": "من أقدم الحشرات على الأرض، موجود من مئات ملايين السنين.", "خنفسة": "الخنافس أكبر مجموعة حيوانات على الأرض، وفي منها مئات آلاف الأنواع.", "بعوضة": "الأنثى بس هي اللي بتلدغ، لأنها بحاجة للدم عشان بيضها.", "كنغرو": "من أستراليا. والصغير بيكمّل نموّه بجيب أمه.", "خرتيت": "قرنه من الكيراتين، نفس مادة أظافرنا.", "غزالة": "الغزال رمز للرشاقة والجمال بالشعر العربي، وبيركض بسرعة كبيرة.", "مبارح": "يعني أمس. وهو من الكلمات اللي بتعرف منها لهجتنا بسرعة.", "هلقيت": "يعني الآن. وبتتغيّر بين المدن: هلأ، هسا، هلقيت.", "طنجرة": "دخلت لهجتنا من التركية، وهي القدر الكبير اللي بتنطبخ فيه أكلات العيلة.", "كندرة": "يعني حذاء. أصل الكلمة تركي، ودخلت اللهجات الشامية من زمان.", "بلوزة": "كلمة وصلتنا من الفرنسية، بس صارت جزء من لهجتنا.", "طابون": "فرن بيتحمّى بالحطب أو الحجارة الصغيرة، وخبز الطابون ريحته ما بتتنسى.", "دالية": "عريشة عنب بتظلّل الدار. وبتتحمّل الصيف وبتعطي أوراق للمحاشي.", "سنسلة": "جدار حجري بدون إسمنت بيمسك المدرجات الزراعية بالجبال. فن قديم.", "مصطبة": "دكّة حجرية بجانب الباب أو بالدار، مكان القعدة والسهر.", "خابية": "جرّة كبيرة بيخزّنوا فيها الزيت أو الحبوب أو الماء.", "حنفية": "يعني صنبور. وفي ناس بيسموها كمان بزبوز.", "مغرفة": "أداة بتغرف فيها الشوربة أو الطبيخ.", "كباية": "يعني كوب. الكباية باللهجة والكوب بالفصحى.", "صينية": "تجمع العيلة حواليها. وفي أكلات مشهورة بتاخد اسمها: صينية بطاطا وصينية باذنجان.", "معلقة": "هي الملعقة باللهجة. والمعلقة الخشب بتضل أطيب لتحريك الأكل.", "ختيار": "يعني كبير السن. وبتنقال باحترام ومحبة.", "بسطار": "حذاء قوي بيلبسوه الجنود والعمال وبيتحمّل الطرق الوعرة.", "كوفية": "رمز للهوية الفلسطينية. وبيقولوا إن زخارفها بتحكي عن الزيتون والبحر وطرق التجارة.", "عباية": "ثوب فضفاض بيلبسوه الرجال والنسوان، وبتنعمل منه أشكال وأقمشة كتيرة.", "ميجنا": "غنا شعبي بالأعراس بيرافق الدبكة والزغاريد.", "عتابا": "نوع من الغنا الشعبي بيغنّوه بصوت حزين طويل، وكلماته بتحكي عن الشوق.", "طبلية": "طاولة واطية بتنقعد حواليها العيلة على الأرض للأكل.", "بابور": "جاءت من الإيطالية vapore يعني البخار. وبابور الكاز كان أساس مطبخ زمان.", "يرغول": "آلة موسيقية قصبية بزمّارتين. بتعزف بالأفراح وبالرعي.", "شبابة": "ناي من القصب، وبيعزفوها الرعيان بالجبال من زمان.", "مدرسة": "من الدرس، يعني المكان اللي بنتعلّم فيه ونقرأ ونكتب.", "مكتبة": "مكان بيحفظ ذاكرة الناس. وكلمتها من الكتابة.", "حديقة": "كلمة قديمة بتعني بستان محاط بسور.", "سيارة": "من الفعل سار، لأنها بتسير بنفسها.", "طائرة": "من الطيران. وأول طيران بالتاريخ كان حلم قبل ما يصير حقيقة.", "مفتاح": "عند كتير من الفلسطينيين المفتاح رمز لحق العودة للبيت.", "نافذة": "من نفذ، يعني اللي بيمرّ منها الضو والهوا.", "طاولة": "دخلت العربية من الإيطالية tavola، وبتنستخدم للأكل والكتابة والعب.", "مسطرة": "من السطر، وهي أداة بتخلّي الخط مستقيم.", "حقيبة": "الشنطة اللي بتحمل فيها أغراضك، والكلمة فصيحة، واللهجة بتقول شنطة.", "ملعقة": "باللهجة معلقة. وأقدمها كانت من الخشب والعظم.", "جزيرة": "من جزر، يعني قطع. لأنها قطعة منقطعة عن البر.", "صحراء": "صحراء النقب بتغطي حوالي نص مساحة فلسطين التاريخية.", "امطار": "موسم المطر عندنا بيبدأ بالخريف وبيعطي الأرض والزيتون خيره.", "مزارع": "الفلاح الفلسطيني بيزرع الأرض من آلاف السنين، وهو سر أطيب الزيت والزعتر.", "مدينة": "أريحا من أقدم المدن المسكونة بالعالم، عمرها آلاف السنين.", "جامعة": "جامعة القرويين بمدينة فاس من أقدم الجامعات بالعالم، وأسستها امرأة اسمها فاطمة الفهرية.", "كنيسة": "كنيسة المهد ببيت لحم من مواقع التراث العالمي لليونسكو.", "امانة": "من أغلى الصفات عند الناس، وعليها بتنبني الثقة بين الجيران والتجار.", "صداقة": "مثل شعبي بيقول: الصاحب ساحب. يعني الصديق بيأثر فيك.", "سعادة": "بتنكبر بالمشاركة: فرحة العيلة والجيران بالأعراس وبالمواسم.", "شجاعة": "مش بس بالحرب. الشجاعة كمان إنك تقول الحق وتعترف بالغلط.", "كرامة": "من أهم الكلمات بتاريخنا وأغانينا وأدبنا.", "ذاكرة": "عند الفلسطينيين الذاكرة حكايات الجدات والبيوت والأسماء اللي بتنتقل من جيل لجيل.", "رسالة": "قبل الإنترنت كانت الرسائل بتتحمّل أشهر لحد ما توصل.", "قصيدة": "محمود درويش، أشهر شعراء فلسطين، كتب قصائد صارت أغاني وأمثال.", "حكاية": "الحكاية الشعبية بتنقال بالسهر، وبتنتقل شفهياً من جدة لحفيدة.", "مطرقة": "من أقدم أدوات الإنسان، وبتنعمل من حجر أو معدن.", "منشار": "أداة أسنانها بتقطع الخشب والحديد.", "مصباح": "من الصبح. وكانت المصابيح زمان بتشتغل على الزيت والكاز.", "مروحة": "بتحرّك الهوا مش بتبرّده، بس بتحسّس الجلد بالبرودة.", "ثلاجة": "من الثلج. وقبلها كان الناس بيحفظوا أكلهم بالطين والملح.", "غسالة": "اخترعوها عشان توفّر ساعات طويلة من الشغل اليدوي.", "وسادة": "باللهجة مخدّة. وكانت قديماً بتتحشى بالقش أو الصوف.", "خزانة": "الكلمة من الخزن. وبتستخدم للأواعي أو للكتب.", "ستارة": "من الستر. بتحمي البيت من الضو والعيون.", "سجادة": "السجاد اليدوي بياخد أشهر بالنسج، وكل منطقة بتعرف بنقشتها.", "صابون": "الصابون النابلسي من زيت الزيتون، ومشهور بجودته من مئات السنين.", "منديل": "قطعة قماش صغيرة، وكان زمان بيتطرّز بإيد البنات ويتهادوه.", "محفظة": "من حفظ. هي مكان بيحفظ فلوسك ووراقك.", "نظارة": "من النظر. وأول نظارات بالتاريخ ظهرت من حوالي 700 سنة.", "جوارب": "بتحمي القدم من البرد. وبتشتغلها الجدات من الصوف بالشتاء.", "فستان": "الثوب الفلسطيني المطرّز كل منطقة إلها غرزها وألوانها المميزة.", "تنورة": "لباس بتنسدل من الخصر، بأشكال وأقمشة مختلفة بكل بلد.", "عمارة": "من عمر. وبتحكي عن أسلوب البناء، والعمارة الحجرية عندنا مشهورة بالقدس ونابلس.", "سفينة": "كان الفينيقيون من أشهر بنّاة السفن، وسكنوا ساحل بلاد الشام.", "دراجة": "باللهجة بسكليت. وهي أرخص وسيلة وأنظف وسيلة نقل.", "شاحنة": "من الشحن. هي اللي بتنقل البضاعة والمحاصيل من الريف للمدن.", "زنبقة": "زهرة بتنمو من بصلة، وبتتكاثر كل سنة وبتزهّر بالربيع.", "مهندس": "الكلمة من الهندسة، وجذرها فارسي قديم.", "ممرضة": "من التمريض، يعني العناية بالمريض. وهي من أنبل المهن.", "طبيبة": "المرأة الطبيبة بتنقل علمها لجيل جديد من البنات.", "معلمة": "المعلمة بتبني الأجيال، وبتبقى بذاكرة طلابها العمر كله.", "بحيرة": "بحيرة طبريا أكبر بحيرة مياه عذبة بفلسطين التاريخية.", "غابات": "الغابات بتنظّف الهوا وبتحمي التربة والماء.", "زلزال": "بتصير لما الصفائح تحت الأرض بتتحرك وتصطدم.", "بركان": "فتحة بالأرض بتطلع منها حمم ورماد من باطن الأرض.", "عاصفة": "رياح قوية، وبتسمّي دول كتير العواصف الكبيرة بأسماء.", "سحابة": "قطرات ماء صغيرة معلّقة بالهوا، ولما تتجمّع بتصير مطر.", "نابلس": "اسمها القديم نيابوليس، يعني المدينة الجديدة. اشتهرت بالكنافة والصابون.", "القدس": "من أقدم مدن العالم، وفيها مواقع مقدسة للمسلمين والمسيحيين واليهود.", "اريحا": "من أقدم المدن المسكونة بالعالم، وأخفض مدينة على سطح الأرض.", "بيسان": "مدينة بالأغوار الشمالية، اشتهرت بأرضها الخصبة وآثارها الرومانية.", "سلفيت": "مدينة بالضفة الغربية، وحواليها بساتين زيتون كتيرة.", "طوباس": "مدينة بشمال الضفة الغربية، قريبة من وادي الفارعة والأغوار.", "اسدود": "مدينة ساحلية قديمة، وكانت من المدن الخمس الكبرى للفلستيين القدماء.", "طبريا": "مدينة على بحيرة طبريا، وعمرها أكتر من ألفين سنة.", "حلحول": "بلدة قرب الخليل، اشتهرت بعنبها.", "بلعين": "قرية قرب رام الله، اشتهرت بالمقاومة الشعبية السلمية للجدار.", "نعلين": "قرية غرب رام الله، اشتهرت بالمقاومة الشعبية ضد الجدار.", "عرابة": "بلدة بالجليل، ارتبط اسمها بيوم الأرض عام 1976.", "سخنين": "بلدة بالجليل، ومن بلدات يوم الأرض عام 1976.", "حوارة": "بلدة جنوب نابلس على الطريق الرئيسي بين الشمال والجنوب.", "عصيرة": "قريتين قرب نابلس: عصيرة الشمالية وعصيرة القبلية.", "برقين": "قرية قرب جنين، فيها كنيسة قديمة من أقدم الكنائس بالعالم.", "عمواس": "قرية قرب اللطرون، وتم تهجير أهلها عام 1967.", "الغور": "الأغوار من أخصب مناطق فلسطين، وبتنزرع فيها الخضار حتى بالشتاء.", "النقب": "أرض صحراوية واسعة بجنوب فلسطين، وبتغطي حوالي نصف مساحتها.", "جرزيم": "جبل جنب نابلس، بيقدسه السامريون.", "عيبال": "الجبل المقابل لجرزيم، ونابلس بينهم بالوادي.", "تبولة": "سلطة بقدونس وبرغل وبندورة وليمون.", "عوامة": "كرات عجين مقلية بتنغمس بالقطر، بتنعمل بالمناسبات.", "قلاية": "أكلة غزّاوية مشهورة بالبندورة والفلفل الحار.", "فريكة": "قمح أخضر محمّص بتنعمل منه شوربة وأكلات شهيرة.", "مسقعة": "باذنجان مع بندورة وبصل بيتطبخ بزيت الزيتون.", "غريبة": "كعك ناعم بيذوب بالفم، وبينعمل بالأعياد.", "نعناع": "عشبة بتنعمل منها شاي ومشروبات، وبتنحط بالسلطات واللبن.", "صنوبر": "حبوب غالية بتنحط على أطباق اللحمة والحلو.", "كسكسي": "المفتول الفلسطيني قريب منه، بس حباته أكبر.", "دوالي": "ورق عنب محشي بالأرز أو اللحمة.", "فطيرة": "فطيرة سبانخ أو جبنة أو زعتر بتخبزها الجدات بالبيت.", "عصيدة": "أكلة شعبية بسيطة من الطحين والماء والسمن.", "تطريز": "زخارف الثوب الفلسطيني بتحكي من أي منطقة اللابسة. واليونسكو أدرجت التطريز الفلسطيني بالتراث غير المادي عام 2021.", "مضافة": "مكان استقبال الضيوف عند العيلة الكبيرة.", "ديوان": "ديوان العيلة مكان اجتماعها واتخاذ القرارات والصلح.", "مختار": "ممثل الحارة أو القرية، بيحل الخلافات وبيعرف أهلها.", "مواسم": "قطاف الزيتون وحصاد القمح وغيرها، كلها مواسم بتنظّم حياة الفلاح.", "طاحون": "الطواحين المائية والحجرية كانت أساس طحن القمح بالقرى.", "معصرة": "مكان بيعصروا فيه الزيتون ليطلع الزيت. والمعاصر القديمة موجودة بقرى كتيرة.", "بيارة": "بستان حمضيات. واشتهرت يافا بيارتها وبرتقالها.", "ناطور": "اللي بيحرس الحقل بالموسم، وبيقعد بالناطورة.", "سنابل": "سنابل القمح بتتحصد بالصيف وبتتنقى بالبيدر.", "قمباز": "لباس رجالي تراثي بيلبسه الفلاحون والوجهاء.", "ضيافة": "إكرام الضيف قيمة كبيرة، وأول شي بيقدموله القهوة المرة.", "شهامة": "النخوة بمساعدة الجار والضيف، وبتتناقل بالأمثال.", "فلاحة": "زراعة الأرض وحراثتها، وهي من أقدم مهن أهل البلاد." };
 const LANGS = {
   ar: {
@@ -196,7 +208,7 @@ const LANGS = {
     daily: "كلمة اليوم",
     free: "لعب حر",
     all: "الكل",
-    cats: { food: "أكل", animals: "حيوانات", pal: "فلسطيني", misc: "منوعات", cities: "مدن وأماكن", kitchen: "مطبخنا", heritage: "تراث" },
+    cats: { food: "أكل", animals: "حيوانات", pal: "فلسطيني", misc: "منوعات", cities: "مدن وأماكن", kitchen: "مطبخنا", heritage: "تراث", nature: "طبيعة", home: "بيتنا", body: "الجسم", jobs: "مهن", sports: "رياضة", transport: "مواصلات", feelings: "مشاعر", occasions: "مناسبات" },
     hit: "مكانه صح",
     near: "موجود بمكان تاني",
     miss: "مش موجود",
@@ -231,6 +243,11 @@ const LANGS = {
     installIos: "من زر المشاركة في سفاري اختار «إضافة إلى الشاشة الرئيسية».",
     installAndroid: "من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
     installOther: "من شريط العنوان أو قائمة المتصفح اختار «تثبيت» أو «إضافة إلى الشاشة الرئيسية».",
+    badges: "الأوسمة",
+    badgeNew: "وسام جديد",
+    code: "ar",
+    howBadgesTitle: "🏅 الأوسمة",
+    howBadges: ["كل ما تلعب وتحقق إنجاز بتفتح وسام جديد، مثل أول فوز، أو حل الكلمة من أول محاولة، أو سلسلة أيام ورا بعض.", "بتطلع إشعار صغير لما تفتح وسام، وبتلاقي كل أوسمتك (المفتوحة والمقفولة) في الإعدادات تحت الإحصائيات.", "الأوسمة للتحفيز بس، وما بتعطي نقاط. وهي محفوظة على جهازك."],
     shareImage: "شارك كصورة",
     copyResult: "انسخ النتيجة",
     next: "الكلمة الجاية بعد",
@@ -320,7 +337,7 @@ const LANGS = {
     daily: "Daily word",
     free: "Free play",
     all: "All",
-    cats: { food: "Food", animals: "Animals", misc: "Mixed" },
+    cats: { food: "Food", animals: "Animals", misc: "Mixed", nature: "Nature", home: "Home" },
     hit: "Right spot",
     near: "Wrong spot",
     miss: "Not in word",
@@ -355,6 +372,11 @@ const LANGS = {
     installIos: "In Safari, tap Share, then “Add to Home Screen”.",
     installAndroid: "From the browser menu (⋮) choose “Install app” or “Add to Home screen”.",
     installOther: "From the address bar or browser menu choose “Install” or “Add to Home screen”.",
+    badges: "Badges",
+    badgeNew: "New badge",
+    code: "en",
+    howBadgesTitle: "🏅 Badges",
+    howBadges: ["Reach milestones as you play, like your first win, solving a word on the first try, or a streak of days, to unlock badges.", "A small notice pops up when you unlock one. You can see all your badges, unlocked and locked, in Settings under your stats.", "Badges are just for fun and give no points. They are saved on your device."],
     shareImage: "Share as image",
     copyResult: "Copy result",
     next: "Next word in",
@@ -441,7 +463,7 @@ const LANGS = {
     daily: "Günün kelimesi",
     free: "Serbest oyun",
     all: "Tümü",
-    cats: { food: "Yiyecek", animals: "Hayvanlar", misc: "Karışık" },
+    cats: { food: "Yiyecek", animals: "Hayvanlar", misc: "Karışık", nature: "Doğa", home: "Ev" },
     hit: "Doğru yerde",
     near: "Yanlış yerde",
     miss: "Kelimede yok",
@@ -476,6 +498,11 @@ const LANGS = {
     installIos: "Safari'de Paylaş'a dokun, sonra «Ana Ekrana Ekle».",
     installAndroid: "Tarayıcı menüsünden (⋮) «Uygulamayı yükle» veya «Ana ekrana ekle» seç.",
     installOther: "Adres çubuğundan veya tarayıcı menüsünden «Yükle» ya da «Ana ekrana ekle» seç.",
+    badges: "Rozetler",
+    badgeNew: "Yeni rozet",
+    code: "tr",
+    howBadgesTitle: "🏅 Rozetler",
+    howBadges: ["Oynadıkça ilk galibiyet, ilk denemede çözmek veya üst üste gün serisi gibi hedeflere ulaşıp rozet kazanırsın.", "Rozet açtığında küçük bir bildirim çıkar. Tüm rozetlerini Ayarlar'da istatistiklerin altında görebilirsin.", "Rozetler sadece eğlence içindir, puan vermez. Cihazında saklanır."],
     shareImage: "Görsel olarak paylaş",
     copyResult: "Sonucu kopyala",
     next: "Sıradaki kelimeye",
@@ -562,7 +589,7 @@ const LANGS = {
     daily: "Palabra del día",
     free: "Juego libre",
     all: "Todas",
-    cats: { food: "Comida", animals: "Animales", misc: "Variado" },
+    cats: { food: "Comida", animals: "Animales", misc: "Variado", nature: "Naturaleza", home: "Hogar" },
     hit: "Lugar correcto",
     near: "Otro lugar",
     miss: "No está",
@@ -597,6 +624,11 @@ const LANGS = {
     installIos: "En Safari, toca Compartir y luego «Añadir a pantalla de inicio».",
     installAndroid: "En el menú del navegador (⋮) elige «Instalar app» o «Añadir a pantalla de inicio».",
     installOther: "En la barra de direcciones o el menú del navegador elige «Instalar» o «Añadir a pantalla de inicio».",
+    badges: "Insignias",
+    badgeNew: "Nueva insignia",
+    code: "es",
+    howBadgesTitle: "🏅 Insignias",
+    howBadges: ["Desbloquea insignias al lograr hitos, como tu primera victoria, resolver una palabra al primer intento o una racha de días.", "Aparece un aviso cuando desbloqueas una. Verás todas, desbloqueadas y bloqueadas, en Ajustes bajo tus estadísticas.", "Las insignias son solo por diversión y no dan puntos. Se guardan en tu dispositivo."],
     shareImage: "Compartir como imagen",
     copyResult: "Copiar resultado",
     next: "Próxima palabra en",
@@ -675,6 +707,8 @@ const LANGS = {
 const { useState, useReducer, useEffect, useMemo, useRef, useCallback, memo } = React;
 const LangContext = React.createContext(LANGS.ar);
 const useT = () => React.useContext(LangContext);
+const DAILY_FROM = 20802;
+const DAILY_OLD = { ar: 179, en: 72, tr: 72, es: 69 };
 const wordsOf = (lang) => Object.values(WORDLISTS[lang]).flat();
 const catOf = (lang, w) => Object.keys(WORDLISTS[lang]).find((k) => WORDLISTS[lang][k].includes(w));
 const RANK = { miss: 1, near: 2, hit: 3 };
@@ -741,7 +775,8 @@ function newGame({ lang, mode, cat = "all", previous, room }) {
     }
   } else if (mode === "daily") {
     const words = wordsOf(lang);
-    answer = words[today * 37 % words.length];
+    const n = today >= DAILY_FROM ? words.length : DAILY_OLD[lang];
+    answer = words[today * 37 % n];
     const saved = store.get(dailyKey(lang));
     if (saved?.day === today) ({ answer, guesses } = saved);
   } else {
@@ -868,6 +903,13 @@ function useLeaderboard(results) {
       const base = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
       const [A, U, F] = await Promise.all(["app", "auth", "firestore"].map((n) => import(base + n + ".js")));
       const app = A.initializeApp(FIREBASE);
+      if (typeof APPCHECK_KEY === "string" && APPCHECK_KEY) {
+        try {
+          const AC = await import(base + "app-check.js");
+          AC.initializeAppCheck(app, { provider: new AC.ReCaptchaV3Provider(APPCHECK_KEY), isTokenAutoRefreshEnabled: true });
+        } catch {
+        }
+      }
       const auth = U.getAuth(app);
       await auth.authStateReady?.();
       const user = auth.currentUser ?? (await U.signInAnonymously(auth)).user;
@@ -1018,6 +1060,75 @@ function useStats(result) {
     });
   }, [result]);
   return { ...stats, streak: stats.day >= dayNumber() - 1 ? stats.streak : 0 };
+}
+const ACH = [
+  { id: "first", icon: "🌱", test: (s) => s.wins >= 1, n: { ar: ["أول فوز", "حليت أول كلمة"], en: ["First win", "Solved your first word"], tr: ["İlk galibiyet", "İlk kelimeyi çözdün"], es: ["Primera victoria", "Resolviste tu primera palabra"] } },
+  { id: "one", icon: "🎯", test: (s) => s.oneShot >= 1, n: { ar: ["ضربة معلّم", "حليتها من أول محاولة"], en: ["Bullseye", "Solved it on the first try"], tr: ["Tam isabet", "İlk denemede çözdün"], es: ["En el blanco", "La resolviste al primer intento"] } },
+  { id: "fast", icon: "⚡", test: (s) => s.fast >= 1, n: { ar: ["برق", "حليت كلمة اليوم بأقل من دقيقتين"], en: ["Lightning", "Solved the daily word in under 2 minutes"], tr: ["Şimşek", "Günün kelimesini 2 dakikadan kısa sürede çözdün"], es: ["Rayo", "Palabra del día en menos de 2 minutos"] } },
+  { id: "s3", icon: "🔥", test: (s) => s.best >= 3, n: { ar: ["٣ أيام ورا بعض", "سلسلة 3 أيام"], en: ["3-day streak", "Three days in a row"], tr: ["3 gün üst üste", "Üç gün arka arkaya"], es: ["Racha de 3 días", "Tres días seguidos"] } },
+  { id: "s7", icon: "🌟", test: (s) => s.best >= 7, n: { ar: ["أسبوع كامل", "سلسلة 7 أيام"], en: ["Full week", "Seven days in a row"], tr: ["Bir hafta", "Yedi gün arka arkaya"], es: ["Semana completa", "Siete días seguidos"] } },
+  { id: "s30", icon: "👑", test: (s) => s.best >= 30, n: { ar: ["شهر بدون انقطاع", "سلسلة 30 يوم"], en: ["Unstoppable", "Thirty days in a row"], tr: ["Durdurulamaz", "Otuz gün arka arkaya"], es: ["Imparable", "Treinta días seguidos"] } },
+  { id: "room1", icon: "🏆", test: (s) => s.roomWins >= 1, n: { ar: ["بطل التحدّي", "فزت بتحدّي مع صحابك"], en: ["Challenge winner", "Won a friends challenge"], tr: ["Meydan okuma galibi", "Bir arkadaş meydan okumasını kazandın"], es: ["Ganador del reto", "Ganaste un reto con amigos"] } },
+  { id: "room5", icon: "🥇", test: (s) => s.roomWins >= 5, n: { ar: ["سيّد التحدّيات", "فزت بـ 5 تحدّيات"], en: ["Challenge master", "Won 5 challenges"], tr: ["Meydan okuma ustası", "5 meydan okuma kazandın"], es: ["Maestro de retos", "Ganaste 5 retos"] } },
+  { id: "poly", icon: "🌍", test: (s) => Object.keys(s.langs).length >= 2, n: { ar: ["متعدد اللغات", "فزت بلغتين مختلفتين"], en: ["Polyglot", "Won in two languages"], tr: ["Çok dilli", "İki dilde kazandın"], es: ["Políglota", "Ganaste en dos idiomas"] } },
+  { id: "explore", icon: "🧭", test: (s) => Object.keys(s.cats).length >= 5, n: { ar: ["مستكشف", "فزت بـ 5 أقسام مختلفة"], en: ["Explorer", "Won in 5 different categories"], tr: ["Kâşif", "5 farklı kategoride kazandın"], es: ["Explorador", "Ganaste en 5 categorías"] } },
+  { id: "w25", icon: "💎", test: (s) => s.wins >= 25, n: { ar: ["خبير", "حليت 25 كلمة"], en: ["Expert", "Solved 25 words"], tr: ["Uzman", "25 kelime çözdün"], es: ["Experto", "Resolviste 25 palabras"] } },
+  { id: "w100", icon: "🏅", test: (s) => s.wins >= 100, n: { ar: ["أسطورة", "حليت 100 كلمة"], en: ["Legend", "Solved 100 words"], tr: ["Efsane", "100 kelime çözdün"], es: ["Leyenda", "Resolviste 100 palabras"] } }
+];
+function useAchievements(ev, best) {
+  const [ach, setAch] = useState(() => ({ wins: 0, oneShot: 0, fast: 0, roomWins: 0, langs: {}, cats: {}, seen: [], got: {}, ...store.get("kk-ach") }));
+  const [fresh, setFresh] = useState([]);
+  useEffect(() => {
+    if (!ev) return;
+    setAch((prev) => {
+      if (prev.seen.includes(ev.id)) return prev;
+      const n = { ...prev, seen: [...prev.seen.slice(-60), ev.id], langs: { ...prev.langs }, cats: { ...prev.cats } };
+      if (ev.won) {
+        n.wins++;
+        if (ev.tries === 1) n.oneShot++;
+        if (ev.fast) n.fast++;
+        if (ev.room) n.roomWins++;
+        n.langs[ev.lang] = 1;
+        if (ev.cat) n.cats[ev.cat] = 1;
+      }
+      store.set("kk-ach", n);
+      return n;
+    });
+  }, [ev]);
+  useEffect(() => {
+    const state = { ...ach, best };
+    const newly = ACH.filter((a) => !ach.got[a.id] && a.test(state));
+    if (!newly.length) return;
+    setAch((prev) => {
+      const got = { ...prev.got };
+      newly.forEach((a) => {
+        got[a.id] = Date.now();
+      });
+      const n = { ...prev, got };
+      store.set("kk-ach", n);
+      return n;
+    });
+    setFresh(newly.map((a) => a.id));
+  }, [ach, best]);
+  return [ach, fresh, () => setFresh([])];
+}
+function Badges({ got }) {
+  const t = useT();
+  return /* @__PURE__ */ React.createElement("section", { className: "badges" }, /* @__PURE__ */ React.createElement("h3", null, "🏅 ", t.badges, " ", /* @__PURE__ */ React.createElement("small", null, Object.keys(got).length, "/", ACH.length)), /* @__PURE__ */ React.createElement("ul", null, ACH.map((a) => {
+    const [title, desc] = a.n[t.code] ?? a.n.ar;
+    return /* @__PURE__ */ React.createElement("li", { key: a.id, className: got[a.id] ? "on" : "off" }, /* @__PURE__ */ React.createElement("span", { className: "ic", "aria-hidden": "true" }, got[a.id] ? a.icon : "🔒"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, title), /* @__PURE__ */ React.createElement("small", null, desc)));
+  })));
+}
+function Toast({ ids, onDone }) {
+  const t = useT();
+  useEffect(() => {
+    Sfx.win();
+    const id = setTimeout(onDone, 4200);
+    return () => clearTimeout(id);
+  }, [ids]);
+  const a = ACH.find((x) => x.id === ids[0]);
+  if (!a) return null;
+  return /* @__PURE__ */ React.createElement("div", { className: "toast", role: "status", onClick: onDone }, /* @__PURE__ */ React.createElement("span", null, a.icon), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, t.badgeNew, ids.length > 1 ? ` (+${ids.length - 1})` : ""), /* @__PURE__ */ React.createElement("strong", null, (a.n[t.code] ?? a.n.ar)[0])));
 }
 function Stats({ played, wins, streak, best }) {
   const t = useT();
@@ -1263,7 +1374,7 @@ const Section = ({ icon, title, children }) => /* @__PURE__ */ React.createEleme
 const Mini = ({ children, tone = "" }) => /* @__PURE__ */ React.createElement("span", { className: `mini ${tone}` }, children);
 function HowTo() {
   const t = useT();
-  return /* @__PURE__ */ React.createElement("div", { className: "howto" }, /* @__PURE__ */ React.createElement("p", { className: "lead" }, t.howLead), /* @__PURE__ */ React.createElement("h3", null, t.colors), /* @__PURE__ */ React.createElement("ul", null, ["hit", "near", "miss"].map((tone, i) => /* @__PURE__ */ React.createElement("li", { key: tone }, /* @__PURE__ */ React.createElement(Mini, { tone }, t.sample[i]), /* @__PURE__ */ React.createElement("span", null, t[tone])))), t.maps && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", null, t.letters), /* @__PURE__ */ React.createElement("ul", null, t.maps.map(([from, to]) => /* @__PURE__ */ React.createElement("li", { key: to }, from.map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c }, c)), /* @__PURE__ */ React.createElement("span", { className: "arrow", "aria-label": t.writes }, t.dir === "rtl" ? "←" : "→"), [...to].map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c, tone: "gold" }, c)))))), /* @__PURE__ */ React.createElement("h3", null, t.howChallengeTitle), /* @__PURE__ */ React.createElement("ol", { className: "steps" }, t.howChallenge.map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, /* @__PURE__ */ React.createElement("span", null, step)))));
+  return /* @__PURE__ */ React.createElement("div", { className: "howto" }, /* @__PURE__ */ React.createElement("p", { className: "lead" }, t.howLead), /* @__PURE__ */ React.createElement("h3", null, t.colors), /* @__PURE__ */ React.createElement("ul", null, ["hit", "near", "miss"].map((tone, i) => /* @__PURE__ */ React.createElement("li", { key: tone }, /* @__PURE__ */ React.createElement(Mini, { tone }, t.sample[i]), /* @__PURE__ */ React.createElement("span", null, t[tone])))), t.maps && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", null, t.letters), /* @__PURE__ */ React.createElement("ul", null, t.maps.map(([from, to]) => /* @__PURE__ */ React.createElement("li", { key: to }, from.map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c }, c)), /* @__PURE__ */ React.createElement("span", { className: "arrow", "aria-label": t.writes }, t.dir === "rtl" ? "←" : "→"), [...to].map((c) => /* @__PURE__ */ React.createElement(Mini, { key: c, tone: "gold" }, c)))))), /* @__PURE__ */ React.createElement("h3", null, t.howChallengeTitle), /* @__PURE__ */ React.createElement("ol", { className: "steps" }, t.howChallenge.map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, /* @__PURE__ */ React.createElement("span", null, step)))), /* @__PURE__ */ React.createElement("h3", null, t.howBadgesTitle), /* @__PURE__ */ React.createElement("ol", { className: "steps plain" }, t.howBadges.map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, /* @__PURE__ */ React.createElement("span", null, step)))));
 }
 function SupportForm({ send }) {
   const t = useT();
@@ -1401,6 +1512,12 @@ function App() {
   }, [mode, done, today, won, guesses.length, lang, roomId, room, key, fast]);
   const board = useLeaderboard(results);
   const stats = useStats(results.find((r) => r.daily) ?? null);
+  const iWon = mode === "room" ? room?.winner?.uid === board.myId : won;
+  const achEvent = useMemo(
+    () => showResult && (mode !== "room" || board.myId) ? { id: resultId, won: !!iWon, tries: guesses.length, fast, room: mode === "room", lang, cat: catOf(lang, answer) } : null,
+    [showResult, resultId, iWon, fast, board.myId]
+  );
+  const [ach, fresh, clearFresh] = useAchievements(achEvent, stats.best);
   const roomRef = useRef({});
   roomRef.current = { locked: mode === "room" && (!!room?.winner || !answer), fresh: guesses.length === 0 };
   useEffect(() => {
@@ -1545,10 +1662,10 @@ ${rows.join("\n")}`;
       onChange: (sound) => updateSettings({ sound }),
       options: [["on", t.soundOn], ["off", t.soundOff]]
     }
-  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
+  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Badges, { got: ach.got }), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
     setClosedId(resultId);
     setTab("challenge");
-  } }, t.challengeFriend))), mode === "room" && room?.winner ? null : !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : null)));
+  } }, t.challengeFriend))), mode === "room" && room?.winner ? null : !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : null), fresh.length > 0 && /* @__PURE__ */ React.createElement(Toast, { ids: fresh, onDone: clearFresh })));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
 })();
