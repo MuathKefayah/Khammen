@@ -151,6 +151,15 @@ img.payicon{padding:0;object-fit:cover}
 .admin-login{display:flex;flex-direction:column;gap:8px;align-items:stretch}.admin-login h3{margin:0}
 .admin .stats{grid-template-columns:repeat(3,1fr)}.admin .stats dt{font-size:.75rem}.admin .bar button{font-size:.85rem;padding:5px 10px}
 .applink{display:flex;flex:none}
+#join{margin-bottom:14px}#players .bar{margin:2px 0 10px}#players>p{margin:10px 0}
+header{position:relative}
+.gear{position:absolute;top:50%;inset-inline-start:0;transform:translateY(-50%);width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.gear[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.tabs.admin-tabs{grid-template-columns:repeat(2,1fr)}
+header{padding-inline:46px;min-height:44px}header h1{font-size:clamp(1.5rem,7.5vw,2.2rem)}
+header{width:100%;box-sizing:border-box}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -220,6 +229,8 @@ const LANGS = {
     installText: "ضيف اللعبة على شاشتك الرئيسية وافتحها مثل أي تطبيق.",
     installBtn: "تثبيت",
     installIos: "من زر المشاركة في سفاري اختار «إضافة إلى الشاشة الرئيسية».",
+    installAndroid: "من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
+    installOther: "من شريط العنوان أو قائمة المتصفح اختار «تثبيت» أو «إضافة إلى الشاشة الرئيسية».",
     shareImage: "شارك كصورة",
     copyResult: "انسخ النتيجة",
     next: "الكلمة الجاية بعد",
@@ -342,6 +353,8 @@ const LANGS = {
     installText: "Add the game to your home screen and open it like an app.",
     installBtn: "Install",
     installIos: "In Safari, tap Share, then “Add to Home Screen”.",
+    installAndroid: "From the browser menu (⋮) choose “Install app” or “Add to Home screen”.",
+    installOther: "From the address bar or browser menu choose “Install” or “Add to Home screen”.",
     shareImage: "Share as image",
     copyResult: "Copy result",
     next: "Next word in",
@@ -461,6 +474,8 @@ const LANGS = {
     installText: "Oyunu ana ekrana ekle ve uygulama gibi aç.",
     installBtn: "Yükle",
     installIos: "Safari'de Paylaş'a dokun, sonra «Ana Ekrana Ekle».",
+    installAndroid: "Tarayıcı menüsünden (⋮) «Uygulamayı yükle» veya «Ana ekrana ekle» seç.",
+    installOther: "Adres çubuğundan veya tarayıcı menüsünden «Yükle» ya da «Ana ekrana ekle» seç.",
     shareImage: "Görsel olarak paylaş",
     copyResult: "Sonucu kopyala",
     next: "Sıradaki kelimeye",
@@ -580,6 +595,8 @@ const LANGS = {
     installText: "Añade el juego a tu pantalla de inicio y ábrelo como una app.",
     installBtn: "Instalar",
     installIos: "En Safari, toca Compartir y luego «Añadir a pantalla de inicio».",
+    installAndroid: "En el menú del navegador (⋮) elige «Instalar app» o «Añadir a pantalla de inicio».",
+    installOther: "En la barra de direcciones o el menú del navegador elige «Instalar» o «Añadir a pantalla de inicio».",
     shareImage: "Compartir como imagen",
     copyResult: "Copiar resultado",
     next: "Próxima palabra en",
@@ -806,9 +823,11 @@ function InstallCard() {
     return () => removeEventListener("kk-install", on);
   }, []);
   if (standalone) return null;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  if (!evt && !ios) return null;
-  return /* @__PURE__ */ React.createElement("section", { className: "card" }, /* @__PURE__ */ React.createElement("h3", null, "📲 ", t.installTitle), /* @__PURE__ */ React.createElement("p", null, ios ? t.installIos : t.installText), evt && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: async () => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const android = /Android/.test(ua);
+  const steps = ios ? t.installIos : android ? t.installAndroid : t.installOther;
+  return /* @__PURE__ */ React.createElement("section", { className: "card" }, /* @__PURE__ */ React.createElement("h3", null, "📲 ", t.installTitle), /* @__PURE__ */ React.createElement("p", null, evt ? t.installText : steps), evt && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: async () => {
     evt.prompt();
     try {
       await evt.userChoice;
@@ -1492,7 +1511,7 @@ ${rows.join("\n")}`;
   };
   const { k, a = [], cat: msgCat } = game.msg;
   const message = mode === "room" && roomGone ? t.roomMissing : k === "raw" ? a[0] : k === "challenged" && msgCat && msgCat !== "all" ? `${t.challenged} · ${t.cats[msgCat]}` : k === "category" ? t.category(t.cats[msgCat]) : typeof t[k] === "function" ? t[k](...a) : t[k];
-  return /* @__PURE__ */ React.createElement(LangContext.Provider, { value: t }, /* @__PURE__ */ React.createElement("main", { dir: t.dir, lang }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h1", null, t.title), stats.streak > 0 && /* @__PURE__ */ React.createElement("span", { className: "streak" }, "🔥 ", stats.streak)), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["game", t.tabGame], ["challenge", t.tabChallenge], ["leaders", t.tabLeaders], ["settings", t.tabSettings]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), board.admin && /* @__PURE__ */ React.createElement("div", { className: "tabs admin-tabs", role: "tablist" }, [["inbox", "📬 تواصل"], ["supports", "💝 الدعم"]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), tab === "inbox" && board.admin ? /* @__PURE__ */ React.createElement("div", { dir: "rtl" }, /* @__PURE__ */ React.createElement(Inbox, { api: board.adminApi })) : tab === "supports" && board.admin ? /* @__PURE__ */ React.createElement("div", { dir: "rtl" }, /* @__PURE__ */ React.createElement(SupportsAdmin, { api: board.adminApi })) : tab === "leaders" ? /* @__PURE__ */ React.createElement(Leaderboard, { ...board, pending: results.length > 0 }) : tab === "challenge" ? /* @__PURE__ */ React.createElement(Challenge, { key: lang, lang, rooms: board.rooms, onCreate: createRoom, onPlay: () => {
+  return /* @__PURE__ */ React.createElement(LangContext.Provider, { value: t }, /* @__PURE__ */ React.createElement("main", { dir: t.dir, lang }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("button", { className: "gear", "aria-label": t.tabSettings, "aria-pressed": tab === "settings", onClick: () => setTab(tab === "settings" ? "game" : "settings") }, /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: "M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.7 7.7 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z" }))), /* @__PURE__ */ React.createElement("h1", null, t.title), stats.streak > 0 && /* @__PURE__ */ React.createElement("span", { className: "streak" }, "🔥 ", stats.streak)), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["game", t.tabGame], ["challenge", t.tabChallenge], ["leaders", t.tabLeaders]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), board.admin && /* @__PURE__ */ React.createElement("div", { className: "tabs admin-tabs", role: "tablist" }, [["inbox", "📬 تواصل"], ["supports", "💝 الدعم"]].map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, role: "tab", "aria-selected": tab === id, onClick: () => setTab(id) }, label))), tab === "inbox" && board.admin ? /* @__PURE__ */ React.createElement("div", { dir: "rtl" }, /* @__PURE__ */ React.createElement(Inbox, { api: board.adminApi })) : tab === "supports" && board.admin ? /* @__PURE__ */ React.createElement("div", { dir: "rtl" }, /* @__PURE__ */ React.createElement(SupportsAdmin, { api: board.adminApi })) : tab === "leaders" ? /* @__PURE__ */ React.createElement(Leaderboard, { ...board, pending: results.length > 0 }) : tab === "challenge" ? /* @__PURE__ */ React.createElement(Challenge, { key: lang, lang, rooms: board.rooms, onCreate: createRoom, onPlay: () => {
     setTab("game");
   } }) : tab === "settings" ? /* @__PURE__ */ React.createElement("div", { className: "settings" }, /* @__PURE__ */ React.createElement(
     Choice,
