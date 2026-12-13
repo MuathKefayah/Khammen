@@ -121,6 +121,7 @@ img.payicon{padding:0;object-fit:cover}
 #players{border-top:0;padding-top:0}
 .story{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem;line-height:1.8;text-align:start}
 .story b{display:block;color:var(--gold);font-size:.8rem;margin-bottom:2px}
+.fast{color:var(--gold);font-weight:700}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 </head>
@@ -171,6 +172,9 @@ const LANGS = {
     word: "الكلمة",
     tries: (n) => `${n} من 6 محاولات`,
     nextTime: "المرة الجاية بتزبط",
+    lbAll: "الكل",
+    lbWeek: "هالأسبوع",
+    speedBonus: "⚡ سريع! +1 نقطة",
     shareImage: "شارك كصورة",
     copyResult: "انسخ النتيجة",
     next: "الكلمة الجاية بعد",
@@ -280,6 +284,9 @@ const LANGS = {
     word: "The word",
     tries: (n) => `${n} of 6 tries`,
     nextTime: "Next time",
+    lbAll: "All time",
+    lbWeek: "This week",
+    speedBonus: "⚡ Fast! +1 point",
     shareImage: "Share as image",
     copyResult: "Copy result",
     next: "Next word in",
@@ -386,6 +393,9 @@ const LANGS = {
     word: "Kelime",
     tries: (n) => `6 denemede ${n}.`,
     nextTime: "Bir dahaki sefere",
+    lbAll: "Tümü",
+    lbWeek: "Bu hafta",
+    speedBonus: "⚡ Hızlı! +1 puan",
     shareImage: "Görsel olarak paylaş",
     copyResult: "Sonucu kopyala",
     next: "Sıradaki kelimeye",
@@ -492,6 +502,9 @@ const LANGS = {
     word: "La palabra",
     tries: (n) => `${n} de 6 intentos`,
     nextTime: "La próxima será",
+    lbAll: "Total",
+    lbWeek: "Esta semana",
+    speedBonus: "⚡ ¡Rápido! +1 punto",
     shareImage: "Compartir como imagen",
     copyResult: "Copiar resultado",
     next: "Próxima palabra en",
@@ -677,8 +690,11 @@ function useSettings() {
   }, [settings]);
   return [settings, (patch) => setSettings((s) => ({ ...s, ...patch }))];
 }
+const weekNo = () => Math.floor((dayNumber() + 4) / 7);
+const inWeek = (p) => Math.floor((p.weekScore ?? 0) / 1e3) === weekNo();
+const weekPts = (p) => p && inWeek(p) ? p.weekScore % 1e3 : 0;
 function useLeaderboard(results) {
-  const [state, setState] = useState({ players: [], mine: null, myId: null, ready: false, error: "" });
+  const [state, setState] = useState({ players: [], weekly: [], mine: null, myId: null, ready: false, error: "" });
   const save = useRef(null);
   const feedback = useRef(null);
   const attempted = useRef(/* @__PURE__ */ new Set());
@@ -708,12 +724,18 @@ function useLeaderboard(results) {
         const players = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
         setState((s) => ({ ...s, players, myId, online: true }));
       }, fail);
+      const wk = F.query(F.collection(db, "players"), F.orderBy("weekScore", "desc"), F.limit(50));
+      const stopWk = F.onSnapshot(wk, (snap) => {
+        setState((s) => ({ ...s, weekly: snap.docs.map((d) => ({ ...d.data(), id: d.id })).filter(inWeek) }));
+      }, () => {
+      });
       const stopMe = F.onSnapshot(F.doc(db, "players", myId), (snap) => {
         const mine = snap.exists() ? { ...snap.data(), id: myId } : null;
         setState((s) => ({ ...s, mine, myId, ready: s.ready || !!mine || !snap.metadata?.fromCache }));
       }, fail);
       unsubscribe = () => {
         stopTop();
+        stopWk();
         stopMe();
       };
     })().catch(fail);
@@ -729,9 +751,11 @@ function useLeaderboard(results) {
     if (!next) return;
     attempted.current.add(next.id);
     const { id, ...data } = me;
+    const gain = next.won ? 7 - next.tries + (next.fast ? 1 : 0) : 0;
     save.current({
       ...data,
-      points: me.points + (next.won ? 7 - next.tries : 0),
+      points: me.points + gain,
+      weekScore: weekNo() * 1e3 + Math.min(999, weekPts(me) + gain),
       wins: me.wins + (next.won ? 1 : 0),
       played: me.played + 1,
       lastDay: next.daily ? next.day : me.lastDay
@@ -744,7 +768,7 @@ function useLeaderboard(results) {
   }, [state.ready, state.myId, me, results]);
   const join = (name) => {
     const { id, ...data } = me ?? {};
-    return save.current({ points: 0, wins: 0, played: 0, lastDay: 0, ...data, name }).catch(() => patch({ error: "nameFail" }));
+    return save.current({ points: 0, wins: 0, played: 0, lastDay: 0, weekScore: 0, ...data, name }).catch(() => patch({ error: "nameFail" }));
   };
   const send = (data) => feedback.current ? feedback.current(data) : Promise.reject(new Error("offline"));
   return { ...state, me, join, send, rooms: rooms.current };
@@ -768,10 +792,13 @@ function Board({ answer, guesses, cur, shake }) {
     )));
   }));
 }
-function Leaderboard({ players, myId, me, ready, error, join, pending }) {
+function Leaderboard({ players, weekly, myId, me, ready, error, join, pending }) {
   const t = useT();
+  const [view, setView] = useState("all");
   const [draft, setDraft] = useState(null);
-  const sorted = [...players].sort((a, b) => b.points - a.points || a.played - b.played);
+  const week = view === "week";
+  const val = (p) => week ? weekPts(p) : p.points;
+  const sorted = [...week ? weekly : players].sort((a, b) => val(b) - val(a) || a.played - b.played);
   const top = sorted;
   const outside = me && !sorted.some((p) => p.id === myId);
   const submit = (e) => {
@@ -790,7 +817,7 @@ function Leaderboard({ players, myId, me, ready, error, join, pending }) {
       value: draft ?? me?.name ?? "",
       onChange: (e) => setDraft(e.target.value)
     }
-  ), /* @__PURE__ */ React.createElement("button", null, t.save)), /* @__PURE__ */ React.createElement("ol", { id: "list" }, top.map((p, i) => /* @__PURE__ */ React.createElement("li", { key: p.id, className: p.id === myId ? "me" : void 0 }, /* @__PURE__ */ React.createElement("span", null, i + 1, ". ", /* @__PURE__ */ React.createElement("bdi", null, p.name)), /* @__PURE__ */ React.createElement("span", null, t.points(p.points)))), outside && /* @__PURE__ */ React.createElement("li", { className: "me" }, /* @__PURE__ */ React.createElement("span", null, "… ", /* @__PURE__ */ React.createElement("bdi", null, me.name)), /* @__PURE__ */ React.createElement("span", null, t.points(me.points)))), /* @__PURE__ */ React.createElement("p", null, error ? t[error] : ready && pending && !me ? t.needName : ready ? t.boardNote : t.loading));
+  ), /* @__PURE__ */ React.createElement("button", null, t.save)), /* @__PURE__ */ React.createElement("div", { className: "bar", role: "group" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": !week, onClick: () => setView("all") }, t.lbAll), /* @__PURE__ */ React.createElement("button", { "aria-pressed": week, onClick: () => setView("week") }, t.lbWeek)), /* @__PURE__ */ React.createElement("ol", { id: "list" }, top.map((p, i) => /* @__PURE__ */ React.createElement("li", { key: p.id, className: p.id === myId ? "me" : void 0 }, /* @__PURE__ */ React.createElement("span", null, i + 1, ". ", /* @__PURE__ */ React.createElement("bdi", null, p.name)), /* @__PURE__ */ React.createElement("span", null, t.points(val(p))))), outside && /* @__PURE__ */ React.createElement("li", { className: "me" }, /* @__PURE__ */ React.createElement("span", null, "… ", /* @__PURE__ */ React.createElement("bdi", null, me.name)), /* @__PURE__ */ React.createElement("span", null, t.points(val(me))))), /* @__PURE__ */ React.createElement("p", null, error ? t[error] : ready && pending && !me ? t.needName : ready ? t.boardNote : t.loading));
 }
 function Choice({ title, options, value, onChange }) {
   return /* @__PURE__ */ React.createElement("fieldset", null, /* @__PURE__ */ React.createElement("legend", null, title), /* @__PURE__ */ React.createElement("div", { className: "bar" }, options.map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-pressed": value === id, onClick: () => onChange(id) }, label))));
@@ -1057,16 +1084,23 @@ function App() {
   const done = isDone(game);
   const won = isWon(game);
   const key = roundKey(room);
+  const t0 = useRef(null), t1 = useRef(null);
+  if (done && !t1.current) t1.current = Date.now();
+  if (!done) t1.current = null;
+  const fast = !!(won && mode === "daily" && t0.current && t1.current && t1.current - t0.current <= 12e4);
   const results = useMemo(() => {
     const list = [];
-    if (done && mode === "daily") list.push({ id: `d${today}${lang}`, daily: true, day: today, won, tries: guesses.length });
+    if (done && mode === "daily") list.push({ id: `d${today}${lang}`, daily: true, day: today, won, tries: guesses.length, fast });
     if (roomId && room?.winner) list.push({ id: `r${key}`, uid: room.winner.uid, won: true, tries: room.winner.tries });
     return list;
-  }, [mode, done, today, won, guesses.length, lang, roomId, room, key]);
+  }, [mode, done, today, won, guesses.length, lang, roomId, room, key, fast]);
   const board = useLeaderboard(results);
   const stats = useStats(results.find((r) => r.daily) ?? null);
   const roomRef = useRef({});
-  roomRef.current = { locked: mode === "room" && (!!room?.winner || !answer) };
+  roomRef.current = { locked: mode === "room" && (!!room?.winner || !answer), fresh: guesses.length === 0 };
+  useEffect(() => {
+    t0.current = null;
+  }, [lang, mode, answer]);
   useEffect(() => {
     if (mode === "daily" && guesses.length) store.set(dailyKey(lang), { day: today, answer, guesses });
     if (mode === "room" && game.roomKey && guesses.length) store.set(roomStore(game.roomKey), { guesses });
@@ -1095,7 +1129,9 @@ function App() {
     document.title = t.title;
   }, [lang]);
   const press = useCallback((k2) => {
-    if (!roomRef.current.locked) dispatch({ type: "press", key: k2 });
+    if (roomRef.current.locked) return;
+    if (roomRef.current.fresh && !t0.current) t0.current = Date.now();
+    dispatch({ type: "press", key: k2 });
   }, []);
   const start = (m, c = cat) => {
     if (m === "room" && !room) return;
@@ -1195,7 +1231,7 @@ ${rows.join("\n")}`;
       onChange: (size) => updateSettings({ size }),
       options: [["sm", t.sm], ["md", t.md], ["lg", t.lg]]
     }
-  ), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(About, { send: board.send })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), mode === "room" && room?.winner ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : /* @__PURE__ */ React.createElement("section", { className: "card result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("challenge") }, t.challengeFriend)))));
+  ), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(About, { send: board.send })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), mode === "room" && room?.winner ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : /* @__PURE__ */ React.createElement("section", { className: "card result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("challenge") }, t.challengeFriend)))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
 })();
