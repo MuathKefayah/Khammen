@@ -171,6 +171,20 @@ header{width:100%;box-sizing:border-box}
 .toast>span{font-size:1.8rem}.toast div{display:flex;flex-direction:column}.toast small{color:var(--gold)}
 @media (max-width:340px){.badges ul{grid-template-columns:1fr}}
 .howto ol.steps.plain li::before{content:"•";border:0;width:1rem;font-size:1.2rem}
+.sdetail{display:flex;flex-direction:column;gap:12px}
+.sdetail h4{margin:4px 0 0;color:var(--gold);font-size:.9rem}
+.sdetail .dist,.sdetail .bylang{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sdetail .dist li{display:grid;grid-template-columns:1.2rem 1fr auto;align-items:center;gap:8px}
+.sdetail .dist .lbl{color:var(--dim);text-align:center}
+.sdetail .dist .bar{display:block;height:20px;border-radius:6px;background:linear-gradient(90deg,var(--gold2),var(--gold));min-width:0}
+.sdetail .dist .bar.lost{background:var(--miss)}
+.sdetail .dist li{direction:inherit}
+.sdetail .bylang li{display:flex;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sdetail .strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.sdetail .strip i{aspect-ratio:1;border-radius:5px;background:var(--surface);border:1px solid var(--line)}
+.sdetail .strip i.win{background:var(--hit);border-color:var(--hit)}.sdetail .strip i.fail{background:#b3261e;border-color:#b3261e}
+.sdetail .dim{color:var(--dim);margin:0}.sdetail .small{font-size:.8rem}
+.sdetail .dist .bar.lost{background:#b3261e}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -248,6 +262,7 @@ const LANGS = {
     code: "ar",
     howBadgesTitle: "🏅 الأوسمة",
     howBadges: ["كل ما تلعب وتحقق إنجاز بتفتح وسام جديد، مثل أول فوز، أو حل الكلمة من أول محاولة، أو سلسلة أيام ورا بعض.", "بتطلع إشعار صغير لما تفتح وسام، وبتلاقي كل أوسمتك (المفتوحة والمقفولة) في الإعدادات تحت الإحصائيات.", "الأوسمة للتحفيز بس، وما بتعطي نقاط. وهي محفوظة على جهازك."],
+    sd: { "title": "إحصائيات مفصّلة", "empty": "العب كم لعبة وبتظهر إحصائياتك هون.", "rate": "نسبة الفوز", "avg": "معدّل المحاولات", "dist": "توزيع المحاولات", "langs": "حسب اللغة (فزت/لعبت)", "last14": "آخر 14 يوم (كلمة اليوم)", "note": "الإحصائيات بتبدأ من هالتحديث وبتنحفظ على جهازك." },
     shareImage: "شارك كصورة",
     copyResult: "انسخ النتيجة",
     next: "الكلمة الجاية بعد",
@@ -377,6 +392,7 @@ const LANGS = {
     code: "en",
     howBadgesTitle: "🏅 Badges",
     howBadges: ["Reach milestones as you play, like your first win, solving a word on the first try, or a streak of days, to unlock badges.", "A small notice pops up when you unlock one. You can see all your badges, unlocked and locked, in Settings under your stats.", "Badges are just for fun and give no points. They are saved on your device."],
+    sd: { "title": "Detailed stats", "empty": "Play a few games and your stats will show up here.", "rate": "Win rate", "avg": "Average tries", "dist": "Guess distribution", "langs": "By language (won/played)", "last14": "Last 14 days (daily word)", "note": "Stats start from this update and are saved on your device." },
     shareImage: "Share as image",
     copyResult: "Copy result",
     next: "Next word in",
@@ -503,6 +519,7 @@ const LANGS = {
     code: "tr",
     howBadgesTitle: "🏅 Rozetler",
     howBadges: ["Oynadıkça ilk galibiyet, ilk denemede çözmek veya üst üste gün serisi gibi hedeflere ulaşıp rozet kazanırsın.", "Rozet açtığında küçük bir bildirim çıkar. Tüm rozetlerini Ayarlar'da istatistiklerin altında görebilirsin.", "Rozetler sadece eğlence içindir, puan vermez. Cihazında saklanır."],
+    sd: { "title": "Ayrıntılı istatistikler", "empty": "Birkaç oyun oyna, istatistiklerin burada görünsün.", "rate": "Kazanma oranı", "avg": "Ortalama deneme", "dist": "Tahmin dağılımı", "langs": "Dile göre (kazanılan/oynanan)", "last14": "Son 14 gün (günün kelimesi)", "note": "İstatistikler bu güncellemeden başlar ve cihazında saklanır." },
     shareImage: "Görsel olarak paylaş",
     copyResult: "Sonucu kopyala",
     next: "Sıradaki kelimeye",
@@ -629,6 +646,7 @@ const LANGS = {
     code: "es",
     howBadgesTitle: "🏅 Insignias",
     howBadges: ["Desbloquea insignias al lograr hitos, como tu primera victoria, resolver una palabra al primer intento o una racha de días.", "Aparece un aviso cuando desbloqueas una. Verás todas, desbloqueadas y bloqueadas, en Ajustes bajo tus estadísticas.", "Las insignias son solo por diversión y no dan puntos. Se guardan en tu dispositivo."],
+    sd: { "title": "Estadísticas detalladas", "empty": "Juega unas partidas y verás tus estadísticas aquí.", "rate": "% de victorias", "avg": "Intentos promedio", "dist": "Distribución de intentos", "langs": "Por idioma (ganadas/jugadas)", "last14": "Últimos 14 días (palabra del día)", "note": "Las estadísticas empiezan con esta actualización y se guardan en tu dispositivo." },
     shareImage: "Compartir como imagen",
     copyResult: "Copiar resultado",
     next: "Próxima palabra en",
@@ -1076,13 +1094,24 @@ const ACH = [
   { id: "w100", icon: "🏅", test: (s) => s.wins >= 100, n: { ar: ["أسطورة", "حليت 100 كلمة"], en: ["Legend", "Solved 100 words"], tr: ["Efsane", "100 kelime çözdün"], es: ["Leyenda", "Resolviste 100 palabras"] } }
 ];
 function useAchievements(ev, best) {
-  const [ach, setAch] = useState(() => ({ wins: 0, oneShot: 0, fast: 0, roomWins: 0, langs: {}, cats: {}, seen: [], got: {}, ...store.get("kk-ach") }));
+  const [ach, setAch] = useState(() => ({ wins: 0, oneShot: 0, fast: 0, roomWins: 0, langs: {}, cats: {}, seen: [], got: {}, played: 0, dist: [0, 0, 0, 0, 0, 0, 0], tries: 0, byLang: {}, hist: {}, ...store.get("kk-ach") }));
   const [fresh, setFresh] = useState([]);
   useEffect(() => {
     if (!ev) return;
     setAch((prev) => {
       if (prev.seen.includes(ev.id)) return prev;
-      const n = { ...prev, seen: [...prev.seen.slice(-60), ev.id], langs: { ...prev.langs }, cats: { ...prev.cats } };
+      const n = { ...prev, seen: [...prev.seen.slice(-60), ev.id], langs: { ...prev.langs }, cats: { ...prev.cats }, dist: [...prev.dist], byLang: { ...prev.byLang }, hist: { ...prev.hist } };
+      if (ev.count) {
+        n.played++;
+        n.dist[ev.won ? Math.min(6, ev.tries) - 1 : 6]++;
+        if (ev.won) n.tries += ev.tries;
+        const b = n.byLang[ev.lang] ?? { p: 0, w: 0 };
+        n.byLang[ev.lang] = { p: b.p + 1, w: b.w + (ev.won ? 1 : 0) };
+        if (ev.day) {
+          n.hist[ev.day] = ev.won ? ev.tries : 0;
+          Object.keys(n.hist).sort((x, y) => x - y).slice(0, -40).forEach((k) => delete n.hist[k]);
+        }
+      }
       if (ev.won) {
         n.wins++;
         if (ev.tries === 1) n.oneShot++;
@@ -1118,6 +1147,19 @@ function Badges({ got }) {
     const [title, desc] = a.n[t.code] ?? a.n.ar;
     return /* @__PURE__ */ React.createElement("li", { key: a.id, className: got[a.id] ? "on" : "off" }, /* @__PURE__ */ React.createElement("span", { className: "ic", "aria-hidden": "true" }, got[a.id] ? a.icon : "🔒"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, title), /* @__PURE__ */ React.createElement("small", null, desc)));
   })));
+}
+function StatsDetail({ ach, stats }) {
+  const t = useT();
+  const L = t.sd;
+  if (!ach.played) return /* @__PURE__ */ React.createElement("p", { className: "dim" }, L.empty);
+  const wins = ach.dist.slice(0, 6).reduce((x, y) => x + y, 0);
+  const max = Math.max(1, ...ach.dist);
+  const today = dayNumber();
+  const days = Array.from({ length: 14 }, (_, i) => today - 13 + i);
+  return /* @__PURE__ */ React.createElement("div", { className: "sdetail" }, /* @__PURE__ */ React.createElement("dl", { className: "stats" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, L.rate), /* @__PURE__ */ React.createElement("dd", null, Math.round(wins / ach.played * 100), "%")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, L.avg), /* @__PURE__ */ React.createElement("dd", null, wins ? (ach.tries / wins).toFixed(1) : "–"))), /* @__PURE__ */ React.createElement("h4", null, L.dist), /* @__PURE__ */ React.createElement("ol", { className: "dist" }, ach.dist.map((n, i) => /* @__PURE__ */ React.createElement("li", { key: i }, /* @__PURE__ */ React.createElement("span", { className: "lbl" }, i < 6 ? i + 1 : "✕"), /* @__PURE__ */ React.createElement("span", { className: i < 6 ? "bar" : "bar lost", style: { width: `${Math.max(n ? 8 : 0, n / max * 100)}%` } }), /* @__PURE__ */ React.createElement("b", null, n)))), /* @__PURE__ */ React.createElement("h4", null, L.langs), /* @__PURE__ */ React.createElement("ul", { className: "bylang" }, Object.entries(ach.byLang).map(([code, v]) => /* @__PURE__ */ React.createElement("li", { key: code }, /* @__PURE__ */ React.createElement("span", null, LANGS[code]?.flag, " ", LANGS[code]?.name), /* @__PURE__ */ React.createElement("b", null, v.w, "/", v.p)))), /* @__PURE__ */ React.createElement("h4", null, L.last14), /* @__PURE__ */ React.createElement("div", { className: "strip", dir: "ltr", "aria-hidden": "true" }, days.map((d) => {
+    const v = ach.hist[d];
+    return /* @__PURE__ */ React.createElement("i", { key: d, className: v === void 0 ? "none" : v ? "win" : "fail", title: v === void 0 ? "" : v ? String(v) : "✕" });
+  })), /* @__PURE__ */ React.createElement("p", { className: "dim small" }, L.note));
 }
 function Toast({ ids, onDone }) {
   const t = useT();
@@ -1514,7 +1556,7 @@ function App() {
   const stats = useStats(results.find((r) => r.daily) ?? null);
   const iWon = mode === "room" ? room?.winner?.uid === board.myId : won;
   const achEvent = useMemo(
-    () => showResult && (mode !== "room" || board.myId) ? { id: resultId, won: !!iWon, tries: guesses.length, fast, room: mode === "room", lang, cat: catOf(lang, answer) } : null,
+    () => showResult && (mode !== "room" || board.myId) ? { id: resultId, won: !!iWon, tries: guesses.length, fast, room: mode === "room", lang, cat: catOf(lang, answer), count: mode !== "room" || !!iWon, day: mode === "daily" ? today : 0 } : null,
     [showResult, resultId, iWon, fast, board.myId]
   );
   const [ach, fresh, clearFresh] = useAchievements(achEvent, stats.best);
@@ -1662,7 +1704,7 @@ ${rows.join("\n")}`;
       onChange: (sound) => updateSettings({ sound }),
       options: [["on", t.soundOn], ["off", t.soundOff]]
     }
-  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
+  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "📊", title: t.sd.title }, /* @__PURE__ */ React.createElement(StatsDetail, { ach, stats })), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
     setClosedId(resultId);
     setTab("challenge");
   } }, t.challengeFriend))), mode === "room" && room?.winner ? null : !done ? /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "free" && !game.hinted && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => dispatch({ type: "hint" }) }, t.hintBtn), /* @__PURE__ */ React.createElement("div", { id: "kb" }, t.rows.map((row) => /* @__PURE__ */ React.createElement("div", { key: row, className: "kr" }, [...row].map((k2) => /* @__PURE__ */ React.createElement(Key, { key: k2, k: k2, state: keys[k2], erase: t.erase, onPress: press }))))), /* @__PURE__ */ React.createElement("button", { id: "enter", onClick: () => press("Enter") }, t.enter)) : null), fresh.length > 0 && /* @__PURE__ */ React.createElement(Toast, { ids: fresh, onDone: clearFresh })));
