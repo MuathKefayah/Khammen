@@ -206,6 +206,12 @@ header{width:100%;box-sizing:border-box}
 .day i{position:absolute;top:4px;inset-inline-end:7px;font-style:normal;font-size:.75rem}
 .day.win{border-color:var(--hit);color:var(--hit)}.day.fail{border-color:#b3261e;color:#e05a50}.day.part{border-color:var(--gold)}
 .small{width:auto}
+.account{display:flex;flex-direction:column;gap:10px}
+.account p{margin:0}
+.account .err{color:#d64545}
+.account .warn{font-size:.85em;opacity:.8}
+.welcome{display:flex;flex-direction:column;gap:8px;width:100%}
+.welcome h3,.welcome p{margin:0}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -225,6 +231,7 @@ const SIZES = { sm: "87.5%", md: "100%", lg: "118%" };
 const WORDLISTS = { "ar": { "food": ["ليمون", "فلافل", "تفاحة", "سفرجل", "جوافة", "زيتون", "كنافة", "معمول", "مجدرة", "قطايف", "حلاوة", "بطاطا", "ملفوف", "سبانخ", "باميا", "جرجير", "كزبرة", "برقوق", "شمندر", "كستنا", "طحينة", "خبيزة", "شوربة", "مفتول", "هريسة"], "animals": ["فراشة", "عصفور", "دجاجة", "تمساح", "زرافة", "حمامة", "سنجاب", "حلزون", "نعامة", "بطريق", "دلفين", "طاووس", "جرادة", "جاموس", "ثعبان", "قنديل", "ببغاء", "صرصور", "خنفسة", "بعوضة", "كنغرو", "خرتيت", "غزالة"], "pal": ["مبارح", "هلقيت", "طنجرة", "كندرة", "بلوزة", "طابون", "دالية", "سنسلة", "مصطبة", "خابية", "حنفية", "مغرفة", "كباية", "صينية", "معلقة", "ختيار", "بسطار", "كوفية", "عباية", "ميجنا", "عتابا", "طبلية", "بابور", "يرغول", "شبابة"], "misc": ["مدرسة", "مكتبة", "حديقة", "سيارة", "طائرة", "مفتاح", "نافذة", "طاولة", "مسطرة", "حقيبة", "ملعقة", "جزيرة", "صحراء", "امطار", "مزارع", "مدينة", "جامعة", "كنيسة", "امانة", "صداقة", "سعادة", "شجاعة", "كرامة", "ذاكرة", "رسالة", "قصيدة", "حكاية", "مطرقة", "منشار", "مصباح", "مروحة", "ثلاجة", "غسالة", "وسادة", "خزانة", "ستارة", "سجادة", "صابون", "منديل", "محفظة", "نظارة", "جوارب", "فستان", "تنورة", "عمارة", "سفينة", "دراجة", "شاحنة", "زنبقة", "مهندس", "ممرضة", "طبيبة", "معلمة", "بحيرة", "غابات", "زلزال", "بركان", "عاصفة", "سحابة"], "cities": ["نابلس", "القدس", "اريحا", "بيسان", "سلفيت", "طوباس", "اسدود", "طبريا", "حلحول", "بلعين", "نعلين", "عرابة", "سخنين", "حوارة", "عصيرة", "برقين", "عمواس", "الغور", "النقب", "جرزيم", "عيبال"], "kitchen": ["تبولة", "عوامة", "قلاية", "فريكة", "مسقعة", "غريبة", "نعناع", "صنوبر", "كسكسي", "دوالي", "فطيرة", "عصيدة"], "heritage": ["تطريز", "مضافة", "ديوان", "مختار", "مواسم", "طاحون", "معصرة", "بيارة", "ناطور", "سنابل", "قمباز", "ضيافة", "شهامة", "فلاحة"], "nature": ["صاعقة", "واحات", "فيضان", "مرجان", "كواكب", "مجرات", "جداول", "اودية", "كثبان", "اشجار", "ازهار", "اعشاب", "حشرات", "اسماك", "امواج", "عواصف", "اعصار", "مغارة", "منحدر", "وديان", "ينبوع", "انهار", "اقمار", "نيازك", "اغصان", "براعم", "اوراق", "ثمرات", "خزامي", "شقائق", "سوسنة", "قرنفل", "حيتان", "نوارس"], "home": ["مكنسة", "مدفاة", "سخانة", "فرشاة", "سقيفة", "درجات", "منشفة", "شامبو", "اسفنج", "ابريق", "فنجان", "مقلاة", "سكينة", "غلاية", "سلالم", "بلكون", "شماعة", "علاقة", "ممسحة", "كنبات", "خزائن", "مغسلة", "مطابخ", "صالون", "كراسي"], "body": ["اصابع", "اظافر", "كتفان", "قدمين", "اسنان", "انسان", "عضلات", "رئتان", "امعاء", "اعصاب", "فخذان", "ساقان", "حنجرة", "بلعوم", "جمجمة", "نبضات", "مناعة", "اهداب", "اجفان", "قرنية", "شبكية", "اضلاع", "فقرات", "سواعد", "اكتاف", "اقدام", "اوردة", "خلايا", "شفتان", "عينان", "اذنان", "ابهام", "سبابة", "منخار", "ناصية", "اربطة", "اوتار"], "jobs": ["محامي", "نجارة", "حدادة", "خياطة", "طباخة", "سائقة", "حلاقة", "مصورة", "محاسب", "مبرمج", "استاذ", "دكتور", "عالمة", "بيطري", "قبطان", "سباكة", "مترجم", "رسامة", "فنانة", "مضيفة", "مراسل", "كاشير", "صيدلي", "طيارة", "حارسة", "ممثلة", "مغنية", "عازفة", "ضابطة", "جندية", "قاضية", "وزيرة", "سفيرة", "تاجرة", "بائعة"], "sports": ["رياضة", "سباحة", "رماية", "بطولة", "جائزة", "تدريب", "تسديد", "ركلات", "ضربات", "تمرير", "صافرة", "ركنية", "عارضة", "جمباز", "سكواش", "تجديف", "شطرنج", "لياقة", "لاعبة", "مدربة", "مصارع", "رياضي", "بدلات", "جولات", "اشواط", "نتيجة", "تعادل", "هزيمة", "مضمار", "قفزات", "رميات", "فرسان", "غطاسة", "مجداف", "شراعي", "عداءة", "كابتن", "تشكيل", "مهاجم", "مدافع", "حراسة", "تسجيل"], "transport": ["حافلة", "تاكسي", "سرفيس", "باصات", "ميناء", "انفاق", "اشارة", "بنزين", "تذكرة", "مسافر", "بوصلة", "خريطة", "منطاد", "صاروخ", "مركبة", "جرارة", "قاطرة", "عبارة", "غواصة", "ناقلة", "اسطول", "ارصفة", "موانئ", "ممرات", "تقاطع", "اسعاف", "فرامل", "طرقات", "شوارع", "عربات", "حمولة", "بضائع", "شحنات", "محطات", "لوحات"], "feelings": ["ندمان", "غضبان", "فرحان", "زعلان", "حزينة", "سعيدة", "خايفة", "قلقان", "جوعان", "عطشان", "نعسان", "تعبان", "مبسوط", "مرتاح", "مشتاق", "متحمس", "متوتر", "حماسة", "تفاؤل", "امنية", "تواضع", "اخلاص", "عزيمة", "اصرار", "ارادة", "خجلان", "غيران", "حيران", "كسلان", "شبعان", "ضجران", "فخورة", "سعداء", "اسفان", "محبوب", "مغرور", "متعجب", "مندهش", "مذهول", "مصدوم", "موجوع", "مجروح", "مظلوم", "مكسور", "مبهور", "مبتهج", "مطمئن", "مرتبك", "منهار", "مغتاظ", "مسرور", "مهموم", "مكتئب", "متردد", "مندفع", "هادئة", "غاضبة"], "occasions": ["رمضان", "عيدية", "افطار", "فانوس", "تكبير", "اضحية", "ميلاد", "اعراس", "عروسة", "وليمة", "ذبيحة", "تمرات", "هدايا", "اعياد", "مولود", "عقيقة", "حفلات", "دعوات", "بطاقة", "كعكات", "بالون", "تهنئة", "تبريك", "زيارة", "خطوبة", "رحلات", "ولائم", "موائد", "مائدة", "صواني"] }, "en": { "food": ["APPLE", "BREAD", "GRAPE", "LEMON", "MANGO", "ONION", "PEACH", "PIZZA", "SALAD", "SUGAR", "HONEY", "OLIVE", "MELON", "BERRY", "PASTA", "CREAM", "JUICE", "WATER", "CANDY", "FLOUR", "SPICE", "TOAST", "STEAK", "COCOA"], "animals": ["HORSE", "SHEEP", "CAMEL", "TIGER", "ZEBRA", "MOUSE", "WHALE", "SHARK", "EAGLE", "SNAKE", "PANDA", "KOALA", "GOOSE", "OTTER", "BISON", "HYENA", "LEMUR", "MOOSE", "SKUNK", "SLOTH", "TROUT", "CRANE", "SNAIL", "ROBIN"], "misc": ["HOUSE", "CHAIR", "TABLE", "PHONE", "CLOCK", "PLANT", "RIVER", "BEACH", "CLOUD", "STORM", "LIGHT", "GREEN", "MUSIC", "DREAM", "SMILE", "HEART", "WORLD", "TRAIN", "PLANE", "TRUCK", "PAPER", "BRUSH", "GLASS", "STONE"], "nature": ["OCEAN", "CORAL", "GRASS", "FROST", "BLOOM", "CLIFF", "MARSH", "CREEK", "ROOTS", "PETAL"], "home": ["COUCH", "SHELF", "BROOM", "TOWEL", "SHEET", "QUILT", "STOVE", "FLOOR", "PLATE", "KNIFE", "SPOON", "PORCH", "ATTIC", "LADLE"] }, "tr": { "food": ["EKMEK", "ARMUT", "KİRAZ", "İNCİR", "LİMON", "KAVUN", "NOHUT", "ÇORBA", "BÖREK", "KEBAP", "PİLAV", "SİMİT", "REÇEL", "SALÇA", "KABAK", "HAVUÇ", "MARUL", "SOĞAN", "BİBER", "HELVA", "LOKUM", "CEVİZ"], "animals": ["ASLAN", "KÖPEK", "TAVUK", "HOROZ", "TİLKİ", "GEYİK", "ZEBRA", "YILAN", "SERÇE", "BALIK", "KOYUN", "PANDA", "KİRPİ", "YUNUS", "ÖRDEK", "KATIR", "MANDA", "ÇAKAL", "VAŞAK", "AKREP", "BÖCEK", "HİNDİ"], "misc": ["KİTAP", "KALEM", "BAHÇE", "DENİZ", "NEHİR", "ORMAN", "BULUT", "GÜNEŞ", "ÇİÇEK", "ŞEHİR", "SOKAK", "KÖPRÜ", "SARAY", "ARABA", "RADYO", "KAĞIT", "TAHTA", "DUVAR", "ÇATAL", "KAŞIK", "BIÇAK", "TABAK", "YATAK", "PERDE", "CADDE", "TATİL", "MÜZİK", "RESİM"], "nature": ["IRMAK", "ÇAYIR", "PINAR", "ÇİMEN", "ÇAKIL", "KUZEY"], "home": ["DOLAP", "KİLİM", "LAMBA", "SABUN", "HAVLU", "BANYO", "SALON", "TAVAN", "ZEMİN"] }, "es": { "food": ["ARROZ", "LECHE", "QUESO", "FRUTA", "MANGO", "LIMON", "MELON", "HUEVO", "CARNE", "SALSA", "DULCE", "POLLO", "PASTA", "TORTA", "MENTA", "CREMA", "TRIGO", "CEBRA", "BERRO", "PIZZA", "SIDRA"], "animals": ["PERRO", "TIGRE", "CEBRA", "RATON", "CERDO", "OVEJA", "CABRA", "BURRO", "ZORRO", "PULPO", "GANSO", "PANDA", "CISNE", "MOSCA", "LLAMA", "GALLO", "PULGA", "HIENA", "LINCE", "COBRA", "MIRLO"], "misc": ["LIBRO", "SILLA", "COCHE", "AVION", "BARCO", "PLAYA", "CAMPO", "CIELO", "ARBOL", "CALLE", "PLAZA", "MUSEO", "RELOJ", "PAPEL", "LAPIZ", "CARTA", "NOCHE", "TARDE", "VERDE", "MUNDO", "PLATO", "PARED", "TECHO", "PIANO", "RADIO", "GLOBO", "LENTE"], "nature": ["NUBES", "VALLE", "ROCAS", "SELVA", "MONTE", "CERRO", "ARENA", "FLORA", "FAUNA", "HIELO", "NIEVE", "RAYOS", "BRISA", "COSTA", "ISLAS", "PRADO"], "home": ["SUELO", "LLAVE", "MANTA", "HORNO", "VASOS", "JARRA", "BANCO"] } };
 const FIREBASE = { apiKey: "AIzaSyAGx-1ZAFTDngrz-wSfbbuAD0_dIEERZjA", authDomain: "khammen-be92e.firebaseapp.com", projectId: "khammen-be92e", storageBucket: "khammen-be92e.firebasestorage.app", messagingSenderId: "738352573213", appId: "1:738352573213:web:5eb57cbf7a5b4126bdcff4" };
 const APPCHECK_KEY = "6Ld4o0YuAAAAAPDQdi148zqhJkJe_-LmbeedXvwr";
+const ADMIN_UID = "P3GmGVsaRFNEWHsURRJLBJSgqzV2";
 const STORIES = { "ليمون": "عصرة ليمون بتغيّر طعم الحمص والفلافل والسلطة. وفيه فيتامين سي بكثرة.", "فلافل": "من أشهر أكلات الشارع بالمنطقة. بتتعمل من الحمص أو الفول أو الاثنين حسب البلد.", "تفاحة": "فاكهة الشتاء والخريف بالبيوت، وبتنأكل نية أو مطبوخة مع القرفة.", "سفرجل": "بيتحوّل لونه للأحمر الوردي لما ينطبخ طويلاً، ومنه بتتعمل مربى لذيذة.", "جوافة": "ريحتها قوية وفيها فيتامين سي أكتر من البرتقال.", "زيتون": "قطاف الزيتون موسم بتتجمّع فيه العيلة كلها، وبيكون بالخريف. والزيت أساس مطبخنا.", "كنافة": "الكنافة النابلسية مشهورة بجبنتها البيضا وقطرها. وبتنأكل سخنة.", "معمول": "حلو الأعياد. بيتحشى بالتمر أو الجوز أو الفستق، وبينطبع بقوالب خشب.", "مجدرة": "عدس مع أرز أو برغل وبصل مقلي. أكلة بسيطة بتشبّع وبتحنّ للبيت.", "قطايف": "حلو رمضان. عجينة بتتطوى على جوز أو جبنة وبتتقلى أو بتنشوى وبتنغمس بالقطر.", "حلاوة": "بتتعمل من الطحينة والسكر. وبتنأكل مع الخبز بالفطور.", "بطاطا": "أصلها من أمريكا الجنوبية، ووصلت لمطابخنا بعد قرون وصارت أساسية.", "ملفوف": "من ورقه بنعمل محشي، ومن الباقي سلطة أو مخلل.", "سبانخ": "بيقولوا إن أصلها من بلاد فارس. وبتنعمل فطاير وطبيخ.", "باميا": "بتنطبخ مع البندورة والثوم والكزبرة، وبتنأكل مع الأرز.", "جرجير": "ورقه حار شوي، وبيضيف نكهة للسلطات والمشاوي.", "كزبرة": "ورقها وبذرها الاثنين بينستعملوا بالطبخ، بس بنكهتين مختلفتين.", "برقوق": "فاكهة صيف. بتنأكل طازة، وبتنعمل منها مربى ومخللات.", "شمندر": "لونه الأحمر الغامق بيلوّن كل شي بيلمسه. وبتنعمل منه سلطة ومخلل.", "كستنا": "من أطيب ريحة بالشتاء: كستنا مشوية على النار.", "طحينة": "سمسم مطحون ناعم. أساس الحمص والمتبّل والحلاوة.", "خبيزة": "نبتة برية بتطلع بعد المطر، وبتنطبخ مع الزيت والبصل.", "شوربة": "أول طبق بالشتاء. شوربة العدس أشهرها.", "مفتول": "أكلة فلاحية. حبات كبيرة من البرغل بتتفتل باليد وبتنطبخ مع الحمص والدجاج.", "هريسة": "الاسم بيختلف من بلد لبلد. عند ناس حلوى سميد، وعند ناس معجون فلفل حار.", "فراشة": "بتمرّ بأربع مراحل: بيضة، يرقة، شرنقة، وبعدين فراشة.", "عصفور": "فلسطين ممر مهم للطيور المهاجرة بين أوروبا وأفريقيا، وبتشوف كل سنة ملايين منها.", "دجاجة": "بتعرف تميّز عشرات الوجوه، وبتكلّم صيصانها قبل ما يفقسوا.", "تمساح": "عاشت تماسيح بنهر الزرقاء قرب قيسارية لحد أوائل القرن العشرين.", "زرافة": "أطول حيوان على الأرض، ورقبتها فيها نفس عدد فقرات رقبتنا: سبع.", "حمامة": "رمز السلام عند كتير ناس. والحمام الزاجل نقل الرسائل مئات السنين.", "سنجاب": "بيخبّي المكسّرات بالأرض وبينسى مكان بعضها، فبتنبت منها شجر.", "حلزون": "بيحمل بيته على ظهره، وبيكبّر قوقعته وهو بيكبر.", "نعامة": "أكبر طير بالعالم، ما بتطير بس بتركض بسرعة. وفكرة إنها بتدفن راسها بالرمل خرافة.", "بطريق": "طير ما بيطير بس بيسبح بمهارة. أغلب أنواعه بنصف الكرة الجنوبي.", "دلفين": "ذكي كتير. وبيتواصل مع أقرانه بأصوات وصفير خاص.", "طاووس": "الذكر هو صاحب الريش الملوّن الطويل، وبينشره ليلفت انتباه الأنثى.", "جرادة": "بتتجمّع بأسراب كبيرة جداً ممكن تغطي سما كاملة.", "جاموس": "بيحب الماء والطين لأنه بيبرّد جسمه. وحليبه غني ومنه بتتعمل قشطة.", "ثعبان": "بيشمّ الدنيا بلسانه، وبيغيّر جلده كل فترة.", "قنديل": "قنديل البحر ما عنده دماغ ولا قلب، وهو موجود من ملايين السنين.", "ببغاء": "من الطيور اللي بتقلّد صوت الإنسان، وبعضها بيتعلّم مئات الكلمات.", "صرصور": "من أقدم الحشرات على الأرض، موجود من مئات ملايين السنين.", "خنفسة": "الخنافس أكبر مجموعة حيوانات على الأرض، وفي منها مئات آلاف الأنواع.", "بعوضة": "الأنثى بس هي اللي بتلدغ، لأنها بحاجة للدم عشان بيضها.", "كنغرو": "من أستراليا. والصغير بيكمّل نموّه بجيب أمه.", "خرتيت": "قرنه من الكيراتين، نفس مادة أظافرنا.", "غزالة": "الغزال رمز للرشاقة والجمال بالشعر العربي، وبيركض بسرعة كبيرة.", "مبارح": "يعني أمس. وهو من الكلمات اللي بتعرف منها لهجتنا بسرعة.", "هلقيت": "يعني الآن. وبتتغيّر بين المدن: هلأ، هسا، هلقيت.", "طنجرة": "دخلت لهجتنا من التركية، وهي القدر الكبير اللي بتنطبخ فيه أكلات العيلة.", "كندرة": "يعني حذاء. أصل الكلمة تركي، ودخلت اللهجات الشامية من زمان.", "بلوزة": "كلمة وصلتنا من الفرنسية، بس صارت جزء من لهجتنا.", "طابون": "فرن بيتحمّى بالحطب أو الحجارة الصغيرة، وخبز الطابون ريحته ما بتتنسى.", "دالية": "عريشة عنب بتظلّل الدار. وبتتحمّل الصيف وبتعطي أوراق للمحاشي.", "سنسلة": "جدار حجري بدون إسمنت بيمسك المدرجات الزراعية بالجبال. فن قديم.", "مصطبة": "دكّة حجرية بجانب الباب أو بالدار، مكان القعدة والسهر.", "خابية": "جرّة كبيرة بيخزّنوا فيها الزيت أو الحبوب أو الماء.", "حنفية": "يعني صنبور. وفي ناس بيسموها كمان بزبوز.", "مغرفة": "أداة بتغرف فيها الشوربة أو الطبيخ.", "كباية": "يعني كوب. الكباية باللهجة والكوب بالفصحى.", "صينية": "تجمع العيلة حواليها. وفي أكلات مشهورة بتاخد اسمها: صينية بطاطا وصينية باذنجان.", "معلقة": "هي الملعقة باللهجة. والمعلقة الخشب بتضل أطيب لتحريك الأكل.", "ختيار": "يعني كبير السن. وبتنقال باحترام ومحبة.", "بسطار": "حذاء قوي بيلبسوه الجنود والعمال وبيتحمّل الطرق الوعرة.", "كوفية": "رمز للهوية الفلسطينية. وبيقولوا إن زخارفها بتحكي عن الزيتون والبحر وطرق التجارة.", "عباية": "ثوب فضفاض بيلبسوه الرجال والنسوان، وبتنعمل منه أشكال وأقمشة كتيرة.", "ميجنا": "غنا شعبي بالأعراس بيرافق الدبكة والزغاريد.", "عتابا": "نوع من الغنا الشعبي بيغنّوه بصوت حزين طويل، وكلماته بتحكي عن الشوق.", "طبلية": "طاولة واطية بتنقعد حواليها العيلة على الأرض للأكل.", "بابور": "جاءت من الإيطالية vapore يعني البخار. وبابور الكاز كان أساس مطبخ زمان.", "يرغول": "آلة موسيقية قصبية بزمّارتين. بتعزف بالأفراح وبالرعي.", "شبابة": "ناي من القصب، وبيعزفوها الرعيان بالجبال من زمان.", "مدرسة": "من الدرس، يعني المكان اللي بنتعلّم فيه ونقرأ ونكتب.", "مكتبة": "مكان بيحفظ ذاكرة الناس. وكلمتها من الكتابة.", "حديقة": "كلمة قديمة بتعني بستان محاط بسور.", "سيارة": "من الفعل سار، لأنها بتسير بنفسها.", "طائرة": "من الطيران. وأول طيران بالتاريخ كان حلم قبل ما يصير حقيقة.", "مفتاح": "عند كتير من الفلسطينيين المفتاح رمز لحق العودة للبيت.", "نافذة": "من نفذ، يعني اللي بيمرّ منها الضو والهوا.", "طاولة": "دخلت العربية من الإيطالية tavola، وبتنستخدم للأكل والكتابة والعب.", "مسطرة": "من السطر، وهي أداة بتخلّي الخط مستقيم.", "حقيبة": "الشنطة اللي بتحمل فيها أغراضك، والكلمة فصيحة، واللهجة بتقول شنطة.", "ملعقة": "باللهجة معلقة. وأقدمها كانت من الخشب والعظم.", "جزيرة": "من جزر، يعني قطع. لأنها قطعة منقطعة عن البر.", "صحراء": "صحراء النقب بتغطي حوالي نص مساحة فلسطين التاريخية.", "امطار": "موسم المطر عندنا بيبدأ بالخريف وبيعطي الأرض والزيتون خيره.", "مزارع": "الفلاح الفلسطيني بيزرع الأرض من آلاف السنين، وهو سر أطيب الزيت والزعتر.", "مدينة": "أريحا من أقدم المدن المسكونة بالعالم، عمرها آلاف السنين.", "جامعة": "جامعة القرويين بمدينة فاس من أقدم الجامعات بالعالم، وأسستها امرأة اسمها فاطمة الفهرية.", "كنيسة": "كنيسة المهد ببيت لحم من مواقع التراث العالمي لليونسكو.", "امانة": "من أغلى الصفات عند الناس، وعليها بتنبني الثقة بين الجيران والتجار.", "صداقة": "مثل شعبي بيقول: الصاحب ساحب. يعني الصديق بيأثر فيك.", "سعادة": "بتنكبر بالمشاركة: فرحة العيلة والجيران بالأعراس وبالمواسم.", "شجاعة": "مش بس بالحرب. الشجاعة كمان إنك تقول الحق وتعترف بالغلط.", "كرامة": "من أهم الكلمات بتاريخنا وأغانينا وأدبنا.", "ذاكرة": "عند الفلسطينيين الذاكرة حكايات الجدات والبيوت والأسماء اللي بتنتقل من جيل لجيل.", "رسالة": "قبل الإنترنت كانت الرسائل بتتحمّل أشهر لحد ما توصل.", "قصيدة": "محمود درويش، أشهر شعراء فلسطين، كتب قصائد صارت أغاني وأمثال.", "حكاية": "الحكاية الشعبية بتنقال بالسهر، وبتنتقل شفهياً من جدة لحفيدة.", "مطرقة": "من أقدم أدوات الإنسان، وبتنعمل من حجر أو معدن.", "منشار": "أداة أسنانها بتقطع الخشب والحديد.", "مصباح": "من الصبح. وكانت المصابيح زمان بتشتغل على الزيت والكاز.", "مروحة": "بتحرّك الهوا مش بتبرّده، بس بتحسّس الجلد بالبرودة.", "ثلاجة": "من الثلج. وقبلها كان الناس بيحفظوا أكلهم بالطين والملح.", "غسالة": "اخترعوها عشان توفّر ساعات طويلة من الشغل اليدوي.", "وسادة": "باللهجة مخدّة. وكانت قديماً بتتحشى بالقش أو الصوف.", "خزانة": "الكلمة من الخزن. وبتستخدم للأواعي أو للكتب.", "ستارة": "من الستر. بتحمي البيت من الضو والعيون.", "سجادة": "السجاد اليدوي بياخد أشهر بالنسج، وكل منطقة بتعرف بنقشتها.", "صابون": "الصابون النابلسي من زيت الزيتون، ومشهور بجودته من مئات السنين.", "منديل": "قطعة قماش صغيرة، وكان زمان بيتطرّز بإيد البنات ويتهادوه.", "محفظة": "من حفظ. هي مكان بيحفظ فلوسك ووراقك.", "نظارة": "من النظر. وأول نظارات بالتاريخ ظهرت من حوالي 700 سنة.", "جوارب": "بتحمي القدم من البرد. وبتشتغلها الجدات من الصوف بالشتاء.", "فستان": "الثوب الفلسطيني المطرّز كل منطقة إلها غرزها وألوانها المميزة.", "تنورة": "لباس بتنسدل من الخصر، بأشكال وأقمشة مختلفة بكل بلد.", "عمارة": "من عمر. وبتحكي عن أسلوب البناء، والعمارة الحجرية عندنا مشهورة بالقدس ونابلس.", "سفينة": "كان الفينيقيون من أشهر بنّاة السفن، وسكنوا ساحل بلاد الشام.", "دراجة": "باللهجة بسكليت. وهي أرخص وسيلة وأنظف وسيلة نقل.", "شاحنة": "من الشحن. هي اللي بتنقل البضاعة والمحاصيل من الريف للمدن.", "زنبقة": "زهرة بتنمو من بصلة، وبتتكاثر كل سنة وبتزهّر بالربيع.", "مهندس": "الكلمة من الهندسة، وجذرها فارسي قديم.", "ممرضة": "من التمريض، يعني العناية بالمريض. وهي من أنبل المهن.", "طبيبة": "المرأة الطبيبة بتنقل علمها لجيل جديد من البنات.", "معلمة": "المعلمة بتبني الأجيال، وبتبقى بذاكرة طلابها العمر كله.", "بحيرة": "بحيرة طبريا أكبر بحيرة مياه عذبة بفلسطين التاريخية.", "غابات": "الغابات بتنظّف الهوا وبتحمي التربة والماء.", "زلزال": "بتصير لما الصفائح تحت الأرض بتتحرك وتصطدم.", "بركان": "فتحة بالأرض بتطلع منها حمم ورماد من باطن الأرض.", "عاصفة": "رياح قوية، وبتسمّي دول كتير العواصف الكبيرة بأسماء.", "سحابة": "قطرات ماء صغيرة معلّقة بالهوا، ولما تتجمّع بتصير مطر.", "نابلس": "اسمها القديم نيابوليس، يعني المدينة الجديدة. اشتهرت بالكنافة والصابون.", "القدس": "من أقدم مدن العالم، وفيها مواقع مقدسة للمسلمين والمسيحيين واليهود.", "اريحا": "من أقدم المدن المسكونة بالعالم، وأخفض مدينة على سطح الأرض.", "بيسان": "مدينة بالأغوار الشمالية، اشتهرت بأرضها الخصبة وآثارها الرومانية.", "سلفيت": "مدينة بالضفة الغربية، وحواليها بساتين زيتون كتيرة.", "طوباس": "مدينة بشمال الضفة الغربية، قريبة من وادي الفارعة والأغوار.", "اسدود": "مدينة ساحلية قديمة، وكانت من المدن الخمس الكبرى للفلستيين القدماء.", "طبريا": "مدينة على بحيرة طبريا، وعمرها أكتر من ألفين سنة.", "حلحول": "بلدة قرب الخليل، اشتهرت بعنبها.", "بلعين": "قرية قرب رام الله، اشتهرت بالمقاومة الشعبية السلمية للجدار.", "نعلين": "قرية غرب رام الله، اشتهرت بالمقاومة الشعبية ضد الجدار.", "عرابة": "بلدة بالجليل، ارتبط اسمها بيوم الأرض عام 1976.", "سخنين": "بلدة بالجليل، ومن بلدات يوم الأرض عام 1976.", "حوارة": "بلدة جنوب نابلس على الطريق الرئيسي بين الشمال والجنوب.", "عصيرة": "قريتين قرب نابلس: عصيرة الشمالية وعصيرة القبلية.", "برقين": "قرية قرب جنين، فيها كنيسة قديمة من أقدم الكنائس بالعالم.", "عمواس": "قرية قرب اللطرون، وتم تهجير أهلها عام 1967.", "الغور": "الأغوار من أخصب مناطق فلسطين، وبتنزرع فيها الخضار حتى بالشتاء.", "النقب": "أرض صحراوية واسعة بجنوب فلسطين، وبتغطي حوالي نصف مساحتها.", "جرزيم": "جبل جنب نابلس، بيقدسه السامريون.", "عيبال": "الجبل المقابل لجرزيم، ونابلس بينهم بالوادي.", "تبولة": "سلطة بقدونس وبرغل وبندورة وليمون.", "عوامة": "كرات عجين مقلية بتنغمس بالقطر، بتنعمل بالمناسبات.", "قلاية": "أكلة غزّاوية مشهورة بالبندورة والفلفل الحار.", "فريكة": "قمح أخضر محمّص بتنعمل منه شوربة وأكلات شهيرة.", "مسقعة": "باذنجان مع بندورة وبصل بيتطبخ بزيت الزيتون.", "غريبة": "كعك ناعم بيذوب بالفم، وبينعمل بالأعياد.", "نعناع": "عشبة بتنعمل منها شاي ومشروبات، وبتنحط بالسلطات واللبن.", "صنوبر": "حبوب غالية بتنحط على أطباق اللحمة والحلو.", "كسكسي": "المفتول الفلسطيني قريب منه، بس حباته أكبر.", "دوالي": "ورق عنب محشي بالأرز أو اللحمة.", "فطيرة": "فطيرة سبانخ أو جبنة أو زعتر بتخبزها الجدات بالبيت.", "عصيدة": "أكلة شعبية بسيطة من الطحين والماء والسمن.", "تطريز": "زخارف الثوب الفلسطيني بتحكي من أي منطقة اللابسة. واليونسكو أدرجت التطريز الفلسطيني بالتراث غير المادي عام 2021.", "مضافة": "مكان استقبال الضيوف عند العيلة الكبيرة.", "ديوان": "ديوان العيلة مكان اجتماعها واتخاذ القرارات والصلح.", "مختار": "ممثل الحارة أو القرية، بيحل الخلافات وبيعرف أهلها.", "مواسم": "قطاف الزيتون وحصاد القمح وغيرها، كلها مواسم بتنظّم حياة الفلاح.", "طاحون": "الطواحين المائية والحجرية كانت أساس طحن القمح بالقرى.", "معصرة": "مكان بيعصروا فيه الزيتون ليطلع الزيت. والمعاصر القديمة موجودة بقرى كتيرة.", "بيارة": "بستان حمضيات. واشتهرت يافا بيارتها وبرتقالها.", "ناطور": "اللي بيحرس الحقل بالموسم، وبيقعد بالناطورة.", "سنابل": "سنابل القمح بتتحصد بالصيف وبتتنقى بالبيدر.", "قمباز": "لباس رجالي تراثي بيلبسه الفلاحون والوجهاء.", "ضيافة": "إكرام الضيف قيمة كبيرة، وأول شي بيقدموله القهوة المرة.", "شهامة": "النخوة بمساعدة الجار والضيف، وبتتناقل بالأمثال.", "فلاحة": "زراعة الأرض وحراثتها، وهي من أقدم مهن أهل البلاد." };
 const LANGS = {
   ar: {
@@ -290,6 +297,7 @@ const LANGS = {
     archiveEmpty: "ما في أيام سابقة لسا.",
     archiveNote: "ألعاب الأرشيف ما بتعطي نقاط ولا بتأثر على السلسلة.",
     archiveDay: (d) => `كلمة يوم ${d}`,
+    acc: { "title": "حسابي وحفظ التقدّم", "intro": "أنشئ حساب بإيميل وكلمة سر، وبيتحفظ تقدّمك (النقاط والأوسمة والإحصائيات والأرشيف) وبتقدر تفتحه من أي جهاز، بما فيها اللعبة اللي على الشاشة الرئيسية.", "introIn": "سجّل دخول بحسابك لترجّع نقاطك وتقدّمك على هالجهاز. نقاط هالجهاز الحالية (إن وجدت) ما بتنتقل لحسابك.", "email": "الإيميل", "create": "إنشاء حساب وحفظ تقدّمي", "signin": "تسجيل الدخول", "haveAcc": "عندي حساب بالفعل", "noAcc": "ما عندي حساب، بدي أنشئ", "forgot": "نسيت كلمة السر", "resetSent": "بعتنا رابط إعادة التعيين لإيميلك.", "warnIn": "تنبيه: لو لعبت على هالجهاز قبل، نقاطه ما بتنضم لحسابك.", "done": "تقدّمك محفوظ بحسابك ومتزامن تلقائياً.", "signout": "تسجيل الخروج", "errUsed": "هالإيميل مستخدم. جرّب تسجيل الدخول.", "errWeak": "كلمة السر ضعيفة (6 أحرف على الأقل).", "errEmail": "الإيميل مش صحيح.", "errCred": "الإيميل أو كلمة السر غلط.", "errNet": "صار خطأ. تأكد من الإنترنت وجرّب مرة تانية.", "offline": "الحسابات مش متاحة هسا.", "welcomeTitle": "أول مرة من الشاشة الرئيسية؟", "welcomeText": "اللعبة على الشاشة الرئيسية بتحفظ بياناتها لحالها، منفصلة عن المتصفح. لو كنت تلعب من قبل، سجّل دخول بحسابك لترجّع تقدّمك، أو أنشئ حساب جديد لحفظه.", "welcomeBtn": "فتح حسابي", "welcomeNo": "لاحقاً", "pass": "كلمة السر (6 أحرف على الأقل)" },
     shareImage: "شارك كصورة",
     copyResult: "انسخ النتيجة",
     next: "الكلمة الجاية بعد",
@@ -426,6 +434,7 @@ const LANGS = {
     archiveEmpty: "No past days yet.",
     archiveNote: "Archive games give no points and don't affect your streak.",
     archiveDay: (d) => `Word of ${d}`,
+    acc: { "title": "My account & saved progress", "intro": "Create an account with an email and password to save your progress (points, badges, stats, archive) and open it on any device, including the game on your Home Screen.", "introIn": "Sign in to restore your points and progress on this device. Points earned on this device so far (if any) won't move to your account.", "email": "Email", "create": "Create account and save progress", "signin": "Sign in", "haveAcc": "I already have an account", "noAcc": "I don't have an account", "forgot": "Forgot password", "resetSent": "We sent a reset link to your email.", "warnIn": "Note: if you played on this device before, its points won't join your account.", "done": "Your progress is saved to your account and syncs automatically.", "signout": "Sign out", "errUsed": "This email is already in use. Try signing in.", "errWeak": "Password is too weak (at least 6 characters).", "errEmail": "That email isn't valid.", "errCred": "Wrong email or password.", "errNet": "Something went wrong. Check your connection and try again.", "offline": "Accounts are unavailable right now.", "welcomeTitle": "First time from the Home Screen?", "welcomeText": "The Home Screen version keeps its own data, separate from your browser. If you played before, sign in to restore your progress, or create an account to save it.", "welcomeBtn": "Open my account", "welcomeNo": "Later", "pass": "Password (at least 6 characters)" },
     shareImage: "Share as image",
     copyResult: "Copy result",
     next: "Next word in",
@@ -559,6 +568,7 @@ const LANGS = {
     archiveEmpty: "Henüz geçmiş gün yok.",
     archiveNote: "Arşiv oyunları puan vermez ve serini etkilemez.",
     archiveDay: (d) => `${d} kelimesi`,
+    acc: { "title": "Hesabım ve ilerleme", "intro": "E-posta ve şifreyle hesap oluştur; ilerlemen (puan, rozet, istatistik, arşiv) kaydedilsin ve Ana Ekran'daki oyun dahil her cihazda açabil.", "introIn": "Puanlarını ve ilerlemeni bu cihaza geri yüklemek için giriş yap. Bu cihazda kazanılan puanlar hesabına taşınmaz.", "email": "E-posta", "create": "Hesap oluştur ve kaydet", "signin": "Giriş yap", "haveAcc": "Zaten hesabım var", "noAcc": "Hesabım yok", "forgot": "Şifremi unuttum", "resetSent": "Sıfırlama bağlantısını e-postana gönderdik.", "warnIn": "Not: bu cihazda daha önce oynadıysan puanları hesabına eklenmez.", "done": "İlerlemen hesabına kaydedildi ve otomatik eşitleniyor.", "signout": "Çıkış yap", "errUsed": "Bu e-posta kullanımda. Giriş yapmayı dene.", "errWeak": "Şifre çok zayıf (en az 6 karakter).", "errEmail": "E-posta geçerli değil.", "errCred": "E-posta veya şifre yanlış.", "errNet": "Bir hata oluştu. Bağlantını kontrol edip tekrar dene.", "offline": "Hesaplar şu an kullanılamıyor.", "welcomeTitle": "Ana Ekran'dan ilk kez mi?", "welcomeText": "Ana Ekran sürümü verilerini tarayıcıdan ayrı tutar. Daha önce oynadıysan ilerlemeni geri yüklemek için giriş yap veya kaydetmek için hesap oluştur.", "welcomeBtn": "Hesabımı aç", "welcomeNo": "Sonra", "pass": "Şifre (en az 6 karakter)" },
     shareImage: "Görsel olarak paylaş",
     copyResult: "Sonucu kopyala",
     next: "Sıradaki kelimeye",
@@ -692,6 +702,7 @@ const LANGS = {
     archiveEmpty: "Aún no hay días anteriores.",
     archiveNote: "Las partidas del archivo no dan puntos ni afectan tu racha.",
     archiveDay: (d) => `Palabra del ${d}`,
+    acc: { "title": "Mi cuenta y progreso", "intro": "Crea una cuenta con correo y contraseña para guardar tu progreso (puntos, insignias, estadísticas, archivo) y abrirlo en cualquier dispositivo, incluido el juego en tu pantalla de inicio.", "introIn": "Inicia sesión para recuperar tus puntos y progreso en este dispositivo. Los puntos ganados en este dispositivo (si hay) no pasan a tu cuenta.", "email": "Correo", "create": "Crear cuenta y guardar", "signin": "Iniciar sesión", "haveAcc": "Ya tengo cuenta", "noAcc": "No tengo cuenta", "forgot": "Olvidé mi contraseña", "resetSent": "Enviamos un enlace de restablecimiento a tu correo.", "warnIn": "Nota: si ya jugaste en este dispositivo, sus puntos no se unen a tu cuenta.", "done": "Tu progreso está guardado en tu cuenta y se sincroniza solo.", "signout": "Cerrar sesión", "errUsed": "Este correo ya está en uso. Prueba iniciar sesión.", "errWeak": "Contraseña demasiado débil (mínimo 6 caracteres).", "errEmail": "El correo no es válido.", "errCred": "Correo o contraseña incorrectos.", "errNet": "Algo salió mal. Revisa tu conexión e inténtalo de nuevo.", "offline": "Las cuentas no están disponibles ahora.", "welcomeTitle": "¿Primera vez desde la pantalla de inicio?", "welcomeText": "La versión de la pantalla de inicio guarda sus datos aparte del navegador. Si ya jugaste, inicia sesión para recuperar tu progreso, o crea una cuenta para guardarlo.", "welcomeBtn": "Abrir mi cuenta", "welcomeNo": "Luego", "pass": "Contraseña (mínimo 6 caracteres)" },
     shareImage: "Compartir como imagen",
     copyResult: "Copiar resultado",
     next: "Próxima palabra en",
@@ -974,6 +985,7 @@ function useLeaderboard(results) {
   const authApi = useRef(null);
   const adminApi = useRef(null);
   const supportSend = useRef(null);
+  const progressApi = useRef(null);
   const patch = (p) => setState((s) => ({ ...s, ...p }));
   useEffect(() => {
     let unsubscribe, cancelled = false;
@@ -995,14 +1007,28 @@ function useLeaderboard(results) {
       const myId = user.uid;
       authApi.current = {
         signIn: (email, pass) => U.signInWithEmailAndPassword(auth, email, pass),
-        signOut: () => U.signOut(auth)
+        signOut: () => U.signOut(auth),
+        link: async (email, pass) => {
+          await U.linkWithCredential(auth.currentUser, U.EmailAuthProvider.credential(email, pass));
+          await auth.currentUser.getIdToken(true);
+        },
+        reset: (email) => U.sendPasswordResetEmail(auth, email)
       };
+      patch({ account: { anon: user.isAnonymous, email: user.email || "" } });
       if (cancelled) return;
       const db = F.getFirestore(app);
       save.current = (data) => F.setDoc(F.doc(db, "players", myId), data);
       feedback.current = (data) => F.addDoc(F.collection(db, "feedback"), { ...data, uid: myId, at: Date.now() });
+      progressApi.current = user.isAnonymous ? null : {
+        push: (data) => F.setDoc(F.doc(db, "progress", myId), { data, at: Date.now() }),
+        pull: async () => {
+          const s = await F.getDoc(F.doc(db, "progress", myId));
+          return s.exists() ? s.data().data : null;
+        }
+      };
+      patch({ progressReady: true });
       supportSend.current = (data) => F.addDoc(F.collection(db, "supports"), { ...data, uid: myId, at: Date.now(), confirmed: false });
-      if (!user.isAnonymous) {
+      if (user.uid === ADMIN_UID) {
         const live = (name, cb) => F.onSnapshot(
           F.query(F.collection(db, name), F.orderBy("at", "desc"), F.limit(300)),
           (snap) => cb(snap.docs.map((d) => ({ ...d.data(), id: d.id }))),
@@ -1075,7 +1101,7 @@ function useLeaderboard(results) {
     return save.current({ points: 0, wins: 0, played: 0, lastDay: 0, weekScore: 0, ...data, name }).catch(() => patch({ error: "nameFail" }));
   };
   const send = (data) => feedback.current ? feedback.current(data) : Promise.reject(new Error("offline"));
-  return { ...state, me, join, send, rooms: rooms.current, authApi: authApi.current, adminApi: adminApi.current, sendSupport: supportSend.current };
+  return { ...state, me, join, send, rooms: rooms.current, authApi: authApi.current, adminApi: adminApi.current, sendSupport: supportSend.current, progress: progressApi.current };
 }
 const Key = memo(({ k, state, erase, onPress }) => /* @__PURE__ */ React.createElement("button", { className: state, "aria-label": k === "⌫" ? erase : void 0, onClick: () => onPress(k) }, k));
 function Board({ answer, guesses, cur, shake }) {
@@ -1558,6 +1584,171 @@ function SupportsAdmin({ api }) {
   const okCount = (p) => rows.filter((r) => r.confirmed && r.platform === p).length;
   return /* @__PURE__ */ React.createElement("section", { className: "admin" }, /* @__PURE__ */ React.createElement("p", { className: "dim" }, "كل واحد بيعرّفنا بنفسه، فقارن مع تطبيق ريفليكت/جوال باي قبل ما تأكّد."), /* @__PURE__ */ React.createElement("dl", { className: "stats" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "مؤكَّد Reflect"), /* @__PURE__ */ React.createElement("dd", null, okCount("reflect"))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "مؤكَّد Jawwal"), /* @__PURE__ */ React.createElement("dd", null, okCount("jawwal"))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "بانتظار التأكيد"), /* @__PURE__ */ React.createElement("dd", null, rows.filter((r) => !r.confirmed).length))), rows.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "dim" }, "لسا حدا ما عرّفنا."), rows.map((r) => /* @__PURE__ */ React.createElement("article", { key: r.id, className: r.confirmed ? "item ok" : "item" }, /* @__PURE__ */ React.createElement("div", { className: "head" }, /* @__PURE__ */ React.createElement("img", { className: "payicon", src: icons[r.platform], alt: names[r.platform] }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, /* @__PURE__ */ React.createElement("bdi", null, r.name || "بدون اسم")), /* @__PURE__ */ React.createElement("small", { dir: "ltr" }, fmtDate(r.at))), r.amount && /* @__PURE__ */ React.createElement("span", { className: "amt" }, /* @__PURE__ */ React.createElement("bdi", null, r.amount))), r.note && /* @__PURE__ */ React.createElement("p", { className: "body" }, r.note), /* @__PURE__ */ React.createElement("div", { className: "acts" }, /* @__PURE__ */ React.createElement("button", { className: r.confirmed ? "ghost small" : "primary small", onClick: () => api.patch("supports", r.id, { confirmed: !r.confirmed }) }, r.confirmed ? "✓ مؤكَّد (إلغاء)" : "تأكيد وصول الدعم"), /* @__PURE__ */ React.createElement(Sure, { label: "حذف", onYes: () => api.remove("supports", r.id) })))));
 }
+const SYNC_KEY = /^(kk-stats|kk-ach|kk-done|kk-settings2|kk-daily2.*|kk-arch-.*)$/;
+const readLocal = () => {
+  const o = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (SYNC_KEY.test(k)) o[k] = localStorage.getItem(k);
+    }
+  } catch {
+  }
+  return o;
+};
+const maxObj = (x = {}, y = {}, f) => {
+  const o = { ...x };
+  Object.keys(y).forEach((k) => {
+    o[k] = k in o ? f(o[k], y[k]) : y[k];
+  });
+  return o;
+};
+function mergeKey(k, l, c) {
+  if (l == null) return c;
+  if (c == null) return l;
+  try {
+    const L = JSON.parse(l), C = JSON.parse(c);
+    if (k === "kk-settings2") return l;
+    if (k === "kk-stats") return (C.played ?? 0) > (L.played ?? 0) ? c : l;
+    if (k === "kk-done") return JSON.stringify([.../* @__PURE__ */ new Set([...L ?? [], ...C ?? []])]);
+    if (k.startsWith("kk-arch-")) return (C.guesses?.length ?? 0) > (L.guesses?.length ?? 0) ? c : l;
+    if (k.startsWith("kk-daily2")) return (C.day ?? 0) > (L.day ?? 0) || C.day === L.day && (C.guesses?.length ?? 0) > (L.guesses?.length ?? 0) ? c : l;
+    if (k === "kk-ach") {
+      const m = { ...L };
+      ["wins", "oneShot", "fast", "roomWins", "played", "tries"].forEach((f) => {
+        m[f] = Math.max(L[f] ?? 0, C[f] ?? 0);
+      });
+      m.langs = maxObj(L.langs, C.langs, Math.max);
+      m.cats = maxObj(L.cats, C.cats, Math.max);
+      m.got = { ...C.got, ...L.got };
+      m.hist = maxObj(L.hist, C.hist, Math.max);
+      m.seen = [.../* @__PURE__ */ new Set([...C.seen ?? [], ...L.seen ?? []])].slice(-60);
+      m.dist = (L.dist ?? []).map((v, i) => Math.max(v, C.dist?.[i] ?? 0));
+      m.byLang = maxObj(L.byLang, C.byLang, (p, q) => ({ p: Math.max(p.p, q.p), w: Math.max(p.w, q.w) }));
+      return JSON.stringify(m);
+    }
+  } catch {
+  }
+  return l;
+}
+function useProgressSync(board) {
+  const { progress, account } = board;
+  const last = useRef("");
+  useEffect(() => {
+    if (!progress || !account || account.anon) return;
+    let dead = false, cleanup = () => {
+    };
+    (async () => {
+      try {
+        const raw = await progress.pull();
+        if (raw && !dead) {
+          const cloud = JSON.parse(raw), local = readLocal();
+          let changed = false;
+          Object.keys(cloud).forEach((k) => {
+            if (!SYNC_KEY.test(k)) return;
+            const merged = mergeKey(k, local[k], cloud[k]);
+            if (merged !== local[k]) {
+              try {
+                localStorage.setItem(k, merged);
+              } catch {
+              }
+              changed = true;
+            }
+          });
+          if (changed && !sessionStorage.getItem("kk-restored")) {
+            try {
+              sessionStorage.setItem("kk-restored", "1");
+            } catch {
+            }
+            location.reload();
+            return;
+          }
+        }
+      } catch {
+      }
+      if (dead) return;
+      const push = async () => {
+        const snap = JSON.stringify(readLocal());
+        if (snap === last.current || snap.length > 15e4) return;
+        try {
+          await progress.push(snap);
+          last.current = snap;
+        } catch {
+        }
+      };
+      push();
+      const id = setInterval(push, 15e3);
+      const vis = () => {
+        if (document.visibilityState === "hidden") push();
+      };
+      document.addEventListener("visibilitychange", vis);
+      cleanup = () => {
+        clearInterval(id);
+        document.removeEventListener("visibilitychange", vis);
+      };
+    })();
+    return () => {
+      dead = true;
+      cleanup();
+    };
+  }, [progress, account?.anon]);
+}
+function Account({ account, authApi }) {
+  const t = useT();
+  const L = t.acc;
+  const [mode, setMode] = useState("create");
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!account || !authApi) return /* @__PURE__ */ React.createElement("p", null, L.offline);
+  const explain = (e) => {
+    const c = e?.code || "";
+    if (c.includes("email-already") || c.includes("credential-already")) return L.errUsed;
+    if (c.includes("weak")) return L.errWeak;
+    if (c.includes("invalid-email")) return L.errEmail;
+    if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return L.errCred;
+    return L.errNet;
+  };
+  const submit = async (e) => {
+    e.preventDefault();
+    setMsg("");
+    setBusy(true);
+    try {
+      if (mode === "create") await authApi.link(email.trim(), pass);
+      else await authApi.signIn(email.trim(), pass);
+      try {
+        sessionStorage.removeItem("kk-restored");
+      } catch {
+      }
+      location.reload();
+    } catch (err) {
+      setMsg(explain(err));
+      setBusy(false);
+    }
+  };
+  if (!account.anon) {
+    return /* @__PURE__ */ React.createElement("div", { className: "account" }, /* @__PURE__ */ React.createElement("p", null, "✅ ", L.done), /* @__PURE__ */ React.createElement("p", { dir: "ltr", style: { overflowWrap: "anywhere" } }, account.email), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: async () => {
+      await authApi.signOut();
+      try {
+        sessionStorage.removeItem("kk-restored");
+      } catch {
+      }
+      location.href = location.pathname;
+    } }, L.signout));
+  }
+  return /* @__PURE__ */ React.createElement("form", { className: "account form", onSubmit: submit }, /* @__PURE__ */ React.createElement("p", null, mode === "create" ? L.intro : L.introIn), /* @__PURE__ */ React.createElement("input", { type: "email", dir: "ltr", autoComplete: "email", value: email, onChange: (e) => setEmail(e.target.value), placeholder: L.email, "aria-label": L.email, required: true }), /* @__PURE__ */ React.createElement("input", { type: "password", dir: "ltr", autoComplete: mode === "create" ? "new-password" : "current-password", minLength: "6", value: pass, onChange: (e) => setPass(e.target.value), placeholder: L.pass, "aria-label": L.pass, required: true }), /* @__PURE__ */ React.createElement("button", { className: "primary", disabled: busy }, mode === "create" ? L.create : L.signin), msg && /* @__PURE__ */ React.createElement("p", { "aria-live": "polite", className: "err" }, msg), mode === "signin" && /* @__PURE__ */ React.createElement("p", { className: "warn" }, L.warnIn), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ghost", onClick: () => {
+    setMode(mode === "create" ? "signin" : "create");
+    setMsg("");
+  } }, mode === "create" ? L.haveAcc : L.noAcc), mode === "signin" && /* @__PURE__ */ React.createElement("button", { type: "button", className: "ghost", onClick: async () => {
+    try {
+      await authApi.reset(email.trim());
+      setMsg(L.resetSent);
+    } catch (err) {
+      setMsg(explain(err));
+    }
+  } }, L.forgot));
+}
 function AdminLogin({ admin, authApi, uid }) {
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");
@@ -1632,6 +1823,9 @@ function App() {
     [showResult, resultId, iWon, fast, board.myId]
   );
   const [ach, fresh, clearFresh] = useAchievements(achEvent, stats.best);
+  useProgressSync(board);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const [welcomeGone, setWelcomeGone] = useState(() => !!store.get("kk-welcome"));
   const roomRef = useRef({});
   roomRef.current = { locked: !answer || mode === "room" && !!room?.winner, fresh: guesses.length === 0 };
   useEffect(() => {
@@ -1777,7 +1971,14 @@ ${rows.join("\n")}`;
       onChange: (sound) => updateSettings({ sound }),
       options: [["on", t.soundOn], ["off", t.soundOff]]
     }
-  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "📊", title: t.sd.title }, /* @__PURE__ */ React.createElement(StatsDetail, { ach, stats })), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "archive", onClick: () => start("archive") }, t.archive), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), mode === "archive" && !game.day ? /* @__PURE__ */ React.createElement(ArchivePicker, { lang, onPick: (d) => start("archive", cat, d) }) : /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "archive" && /* @__PURE__ */ React.createElement("button", { className: "ghost small", onClick: () => start("archive") }, t.archiveBack), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : mode === "archive" ? /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
+  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "📊", title: t.sd.title }, /* @__PURE__ */ React.createElement(StatsDetail, { ach, stats })), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(Section, { icon: "👤", title: t.acc.title }, /* @__PURE__ */ React.createElement(Account, { account: board.account, authApi: board.authApi })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "archive", onClick: () => start("archive") }, t.archive), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...Object.keys(WORDLISTS[lang]).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), mode === "archive" && !game.day ? /* @__PURE__ */ React.createElement(ArchivePicker, { lang, onPick: (d) => start("archive", cat, d) }) : /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "archive" && /* @__PURE__ */ React.createElement("button", { className: "ghost small", onClick: () => start("archive") }, t.archiveBack), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), standalone && !welcomeGone && board.account?.anon && !ach.played && /* @__PURE__ */ React.createElement("section", { className: "card welcome" }, /* @__PURE__ */ React.createElement("h3", null, t.acc.welcomeTitle), /* @__PURE__ */ React.createElement("p", null, t.acc.welcomeText), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => {
+    store.set("kk-welcome", 1);
+    setWelcomeGone(true);
+    setTab("settings");
+  } }, t.acc.welcomeBtn), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
+    store.set("kk-welcome", 1);
+    setWelcomeGone(true);
+  } }, t.acc.welcomeNo)), board.ready && !board.me && /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => setTab("leaders") }, t.saveNameHint), showResult && closedId === resultId && /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => setClosedId(null) }, t.showResult), showResult && closedId !== resultId && /* @__PURE__ */ React.createElement(Modal, { onClose: () => setClosedId(resultId) }, mode === "room" ? /* @__PURE__ */ React.createElement(RoomResult, { room, myId: board.myId, answer, guesses, streak: stats.streak, onNext: nextRound }) : /* @__PURE__ */ React.createElement("section", { className: "result" }, /* @__PURE__ */ React.createElement("small", null, t.word), /* @__PURE__ */ React.createElement("strong", null, answer), /* @__PURE__ */ React.createElement(Story, { word: answer }), /* @__PURE__ */ React.createElement("p", null, won ? t.tries(guesses.length) : t.nextTime), fast && /* @__PURE__ */ React.createElement("p", { className: "fast" }, t.speedBonus), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: share }, t.copyResult), /* @__PURE__ */ React.createElement(ShareImage, { guesses, answer, won, streak: stats.streak }), mode === "daily" ? /* @__PURE__ */ React.createElement(Countdown, null) : mode === "archive" ? /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
     setClosedId(resultId);
     start("archive");
   } }, t.archiveBack) : /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => start("free") }, t.newWord), /* @__PURE__ */ React.createElement("button", { className: "ghost", onClick: () => {
