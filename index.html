@@ -370,6 +370,8 @@ header{flex-wrap:wrap}
 .tatreez{flex:0 0 100%;max-width:260px}
 
 .reminder{display:flex;flex-direction:column;gap:8px}.reminder small,.hint{color:var(--dim);line-height:1.6}
+
+.tmid .fz{color:var(--gold);font-weight:600}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -466,7 +468,7 @@ const LANGS = {
     shortN: (n) => `الكلمة لازم تكون ${n} حروف`,
     fr: { "tab": "أصدقاء", "invite": "ادعُ صديقاً", "copied": "انسخ الرابط وابعته لصاحبك ✔", "empty": "لسا ما أضفت أصدقاء. ابعت رابط الدعوة، ولما صاحبك يفتحه ويقبل بتصيروا أصدقاء وبتظهر نقاطه هون.", "needName": "سجّل اسمك أول عشان تقدر تدعو أصدقاء.", "shareText": "تعال العب معي «خمّن الكلمة» وخلّينا نشوف مين بيغلب مين 😎", "addText": "لما تقبل بتصيروا أصدقاء الاتنين، وكل واحد بيشوف نقاط التاني بقائمته.", "add": "إضافة صديق", "later": "لاحقاً", "addTitle": (n) => `تضيف ${n} صديق؟`, "remove": (n) => `إزالة ${n}` },
     nav: { "back": "→ رجوع", "cardChallenge": "تحدّى صحابك", "cardChallengeSub": "رابط وأسرع واحد بيفوز", "cardDuel": "مبارزة مباشرة", "cardDuelSub": "اتنين، نفس الكلمة وبنفس الوقت" },
-    today: { "todo": "كلمة اليوم بتستناك", "won": "حليتها من {n} 🎉", "lost": "كلمة اليوم خلصت، بكرا أحسن", "days": "يوم" },
+    today: { "todo": "كلمة اليوم بتستناك", "won": "حليتها من {n} 🎉", "lost": "كلمة اليوم خلصت، بكرا أحسن", "days": "يوم", "freeze": "حمايات السلسلة", "frozen": "❄️ غبت يوم، سلسلتك محمية. العب اليوم وبتضل", "used": (n) => `❄️ استخدمنا ${n === 1 ? "حماية" : n === 2 ? "حمايتين" : n + " حمايات"} وسلسلتك ضلّت` },
     onb: { "steps": [{ "i": "🔤", "t": "أهلاً فيك بخمّن الكلمة", "x": "عندك 6 محاولات تخمّن كلمة سرية. اكتب أي كلمة بنفس عدد الحروف وبنعطيك تلميحات." }, { "i": "🎨", "t": "شو معنى الألوان؟", "x": "كل حرف بيتلوّن حسب قربك من الكلمة:" }, { "i": "🏆", "t": "العب وتحدّى", "x": "كلمة جديدة كل يوم، وتحدّى صحابك أو نافس بالمتصدّرين وبطولة الشهر." }], "d": ["أ مكانه صح", "ب موجود بمكان تاني", "ج مش موجود"], "next": "التالي", "skip": "تخطّي", "start": "يلا نلعب" },
     lb: { rank: (n) => `ترتيبك #{n}`.replace("{n}", n), out: "لسا مش بالقائمة", first: "أنت الأول! حافظ على مكانك 👑", gap: (n, name) => `باقي ${n === 1 ? "نقطة واحدة" : n === 2 ? "نقطتين" : n <= 10 ? n + " نقاط" : n + " نقطة"} وبتتخطّى ${name}`, keep: "العب أكتر وتسلّق القائمة" },
     look: { "title": "لون اللعبة", "classic": "ذهبي", "olive": "زيتوني", "pomegranate": "رمّاني", "sea": "بحري", "motif": "زخرفة التطريز" },
@@ -615,7 +617,7 @@ const LANGS = {
     shortN: (n) => `The word needs ${n} letters`,
     fr: { "tab": "Friends", "invite": "Invite a friend", "copied": "Link copied, send it to your friend ✔", "empty": "No friends yet. Send your invite link; when a friend opens it and accepts, you become friends and their points show up here.", "needName": "Save your name first to invite friends.", "shareText": "Play Guess the Word with me and see who wins!", "addText": "If you accept, you both become friends and each sees the other's points in their list.", "add": "Add friend", "later": "Later", "addTitle": (n) => `Add ${n} as a friend?`, "remove": (n) => `Remove ${n}` },
     nav: { "back": "← Back", "cardChallenge": "Challenge friends", "cardChallengeSub": "Send a link, fastest wins", "cardDuel": "Live duel", "cardDuelSub": "Two players, same word, same time" },
-    today: { "todo": "Today's word is waiting", "won": "Solved in {n} 🎉", "lost": "Out of tries, try tomorrow", "days": "days" },
+    today: { "todo": "Today's word is waiting", "won": "Solved in {n} 🎉", "lost": "Out of tries, try tomorrow", "days": "days", "freeze": "Streak freezes", "frozen": "❄️ You missed a day, your streak is protected. Play today to keep it", "used": (n) => `❄️ Used ${n} freeze${n > 1 ? "s" : ""}, your streak survived` },
     onb: { "steps": [{ "i": "🔤", "t": "Welcome to Guess the Word", "x": "You have 6 tries to guess a secret word. Type any word of the same length and we'll give you clues." }, { "i": "🎨", "t": "What do the colors mean?", "x": "Each letter is colored by how close it is:" }, { "i": "🏆", "t": "Play and compete", "x": "A new word every day. Challenge friends or climb the leaderboard and the monthly championship." }], "d": ["A right spot", "B in the word, wrong spot", "C not in the word"], "next": "Next", "skip": "Skip", "start": "Let's play" },
     lb: { rank: (n) => `Your rank #{n}`.replace("{n}", n), out: "Not on the board yet", first: "You're first! Keep it up 👑", gap: (n, name) => `{n} points to pass {name}`.replace("{n}", n).replace("{name}", name), keep: "Play more to climb the board" },
     look: { "title": "Game color", "classic": "Gold", "olive": "Olive", "pomegranate": "Pomegranate", "sea": "Sea", "motif": "Embroidery pattern" },
@@ -761,7 +763,7 @@ const LANGS = {
     shortN: (n) => `Kelime ${n} harfli olmalı`,
     fr: { "tab": "Arkadaşlar", "invite": "Arkadaş davet et", "copied": "Bağlantı kopyalandı, arkadaşına gönder ✔", "empty": "Henüz arkadaşın yok. Davet bağlantını gönder; arkadaşın açıp kabul ettiğinde arkadaş olursunuz ve puanları burada görünür.", "needName": "Arkadaş davet etmek için önce adını kaydet.", "shareText": "Kelime Tahmin'de benimle oyna, kim kazanacak görelim!", "addText": "Kabul edersen ikiniz de arkadaş olursunuz ve birbirinizin puanını listenizde görürsünüz.", "add": "Arkadaş ekle", "later": "Sonra", "addTitle": (n) => `${n} arkadaş olarak eklensin mi?`, "remove": (n) => `${n} kaldır` },
     nav: { "back": "← Geri", "cardChallenge": "Arkadaşına meydan oku", "cardChallengeSub": "Bağlantı gönder, en hızlı kazanır", "cardDuel": "Canlı düello", "cardDuelSub": "İki kişi, aynı kelime, aynı anda" },
-    today: { "todo": "Bugünün kelimesi seni bekliyor", "won": "{n} denemede bildin 🎉", "lost": "Hakkın bitti, yarın yine dene", "days": "gün" },
+    today: { "todo": "Bugünün kelimesi seni bekliyor", "won": "{n} denemede bildin 🎉", "lost": "Hakkın bitti, yarın yine dene", "days": "gün", "freeze": "Seri koruması", "frozen": "❄️ Bir gün kaçırdın, serin korunuyor. Bugün oyna", "used": (n) => `❄️ ${n} koruma kullanıldı, serin devam ediyor` },
     onb: { "steps": [{ "i": "🔤", "t": "Kelimeyi Tahmin Et'e hoş geldin", "x": "Gizli kelimeyi bulmak için 6 hakkın var. Aynı uzunlukta bir kelime yaz, ipuçlarını verelim." }, { "i": "🎨", "t": "Renkler ne demek?", "x": "Her harf yakınlığına göre renklenir:" }, { "i": "🏆", "t": "Oyna ve yarış", "x": "Her gün yeni kelime. Arkadaşlarına meydan oku, sıralamada ve aylık şampiyonada yüksel." }], "d": ["A doğru yer", "B kelimede, yanlış yer", "C kelimede yok"], "next": "İleri", "skip": "Geç", "start": "Oynayalım" },
     lb: { rank: (n) => `Sıran #{n}`.replace("{n}", n), out: "Henüz listede değilsin", first: "Birincisin! Koru 👑", gap: (n, name) => `{name} kişisini geçmek için {n} puan`.replace("{n}", n).replace("{name}", name), keep: "Tırmanmak için daha çok oyna" },
     look: { "title": "Oyun rengi", "classic": "Altın", "olive": "Zeytin", "pomegranate": "Nar", "sea": "Deniz", "motif": "Nakış deseni" },
@@ -907,7 +909,7 @@ const LANGS = {
     shortN: (n) => `La palabra necesita ${n} letras`,
     fr: { "tab": "Amigos", "invite": "Invitar a un amigo", "copied": "Enlace copiado, envíaselo a tu amigo ✔", "empty": "Aún no tienes amigos. Envía tu enlace; cuando tu amigo lo abra y acepte, os hacéis amigos y sus puntos aparecerán aquí.", "needName": "Guarda tu nombre primero para invitar amigos.", "shareText": "¡Juega conmigo a Adivina la Palabra y veamos quién gana!", "addText": "Si aceptas, os hacéis amigos y cada uno ve los puntos del otro en su lista.", "add": "Añadir amigo", "later": "Luego", "addTitle": (n) => `¿Añadir a ${n} como amigo?`, "remove": (n) => `Quitar a ${n}` },
     nav: { "back": "← Volver", "cardChallenge": "Reta a tus amigos", "cardChallengeSub": "Envía un enlace, gana el más rápido", "cardDuel": "Duelo en vivo", "cardDuelSub": "Dos jugadores, misma palabra, a la vez" },
-    today: { "todo": "La palabra de hoy te espera", "won": "Resuelta en {n} 🎉", "lost": "Sin intentos, mañana otra vez", "days": "días" },
+    today: { "todo": "La palabra de hoy te espera", "won": "Resuelta en {n} 🎉", "lost": "Sin intentos, mañana otra vez", "days": "días", "freeze": "Protecciones de racha", "frozen": "❄️ Faltaste un día, tu racha está protegida. Juega hoy", "used": (n) => `❄️ Usamos ${n} protección${n > 1 ? "es" : ""}, tu racha sigue` },
     onb: { "steps": [{ "i": "🔤", "t": "Bienvenido a Adivina la palabra", "x": "Tienes 6 intentos para adivinar una palabra secreta. Escribe una palabra de la misma longitud y te damos pistas." }, { "i": "🎨", "t": "¿Qué significan los colores?", "x": "Cada letra se colorea según qué tan cerca está:" }, { "i": "🏆", "t": "Juega y compite", "x": "Una palabra nueva cada día. Reta a tus amigos o sube en la clasificación y el campeonato mensual." }], "d": ["A lugar correcto", "B está, otro lugar", "C no está"], "next": "Siguiente", "skip": "Omitir", "start": "¡A jugar!" },
     lb: { rank: (n) => `Tu puesto #{n}`.replace("{n}", n), out: "Aún no estás en la tabla", first: "¡Vas primero! Mantenlo 👑", gap: (n, name) => `{n} puntos para pasar a {name}`.replace("{n}", n).replace("{name}", name), keep: "Juega más para subir" },
     look: { "title": "Color del juego", "classic": "Dorado", "olive": "Oliva", "pomegranate": "Granada", "sea": "Mar", "motif": "Bordado" },
@@ -1621,19 +1623,45 @@ function Leaderboard({ players, weekly, monthly, champs, myId, me, ready, error,
 function Choice({ title, options, value, onChange }) {
   return /* @__PURE__ */ React.createElement("fieldset", null, /* @__PURE__ */ React.createElement("legend", null, title), /* @__PURE__ */ React.createElement("div", { className: "bar" }, options.map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-pressed": value === id, onClick: () => onChange(id) }, label))));
 }
+const monthKey = () => {
+  const d = /* @__PURE__ */ new Date();
+  return d.getFullYear() * 12 + d.getMonth();
+};
+const MAX_FREEZE = 2;
+function grantFreeze(s) {
+  const k = monthKey();
+  if (s.fzMonth === k) return s;
+  return { ...s, freeze: Math.min(MAX_FREEZE, (s.freeze ?? 0) + 1), fzMonth: k };
+}
 function useStats(result) {
-  const [stats, setStats] = useState(() => ({ played: 0, wins: 0, streak: 0, best: 0, day: 0, ...store.get("kk-stats") }));
+  const [stats, setStats] = useState(() => {
+    const base = { played: 0, wins: 0, streak: 0, best: 0, day: 0, ...store.get("kk-stats") };
+    const g = grantFreeze(base);
+    if (g !== base) store.set("kk-stats", g);
+    return g;
+  });
   useEffect(() => {
     if (!result) return;
     setStats((s) => {
       if (s.day >= result.day) return s;
-      const streak = !result.won ? 0 : s.day === result.day - 1 ? s.streak + 1 : 1;
-      const next = { played: s.played + 1, wins: s.wins + (result.won ? 1 : 0), streak, best: Math.max(s.best, streak), day: result.day };
+      const missed2 = result.day - s.day - 1;
+      let streak, freeze = s.freeze ?? 0, saved = s.saved;
+      if (!result.won) streak = 0;
+      else if (s.day === result.day - 1) streak = s.streak + 1;
+      else if (s.day > 0 && s.streak > 0 && missed2 > 0 && missed2 <= freeze) {
+        streak = s.streak + 1;
+        freeze -= missed2;
+        saved = { day: result.day, n: missed2 };
+      } else streak = 1;
+      if (result.won && streak > s.streak && streak % 7 === 0) freeze = Math.min(MAX_FREEZE, freeze + 1);
+      const next = { ...s, played: s.played + 1, wins: s.wins + (result.won ? 1 : 0), streak, best: Math.max(s.best, streak), day: result.day, freeze, saved };
       store.set("kk-stats", next);
       return next;
     });
   }, [result]);
-  return { ...stats, streak: stats.day >= dayNumber() - 1 ? stats.streak : 0 };
+  const missed = dayNumber() - 1 - stats.day;
+  const protectedNow = missed > 0 && stats.streak > 0 && missed <= (stats.freeze ?? 0);
+  return { ...stats, streak: missed <= 0 || protectedNow ? stats.streak : 0, frozen: protectedNow, freeze: stats.freeze ?? 0 };
 }
 const ACH = [
   { id: "first", icon: "🌱", test: (s) => s.wins >= 1, n: { ar: ["أول فوز", "حليت أول كلمة"], en: ["First win", "Solved your first word"], tr: ["İlk galibiyet", "İlk kelimeyi çözdün"], es: ["Primera victoria", "Resolviste tu primera palabra"] } },
@@ -1924,7 +1952,7 @@ function Heat({ answer, guesses }) {
   const word = t.heat[!last ? 0 : value === 100 ? 4 : value >= 60 ? 3 : value >= 30 ? 2 : 1];
   return /* @__PURE__ */ React.createElement("div", { className: "heat" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", null, word), /* @__PURE__ */ React.createElement("span", null, value, "%")), /* @__PURE__ */ React.createElement("meter", { min: "0", max: "100", value, "aria-label": t.heatLabel }));
 }
-function TodayCard({ streak, best, done, won, tries }) {
+function TodayCard({ streak, best, done, won, tries, freeze, frozen, saved }) {
   const t = useT();
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -1936,7 +1964,7 @@ function TodayCard({ streak, best, done, won, tries }) {
   const left = Math.max(0, Math.floor((midnight - now) / 1e3));
   const pad = (n) => String(n).padStart(2, "0");
   const state = !done ? t.today.todo : won ? t.today.won.replace("{n}", tries) : t.today.lost;
-  return /* @__PURE__ */ React.createElement("section", { className: "today" + (done ? won ? " won" : " lost" : ""), "aria-label": t.daily }, /* @__PURE__ */ React.createElement("div", { className: "tflame" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "🔥"), /* @__PURE__ */ React.createElement("b", null, streak), /* @__PURE__ */ React.createElement("small", null, t.today.days)), /* @__PURE__ */ React.createElement("div", { className: "tmid" }, /* @__PURE__ */ React.createElement("strong", null, state), /* @__PURE__ */ React.createElement("small", null, t.stats[1], ": ", best)), /* @__PURE__ */ React.createElement("div", { className: "tnext" }, /* @__PURE__ */ React.createElement("small", null, t.next), /* @__PURE__ */ React.createElement("b", { dir: "ltr" }, pad(Math.floor(left / 3600)), ":", pad(Math.floor(left / 60) % 60), ":", pad(left % 60))));
+  return /* @__PURE__ */ React.createElement("section", { className: "today" + (done ? won ? " won" : " lost" : ""), "aria-label": t.daily }, /* @__PURE__ */ React.createElement("div", { className: "tflame" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "🔥"), /* @__PURE__ */ React.createElement("b", null, streak), /* @__PURE__ */ React.createElement("small", null, t.today.days)), /* @__PURE__ */ React.createElement("div", { className: "tmid" }, /* @__PURE__ */ React.createElement("strong", null, state), /* @__PURE__ */ React.createElement("small", null, t.stats[1], ": ", best, " · ", /* @__PURE__ */ React.createElement("span", { title: t.today.freeze, "aria-label": `${t.today.freeze}: ${freeze}` }, "❄️ ", freeze)), frozen && !done && /* @__PURE__ */ React.createElement("small", { className: "fz" }, t.today.frozen), saved && saved.day === dayNumber() && /* @__PURE__ */ React.createElement("small", { className: "fz" }, t.today.used(saved.n))), /* @__PURE__ */ React.createElement("div", { className: "tnext" }, /* @__PURE__ */ React.createElement("small", null, t.next), /* @__PURE__ */ React.createElement("b", { dir: "ltr" }, pad(Math.floor(left / 3600)), ":", pad(Math.floor(left / 60) % 60), ":", pad(left % 60))));
 }
 function Countdown() {
   const t = useT();
@@ -2642,7 +2670,7 @@ ${rows.join("\n")}`;
       onChange: (sound) => updateSettings({ sound }),
       options: [["on", t.soundOn], ["off", t.soundOff]]
     }
-  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "🔔", title: t.push.title }, /* @__PURE__ */ React.createElement(Reminder, { push: board.push, lang })), /* @__PURE__ */ React.createElement(Section, { icon: "✨", title: t.feat.title }, /* @__PURE__ */ React.createElement(Features, null)), /* @__PURE__ */ React.createElement(Section, { icon: "📊", title: t.sd.title }, /* @__PURE__ */ React.createElement(StatsDetail, { ach, stats })), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(Section, { icon: "👤", title: t.acc.title }, /* @__PURE__ */ React.createElement(Account, { account: board.account, authApi: board.authApi })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "archive", onClick: () => start("archive") }, t.archive), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...catKeys(lang).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), mode === "archive" && !game.day ? /* @__PURE__ */ React.createElement(ArchivePicker, { lang, onPick: (d) => start("archive", cat, d) }) : /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "archive" && /* @__PURE__ */ React.createElement("button", { className: "ghost small", onClick: () => start("archive") }, t.archiveBack), mode === "daily" && /* @__PURE__ */ React.createElement(TodayCard, { streak: stats.streak, best: stats.best, done, won, tries: guesses.length }), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), duelOn && room.status !== "play" && /* @__PURE__ */ React.createElement(DuelLobby, { room, myId: board.myId, link: linkOf(roomId), onStart: startDuel }), duelOn && room.status === "play" && isPlayer && /* @__PURE__ */ React.createElement(DuelBar, { room, myId: board.myId, round: room.round }), duelOn && cd > 0 && /* @__PURE__ */ React.createElement("div", { className: "duel-cd", role: "status", "aria-live": "assertive" }, cd), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key, tries: mode === "room" ? room?.winner?.tries : guesses.length }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), standalone && !welcomeGone && board.account?.anon && !ach.played && /* @__PURE__ */ React.createElement("section", { className: "card welcome" }, /* @__PURE__ */ React.createElement("h3", null, t.acc.welcomeTitle), /* @__PURE__ */ React.createElement("p", null, t.acc.welcomeText), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => {
+  ), /* @__PURE__ */ React.createElement(InstallCard, null), /* @__PURE__ */ React.createElement(Stats, { ...stats }), /* @__PURE__ */ React.createElement(Section, { icon: "🔔", title: t.push.title }, /* @__PURE__ */ React.createElement(Reminder, { push: board.push, lang })), /* @__PURE__ */ React.createElement(Section, { icon: "✨", title: t.feat.title }, /* @__PURE__ */ React.createElement(Features, null)), /* @__PURE__ */ React.createElement(Section, { icon: "📊", title: t.sd.title }, /* @__PURE__ */ React.createElement(StatsDetail, { ach, stats })), /* @__PURE__ */ React.createElement(Section, { icon: "🏅", title: `${t.badges} (${Object.keys(ach.got).length}/${ACH.length})` }, /* @__PURE__ */ React.createElement(Badges, { got: ach.got })), /* @__PURE__ */ React.createElement(Section, { icon: "👤", title: t.acc.title }, /* @__PURE__ */ React.createElement(Account, { account: board.account, authApi: board.authApi })), /* @__PURE__ */ React.createElement(AdminLogin, { admin: board.admin, authApi: board.authApi, uid: board.myId }), /* @__PURE__ */ React.createElement(About, { send: board.send, sendSupport: board.sendSupport })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "daily", onClick: () => start("daily") }, t.daily), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "free", onClick: () => start("free") }, t.free), /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "archive", onClick: () => start("archive") }, t.archive), roomId && /* @__PURE__ */ React.createElement("button", { "aria-pressed": mode === "room", onClick: () => start("room") }, t.tabChallenge)), mode === "free" && /* @__PURE__ */ React.createElement("div", { className: "bar" }, [["all", t.all], ...catKeys(lang).map((k2) => [k2, t.cats[k2]])].map(([k2, label]) => /* @__PURE__ */ React.createElement("button", { key: k2, "aria-pressed": cat === k2, onClick: () => start("free", k2) }, label))), mode === "archive" && !game.day ? /* @__PURE__ */ React.createElement(ArchivePicker, { lang, onPick: (d) => start("archive", cat, d) }) : /* @__PURE__ */ React.createElement(React.Fragment, null, mode === "archive" && /* @__PURE__ */ React.createElement("button", { className: "ghost small", onClick: () => start("archive") }, t.archiveBack), mode === "daily" && /* @__PURE__ */ React.createElement(TodayCard, { streak: stats.streak, best: stats.best, done, won, tries: guesses.length, freeze: stats.freeze, frozen: stats.frozen, saved: stats.saved }), /* @__PURE__ */ React.createElement("div", { className: "legend" }, ["hit", "near", "miss"].map((k2) => /* @__PURE__ */ React.createElement("span", { key: k2 }, /* @__PURE__ */ React.createElement("i", { className: k2 }), t[k2]))), mode === "room" && /* @__PURE__ */ React.createElement(RoomBar, { link: linkOf(roomId), onLeave: leaveRoom }), duelOn && room.status !== "play" && /* @__PURE__ */ React.createElement(DuelLobby, { room, myId: board.myId, link: linkOf(roomId), onStart: startDuel }), duelOn && room.status === "play" && isPlayer && /* @__PURE__ */ React.createElement(DuelBar, { room, myId: board.myId, round: room.round }), duelOn && cd > 0 && /* @__PURE__ */ React.createElement("div", { className: "duel-cd", role: "status", "aria-live": "assertive" }, cd), /* @__PURE__ */ React.createElement(Heat, { answer, guesses }), /* @__PURE__ */ React.createElement(Board, { ...game }), (mode !== "room" && done && won || mode === "room" && room?.winner) && /* @__PURE__ */ React.createElement(Confetti, { key: answer + key, tries: mode === "room" ? room?.winner?.tries : guesses.length }), /* @__PURE__ */ React.createElement("p", { id: "msg", "aria-live": "polite" }, message), standalone && !welcomeGone && board.account?.anon && !ach.played && /* @__PURE__ */ React.createElement("section", { className: "card welcome" }, /* @__PURE__ */ React.createElement("h3", null, t.acc.welcomeTitle), /* @__PURE__ */ React.createElement("p", null, t.acc.welcomeText), /* @__PURE__ */ React.createElement("button", { className: "primary", onClick: () => {
     store.set("kk-welcome", 1);
     setWelcomeGone(true);
     setTab("settings");
