@@ -1,7 +1,7 @@
 name: Daily reminder
 on:
   schedule:
-    - cron: "0 9 * * *"   # 09:00 UTC = 11:00 بتوقيت فلسطين الشتوي (12:00 صيفي)
+    - cron: "7 9 * * *"   # 09:07 UTC = 11:07 بتوقيت فلسطين الشتوي (12:07 صيفي)
   workflow_dispatch:        # بتقدر تشغّله يدوي من تبويب Actions للتجربة
 jobs:
   send:
