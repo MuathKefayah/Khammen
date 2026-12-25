@@ -381,43 +381,12 @@ header{flex-wrap:wrap}
 .flag{display:inline-block;width:1.45em;height:1em;border-radius:3px;overflow:hidden;vertical-align:-.15em;box-shadow:0 0 0 1px rgba(128,128,128,.4);margin-inline-end:.15em}
 .flag svg{display:block;width:100%;height:100%}
 
-@media (min-width:600px){
-  :root{--bw:clamp(250px,calc((100dvh - 400px)*.83),400px);--kbw:560px}
-  main{max-width:680px;gap:18px}
-  h1{font-size:2.3rem}
-  .kr button{height:62px;font-size:1.3rem}
-  .tile{font-size:2rem;border-radius:16px}
-  #board{gap:10px}.row{gap:10px}
-  .bnav-in{max-width:680px}
-  .bnav button{font-size:.8rem}
-  .modal{max-width:480px}
-  #enter{max-width:var(--kbw)}
-}
-@media (min-width:1000px){
-  :root{--bw:clamp(300px,calc((100dvh - 270px)*.83),480px);--kbw:540px}
-  main{padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:40px}
-  main.t-game{max-width:1080px}
-  main.t-leaders,main.t-friends,main.t-settings,main.t-challenge{max-width:680px}
-  .gplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:14px;width:100%;align-items:start;justify-items:center}
-  .gplay>*{grid-column:2;width:100%;max-width:var(--kbw);justify-self:center}
-  .gplay>#board{grid-column:1;grid-row:1/span 30;width:min(100%,var(--bw));max-width:none;position:sticky;top:96px}
-  .gplay>#msg{grid-column:1;grid-row:31;text-align:center;max-width:none}
-  .gplay>.heat{width:100%}
-  .gplay>.legend,.gplay>.duel-cd{max-width:none}
-  .gplay>.confetti{grid-column:1}
-  /* التنقل بيصير شريط علوي */
-  .bnav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px))}
-  .bnav-in{max-width:1080px;display:flex;justify-content:center;gap:8px}
-  .bnav button{flex-direction:row;gap:8px;font-size:.95rem;padding:10px 22px;min-width:130px;justify-content:center}
-  .bnav button:hover{background:color-mix(in srgb,var(--gold) 8%,transparent)}
-  .toast{bottom:16px}
-  .hello{top:84px}
-}
-@media (min-width:1500px){
-  main.t-game{max-width:1180px}
-}
-.gplay>.overlay,.gplay>.confetti,.gplay>.duel-cd{max-width:none;width:auto}
 .tatreez{flex:0 0 260px;max-width:none;margin-inline:calc((100% - 260px)/2)}
+
+/* نفس التصميم بالظبط، مكبّر بنسبة حسب حجم الجهاز (zoom موحّد: ما بيتغيّر الترتيب ولا الأشكال) */
+@media (min-width:600px){main,.bnav{zoom:1.15}}
+@media (min-width:900px) and (min-height:760px){main,.bnav{zoom:1.25}}
+@media (min-width:1200px) and (min-height:950px){main,.bnav{zoom:1.4}}
 </style>
 <script>try{const s=JSON.parse(localStorage.getItem("kk-settings2"));const r=document.documentElement,t=s?s.theme:"dark";if(t!=="auto")r.dataset.theme=t;if(s)r.style.fontSize={sm:"87.5%",md:"100%",lg:"118%"}[s.size]}catch{}</script>
 <script>
@@ -2404,7 +2373,7 @@ function AdminLogin({ admin, authApi, uid }) {
 }
 function About({ send, sendSupport }) {
   const t = useT();
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("p", null, t.supportText[2]), /* @__PURE__ */ React.createElement(SupportForm, { send: sendSupport })), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made));
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("p", null, t.supportText[2]), /* @__PURE__ */ React.createElement(SupportForm, { send: sendSupport })), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made.replace(FLAG, "").trim(), " ", /* @__PURE__ */ React.createElement(Flag, { code: "ar" })));
 }
 function App() {
   const [tab, setTab] = useState("game");
