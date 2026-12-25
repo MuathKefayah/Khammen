@@ -561,7 +561,7 @@ const LANGS = {
     aboutText: ["لعبة كلمات بنكهة فلسطينية.", "اسمك ونقاطك بيظهروا للكل بلوحة المتصدرين. رسائل «تواصل معنا» بيشوفها المطوّر بس. إعداداتك محفوظة على جهازك."],
     share: "شارك اللعبة مع صحابك",
     shared: "انسخ الرابط ✓",
-    made: "صُنعت في فلسطين 🇵🇸"
+    made: "صُنعت في فلسطين"
   },
   en: {
     name: "English",
@@ -707,7 +707,7 @@ const LANGS = {
     aboutText: ["A word game with a Palestinian touch.", "Your name and points are visible to everyone on the leaderboard. Contact messages are seen only by the developer. Settings stay on your device."],
     share: "Share the game",
     shared: "Link copied ✓",
-    made: "Made in Palestine 🇵🇸"
+    made: "Made in Palestine"
   },
   tr: {
     name: "Türkçe",
@@ -853,7 +853,7 @@ const LANGS = {
     aboutText: ["Filistin dokunuşlu bir kelime oyunu.", "Adın ve puanın liderlik tablosunda herkese görünür. Mesajlarını yalnızca geliştirici görür. Ayarların cihazında kalır."],
     share: "Oyunu paylaş",
     shared: "Bağlantı kopyalandı ✓",
-    made: "Filistin'de yapıldı 🇵🇸"
+    made: "Filistin'de yapıldı"
   },
   es: {
     name: "Español",
@@ -1002,7 +1002,7 @@ const LANGS = {
     aboutText: ["Un juego de palabras con un toque palestino.", "Tu nombre y puntos son visibles para todos en la clasificación. Los mensajes solo los ve el desarrollador. Los ajustes se quedan en tu dispositivo."],
     share: "Compartir el juego",
     shared: "Enlace copiado ✓",
-    made: "Hecho en Palestina 🇵🇸"
+    made: "Hecho en Palestina"
   }
 };
 const { useState, useReducer, useEffect, useMemo, useRef, useCallback, memo } = React;
@@ -2373,7 +2373,7 @@ function AdminLogin({ admin, authApi, uid }) {
 }
 function About({ send, sendSupport }) {
   const t = useT();
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("p", null, t.supportText[2]), /* @__PURE__ */ React.createElement(SupportForm, { send: sendSupport })), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made.replace(FLAG, "").trim(), " ", /* @__PURE__ */ React.createElement(Flag, { code: "ar" })));
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Section, { icon: "❓", title: t.howTitle }, /* @__PURE__ */ React.createElement(HowTo, null)), /* @__PURE__ */ React.createElement(Section, { icon: "✉️", title: t.contact }, /* @__PURE__ */ React.createElement(Contact, { send })), /* @__PURE__ */ React.createElement(Section, { icon: "🤍", title: t.support }, /* @__PURE__ */ React.createElement("p", null, t.supportText[0]), /* @__PURE__ */ React.createElement("p", null, t.supportText[1]), SUPPORT.map((m) => /* @__PURE__ */ React.createElement(CopyRow, { key: m.label, ...m })), /* @__PURE__ */ React.createElement("p", null, t.supportText[2]), /* @__PURE__ */ React.createElement(SupportForm, { send: sendSupport })), /* @__PURE__ */ React.createElement(Section, { icon: "ℹ️", title: t.about }, t.aboutText.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p))), /* @__PURE__ */ React.createElement(ShareGame, null), /* @__PURE__ */ React.createElement("p", { className: "made" }, t.made, " ", /* @__PURE__ */ React.createElement(Flag, { code: "ar" })));
 }
 function App() {
   const [tab, setTab] = useState("game");
